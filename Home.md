@@ -185,8 +185,8 @@ document.addEventListener('DOMContentLoaded', initializeN6L);
 [Back to Table of contents](#table-of-contents)  
 [testpoly.htm　Demo (External Link)](https://nas6.net/testpoly.htm)  
   
-Load the library and set the style in the <head> section.  
-Write the <x3d> objects in the <body> section.  
+Load the library and set the style in the ＜head＞ section.  
+Write the ＜x3d＞ objects in the ＜body＞ section.  
   
 HTML  
 ```HTML  
