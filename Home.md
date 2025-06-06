@@ -43,10 +43,10 @@ Please read the machine translation.
   * Integration with 3D Rendering Libraries  
     * Coexistence with X3DOM  
       * [testpoly.htm](#testpolyhtm) **[Already written]**  
-      * rottest.htm  
+      * [rottest.htm](#rottesthtm) **[Already written]**  
     * Coexistence with Three.js (3JS)  
       * [test3js.htm](#test3jshtm) **[Already written]**  
-      * rottest3js.htm  
+      * [rottest3js.htm](#rottest3jshtm) **[Already written]**  
   * Input Handling (Keyboard)  
   * Advanced Topics  
     * Optimization Tips  
