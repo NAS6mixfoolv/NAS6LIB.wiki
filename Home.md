@@ -58,6 +58,7 @@ JavaScript
 // You do not usually need to wait for DOMContentLoaded to instantiate N6LTimerMan, but  
 // If there is processing that depends on other DOM elements, execute it in DOMContentLoaded.  
 var TMan = new N6LTimerMan(); // Assumes it is defined in NAS6LIB/javascripts/nas6lib/timer.js  
+var GLoopID = -1; //ID of Main Thread  
   
 //N6L initialization processing  
 function initializeN6L() {  
@@ -65,8 +66,8 @@ function initializeN6L() {
   // For example, initializing calculations using N6LMatrix, obtaining Canvas and preparing drawing context.  
   console.log("DOM is fully loaded. Initializing N6L...");  
   
-  TMan.add(); // Add a new timer to the timer manager  
-  GLoop(0); // First execution  
+  GLoopID = TMan.add(); // Add a new timer to the timer manager  
+  GLoop(GLoopID); // Start the main thread by running it for the first time  
 }  
   
 //Main thread  
