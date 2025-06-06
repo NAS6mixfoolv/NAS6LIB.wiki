@@ -22,8 +22,8 @@ Add other modules like `matrix.js`, `quaternion.js`, `planet.js`, etc., as neede
 HTML  
 ```HTML  
   
-<script src="https://nas6mixfoolv.github.io/NAS6LIB/javascripts/nas6lib/vector.js"></script><br>  
-<br>  
+<script src="https://nas6mixfoolv.github.io/NAS6LIB/javascripts/nas6lib/vector.js"></script>  
+  
   
 ```  
     
@@ -47,8 +47,8 @@ console.log(v3.x); // Result: [4, 6]
 HTML  
 ```HTML    
   
-<script src="https://nas6mixfoolv.github.io/NAS6LIB/javascripts/nas6lib/timer.js"></script><br>  
-<br>  
+<script src="https://nas6mixfoolv.github.io/NAS6LIB/javascripts/nas6lib/timer.js"></script>  
+  
   
 ```  
   
