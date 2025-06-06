@@ -87,7 +87,7 @@ document.addEventListener('DOMContentLoaded', initializeN6L);
   
 ```  
   
-[Multi-threaded construction DEMO](https://nas6.net/test3jsexp.htm#mttest)  
+[N6LTimerMan Multi-threaded construction　Demo & Explanation (External Link)](https://nas6.net/test3jsexp.htm#mttest)  
   
 ---  
   
