@@ -5,16 +5,10 @@ This wiki provides detailed information about NAS6LIB, including tutorials, arch
 ---  
   
 ### Table of contents  
-* Basic Tutorials
-  * [Minimal tutorial](#minimal-tutorial)
-* Time Management with N6LTimerMan  
-  * [Building the main thread](#building-the-main-thread)
-  
----  
-  
+
 ### * **Upcoming explanations**  
   * Basic Tutorials  
-    * Minimal tutorial **[Already written]**  
+    * [Minimal tutorial](#minimal-tutorial) **[Already written]**  
     * Matrices and Vectors (Fundamental Operations)  
       * N6LMatrix & N6LVector basics  
         * Creation, initialization  
@@ -41,7 +35,7 @@ This wiki provides detailed information about NAS6LIB, including tutorials, arch
         * Setting Perspective Projection  
         * Setting Orthographic Projection  
     * Time Management with N6LTimerMan  
-      * Building the main thread **[Already written]**  
+      * [Building the main thread](#building-the-main-thread) **[Already written]**  
   * Physics Simulations (Kepler & Runge-Kutta)  
     * Kepler Equations  
     * Runge-Kutta Method  
