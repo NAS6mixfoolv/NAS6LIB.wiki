@@ -184,6 +184,7 @@ document.addEventListener('DOMContentLoaded', initializeN6L);
 # testpoly.htm  
 [Back to Table of contents](#table-of-contents)  
 [testpoly.htm　Demo (External Link)](https://nas6.net/testpoly.htm)  
+[testpoly.zip　ZipFile (External Link)](https://nas6.net/testpoly.zip)  
   
 Load the library and set the style in the ＜head＞ section.  
 Write the ＜x3d＞ objects in the ＜body＞ section.  
@@ -474,8 +475,12 @@ function GLoop(id){
 
 
 ```
-
-The actual code is almost equivalent to the commented out code, so we will look at the simple commented out parts.  
+  
+In the GLoop JavaScript code, there are a few approaches for the transformation:  
+a direct matrix operation (commented out), and an orientation vector operation (currently active).  
+Both achieve similar transformation results.  
+We'll cover the simpler commented out matrix operation here, as it's conceptually similar.  
+  
 We are creating unit matrices and unit vectors for each axis.  
 
 JavaScript  
