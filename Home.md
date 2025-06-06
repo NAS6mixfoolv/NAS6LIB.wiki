@@ -1,6 +1,7 @@
 # Welcome to the NAS6LIB wiki!  
   
 This wiki provides detailed information about NAS6LIB, including tutorials, architecture, advanced features, and detailed technical specifications.  
+Please read the machine translation.  
   
 ---  
   
@@ -12,7 +13,7 @@ This wiki provides detailed information about NAS6LIB, including tutorials, arch
     * Matrices and Vectors (Fundamental Operations)  
       * N6LMatrix & N6LVector basics  
         * Creation, initialization  
-        * Addition, subtraction, multiplication (vectors and matrices, matrices and matrices)  
+        * Addition, subtraction, multiplication (vectors and matrices, matrices and matrices), Division (for convenience)  
         * Normalization, finding length  
         * Inner product, cross product (Vector)  
         * Transpose, inverse matrix (Matrix)  
@@ -97,7 +98,7 @@ console.log(v3.x); // Result: [4, 6]
     * Matrices and Vectors (Fundamental Operations)  
       * N6LMatrix & N6LVector basics  
         * Creation, initialization  
-        * Addition, subtraction, multiplication (vectors and matrices, matrices and matrices)  
+        * Addition, subtraction, multiplication (vectors and matrices, matrices and matrices), Division (for convenience)  
         * Normalization, finding length  
         * Inner product, cross product (Vector)  
         * Transpose, inverse matrix (Matrix)  
@@ -564,6 +565,130 @@ JavaScript
 ---  
   
 # rottest.htm  
+[Back to Table of contents](#table-of-contents)  
+[rottest.htm　Demo (External Link)](https://nas6.net/rottest.htm)  
+[rottestWithX3DOMAndThreeJS.zip　ZipFile (External Link)](https://nas6.net/rottestWithX3DOMAndThreeJS.zip)  
+  
+Creating a scene with x3d (Note: the skybox image must be flipped horizontally and the z-axis position must be inverted)  
+  
+HTML  
+  
+```HTML
+
+...
+
+<div style = 'width:500px; height:500px; border: 0px; overflow:hidden;'>
+
+<x3d id='x3dabs' width='500px' height='500px'>
+    <scene>
+
+        <Viewpoint id='viewp001' position='0 0 0' orientation='0 1 0 0' description='camera'></Viewpoint>
+        <background skyColor='0.4 0.4 0.5' backUrl='"./img/MirrorSkyBoxPZ.png"' bottomUrl='"./img/MirrorSkyBoxNY.png"' frontUrl='"./img/MirrorSkyBoxNZ.png"' leftUrl='"./img/MirrorSkyBoxNX.png"' rightUrl='"./img/MirrorSkyBoxPX.png"' topUrl='"./img/MirrorSkyBoxPY.png"'></background>
+	<directionalLight id="directional" direction='1 -1 1' on ="TRUE" intensity='1.0' shadowIntensity='0.0'></directionalLight> 
+	
+    </scene>
+</x3d>
+
+</div>
+
+...
+
+
+```
+
+The main loop looks like this.  
+  
+JavaScript  
+  
+```JavaScript  
+
+...
+
+/**
+ * メインループ関数。
+ * X3DOMのビュー行列を取得し、それを元に回転情報を更新し、表示フィールドに反映します。
+ * また、タイマーを再設定して継続的に実行されます。
+ * @param {number} id - タイマーID
+ */
+function GLoop(id){
+  // X3DOMランタイムがまだ初期化されていない場合は、初期化されるまで待機
+  if(x3domRuntime == undefined) {
+    x3domRuntime = document.getElementById('x3dabs').runtime; // X3DOMランタイムオブジェクトを取得
+    TMan.timer[id].setalerm(function() { GLoop(id); }, 50); // 50ミリ秒後にメインループを再設定
+    return;
+  }
+
+  var elm = document.getElementById('viewp001'); // 'viewp001'要素を取得
+
+  // X3DOMのビュー行列の逆行列（ワールド回転行列）を取得
+  var SWM = x3domRuntime.viewMatrix().inverse();
+  // X3DOM行列をN6LMatrixオブジェクトに変換
+  A = new N6LMatrix().FromX3DOM(SWM);
+
+  // 'INV'という名前のラジオボタンリストを取得
+  var radioList = document.getElementsByName("INV");
+  var dt = []; // 逆行列計算時に使用される可能性のある一時変数
+  var rot = A.Vector(); // 行列Aから回転ベクトルを計算
+
+  // ラジオボタンの選択状態に基づいて行列Aを設定
+  if(radioList[0].checked) { // 最初のラジオボタンがチェックされている場合（おそらく逆行列モード）
+    A = rot.Matrix(); // 回転ベクトルから行列を生成
+    A = A.InverseMat(dt); // 生成した行列の逆行列を計算
+  } else { // それ以外の場合（通常モード）
+    A = rot.Matrix(); // 回転ベクトルから行列を生成
+  }
+
+  // 行列Aからオイラー角を計算
+  var ea = A.EulerAngle(1,2,3);
+  // 'rotEA'要素に計算されたオイラー角を設定
+  var elm = document.getElementById('rotEA');
+  // オイラー角を度数法に変換し、frで丸めて文字列に変換
+  var str = String(Math.floor(ea.x[1]*(180.0/Math.PI)*fr)/fr)+','+String(Math.floor(ea.x[2]*(180.0/Math.PI)*fr)/fr)+','+String(Math.floor(ea.x[3]*(180.0/Math.PI)*fr)/fr);
+  elm.value = str;
+
+  // 更新された行列Aから回転ベクトルを再計算
+  rot = A.Vector();
+  // 'rot'要素に計算された回転ベクトルを設定
+  elm = document.getElementById('rot');
+  // 回転ベクトルの成分をfrで丸めて文字列に変換
+  str = 'true,4,'+String(Math.floor(rot.x[0]*fr)/fr)+','+String(Math.floor(rot.x[1]*fr)/fr)+','+String(Math.floor(rot.x[2]*fr)/fr)+','+String(Math.floor(rot.x[3]*fr)/fr);
+  elm.value = str;
+
+  // 行列Aからクォータニオンを計算
+  var qt = A.Quaternion();
+  // 'rotQT'要素に計算されたクォータニオンを設定
+  elm = document.getElementById('rotQT');
+  // クォータニオンの成分をfrで丸めて文字列に変換
+  str = 'true,4,'+String(Math.floor(qt.q.x[0]*fr)/fr)+','+String(Math.floor(qt.q.x[1]*fr)/fr)+','+String(Math.floor(qt.q.x[2]*fr)/fr)+','+String(Math.floor(qt.q.x[3]*fr)/fr);
+  elm.value = str;
+
+  // 'rotMT'要素に計算された行列を設定
+  elm = document.getElementById('rotMT');
+  // 行列の各成分をfrで丸めて、改行コードを含む文字列に変換
+  str = 'true,4\ntrue,4,'+String(Math.floor(A.x[0].x[0]*fr)/fr)+','+String(Math.floor(A.x[0].x[1]*fr)/fr)+','+String(Math.floor(A.x[0].x[2]*fr)/fr)+','+String(Math.floor(A.x[0].x[3]*fr)/fr) +
+        '\ntrue,4,'+String(Math.floor(A.x[1].x[0]*fr)/fr)+','+String(Math.floor(A.x[1].x[1]*fr)/fr)+','+String(Math.floor(A.x[1].x[2]*fr)/fr)+','+String(Math.floor(A.x[1].x[3]*fr)/fr) +
+        '\ntrue,4,'+String(Math.floor(A.x[2].x[0]*fr)/fr)+','+String(Math.floor(A.x[2].x[1]*fr)/fr)+','+String(Math.floor(A.x[2].x[2]*fr)/fr)+','+String(Math.floor(A.x[2].x[3]*fr)/fr) +
+        '\ntrue,4,'+String(Math.floor(A.x[3].x[0]*fr)/fr)+','+String(Math.floor(A.x[3].x[1]*fr)/fr)+','+String(Math.floor(A.x[3].x[2]*fr)/fr)+','+String(Math.floor(A.x[3].x[3]*fr)/fr);
+  elm.innerText = str; // innerTextも設定
+  elm.value = str; // valueも設定
+
+  // ラジオボタンの選択状態を確認 (ここでは何もしないが、以前のロジックの名残か)
+  if(radioList[0].checked) {
+    ;
+  } else {
+    A = A.InverseMat(dt);
+  }
+
+  TMan.timer[id].setalerm(function() { GLoop(id); }, 50); // 50ミリ秒後にメインループを再設定
+}
+
+...
+
+
+```  
+  
+---  
+  
 # Coexistence with Three.js (3JS)  
   
 ---  
@@ -718,15 +843,329 @@ function init() {
 
 
 ```
-
-
-
-
-
-
+  
 ---  
   
 # rottest3js.htm  
+[Back to Table of contents](#table-of-contents)  
+[rottest3js.htm　Demo (External Link)](https://nas6.net/rottest3js.htm)  
+[rottestWithX3DOMAndThreeJS.zip　ZipFile (External Link)](https://nas6.net/rottestWithX3DOMAndThreeJS.zip)  
+  
+The init() and Loop() look like this.  
+  
+JavaScript  
+  
+```JavaScript  
+
+var chk = false;
+var TMan = new N6LTimerMan();  //timer manager//タイマーマネージャー
+
+var fr = 1000;
+
+var A = new N6LMatrix(4).UnitMat();  //mat view // Three.jsのビュー行列に変換する前の、純粋な回転行列を保持 (主にUI表示用)
+var B = new N6LMatrix(4).UnitMat();  //mat view // カメラのワールド変換行列（位置と回転を含む）。継続的に更新され、Three.jsカメラに適用される。
+var la = new N6LVector(4, true).UnitVec(3);  // lookAtベクトル (カメラの向いている方向)
+var up = new N6LVector(4, true).UnitVec(2);  // upベクトル (カメラの上方向)
+var cr = new N6LVector(4, true).UnitVec(1);  // rightベクトル (カメラの右方向)
+var tr = new N6LVector(4, true).UnitVec(0);  // translationベクトル (カメラの位置)
+var pos = new N6LVector(4, true).UnitVec(0); // カメラの現在位置を保存するためのベクトル（主に復元処理で使用）
+var pyr = new N6LVector([1, 0, 0, 0], true); // ピッチ(x), ヨー(y), ロール(z)の累積角（キーボード操作用）
+
+//DOMのロード終了でinitを叩く
+window.addEventListener("DOMContentLoaded", init);
+
+var renderer;
+var camera;
+var scene;
+
+//エントリーポイント
+function init() {
+  const width = 500;
+  const height = 500;
+
+  renderer = new THREE.WebGLRenderer({
+    canvas: document.querySelector("#cnv0")
+  });
+  renderer.setPixelRatio(window.devicePixelRatio);
+  renderer.setSize(width, height);
+  scene = new THREE.Scene();
+  camera = new THREE.PerspectiveCamera(
+    45,
+    width / height,
+    1,
+    10000
+  );
+  camera.position.set(0, 0, 20);
+
+  // camera.projectionMatrix はThree.jsの射影行列。NAS6LIB形式に変換しているが、このデモでは直接使用されていない。
+  // 主にBをカメラのワールド変換行列として初期化する目的。
+  // camera.position.set(0, 0, 20); と一致するようにBを初期化するのが理想的。
+  // ここでのBの初期化は、純粋な単位行列にしておき、別途camera.positionを基にBを構築する方法も考えられる。
+  var Proj = camera.projectionMatrix;
+  B = B.From3JS(Proj); // Three.jsの行列をNAS6LIB形式に変換
+  B = B.SetHomo(true); // ホモジニアス座標のW成分を1に設定し、正規化
+
+  const geometry = new THREE.BoxGeometry(5, 5, 5);
+  const loader = new THREE.TextureLoader();
+
+  path = "./img/skybox";
+  format = '2.jpg';
+  urls = [
+    path + 'px' + format, path + 'nx' + format,
+    path + 'py' + format, path + 'ny' + format,
+    path + 'pz' + format, path + 'nz' + format
+  ];
+
+  tCube = new THREE.CubeTextureLoader().load( urls );
+  scene.background = tCube;
+
+
+  // 平行光源
+  const light = new THREE.DirectionalLight(0xffffff);
+  light.intensity = 2; // 光の強さを倍に
+  light.position.set(1, 1, 1);
+  // シーンに追加
+  scene.add(light);
+  const alight = new THREE.AmbientLight( '#808080' );
+  scene.add( alight );
+
+
+
+
+  // Three.jsのレンダラーを作成しているキャンバス要素を取得
+  // 例: document.getElementById('myCanvas') や renderer.domElement
+  const canvasMS = renderer.domElement;
+
+  let mouseX = 0;
+  let mouseY = 0;
+
+  let isDragging = false;
+  let previousMouseX = 0;
+  let previousMouseY = 0;
+
+  canvasMS.addEventListener('mousedown', (event) => {
+    if (event.button === 0) { // 左クリック (button === 0)
+      isDragging = true;
+      const rect = canvasMS.getBoundingClientRect();
+      previousMouseX = event.pageX - rect.left;
+      previousMouseY = event.pageY - rect.top;
+    }
+  });
+
+  canvasMS.addEventListener('mousemove', (event) => {
+    if (isDragging) {
+      const rect = canvasMS.getBoundingClientRect();
+      const currentMouseX = event.pageX - rect.left;
+      const currentMouseY = event.pageY - rect.top;
+
+      // カメラのヨー・ピッチの感度調整用。1pxあたりのラジアン
+      const rotationSpeed = 0.005;
+
+      // マウスの水平移動量 deltaX はカメラのヨー（Y軸周り）回転に、
+      // 垂直移動量 deltaY はカメラのピッチ（X軸周り）回転に対応。
+      // 符号はThree.jsの座標系とマウス操作の方向に合わせて調整。
+      // マウスのデルタ（移動量）
+      const deltaX = currentMouseX - previousMouseX;
+      const deltaY = currentMouseY - previousMouseY;
+
+      // ヨーとピッチの角度を計算
+      // Three.jsはY軸が上方向なので、マウスの上下移動とピッチの方向を合わせるためdeltaYの符号に注意
+      const yawAngle = -deltaX * rotationSpeed; // 左右移動でY軸(上方向)周りに回転
+      const pitchAngle = -deltaY * rotationSpeed; // 上下移動でX軸(横方向)周りに回転
+
+      // カメラのワールド行列（B）を一時的にコピーし、
+      // 必要に応じて逆行列を取ることでビュー行列（カメラ視点）またはワールド行列（オブジェクト視点）として扱う
+      //カメラワールド行列
+      var matWK = new N6LMatrix(B);
+      var radioList = document.getElementsByName("INV"); // "INV"ラジオボタンの状態に応じて反転
+      var dt = []; // InverseMat関数用のダミー変数（使用しないなら削除しても良い）
+      if(radioList[0].checked) {
+        ;// radioList[0]がチェックされている場合、matWKはカメラのワールド行列として扱う
+      } else {
+        // radioList[0]がチェックされていない場合、matWKをビュー行列（逆行列）に変換
+        matWK = matWK.InverseMat(dt);
+      }
+
+      // カメラの現在のローカル軸（X, Y, Z）をmatWKから取得
+      // これらの軸は、カメラの現在の向きに基づいているため、どんな姿勢でも正確な回転を可能にする
+      // N6LMatrixのインデックスと軸の対応に注意（例: x[3]がZ軸、x[2]がY軸）
+      // Three.jsは列優先行列 (mat.elements[0]はX軸のX成分)。
+      // NAS6LIBのN6LMatrix.x[index]が列ベクトルを返す前提で軸を取得。
+      // az = new N6LVector(matWK.x[2]); // カメラZ軸 (前方) - Three.jsのZ軸(col 2)
+      // ay = new N6LVector(matWK.x[1]); // カメラY軸 (上方) - Three.jsのY軸(col 1)
+      // ax = ay.Cross(az); // カメラX軸 (右方) - 右手系でY軸とZ軸の外積がX軸
+      // 3JSとNAS6LIBでは↑↓のようにオーダーが違います
+      var az = new N6LVector(matWK.x[3]); // カメラZ軸 (前方)
+      az = az.SetHomo(true);
+      var ay = new N6LVector(matWK.x[2]); // カメラY軸 (上方)
+      ay = ay.SetHomo(true);
+      var ax = az.Cross(ay); // カメラX軸 (右方)。右手系: (前方 x 上方) = 左方、(上方 x 前方) = 右方。NAS6LIBのCrossの実装と一致させる。
+      ax = ax.SetHomo(true);
+
+      // ヨー回転を適用 (Y軸周り)
+      // matWKは内部でクォータニオンを使用しており、ジンバルロックの問題を回避する
+      matWK = matWK.RotAxis(ay, yawAngle * 1.0);
+
+      // ★重要: ヨー回転によりmatWKが更新されたため、ローカル軸も再計算する。
+      // これにより、次のピッチ回転が現在のカメラの正確なX軸周りに行われる。
+      // (微小な角度であれば不要だが、大きな角度や連続的な操作で不具合（ねじれ）を回避するため必須)
+      az = new N6LVector(matWK.x[3]);
+      az = az.SetHomo(true);
+      ay = new N6LVector(matWK.x[2]);
+      ay = ay.SetHomo(true);
+      ax = az.Cross(ay);
+      ax = ax.SetHomo(true);
+
+      // ピッチ回転を適用 (X軸周り)
+      matWK = matWK.RotAxis(ax, pitchAngle * -1.0);
+
+      matWK = matWK.NormalMat(); // 行列の正規化（スケールやせん断の蓄積を防ぐため）
+
+      //update
+      if(radioList[0].checked) {
+        ;
+      }
+      else {
+        matWK = matWK.InverseMat(dt);
+      }
+      // matWK = matWK.SetCol(0,new N6LVector([1,1,1,1])); // この行は目的によっては不要になる可能性あり
+      // matWK = matWK.SetHomo(true); // W成分の正規化
+
+      // 最終的なカメラのワールド行列をBに保存
+      B = new N6LMatrix(matWK);
+
+      previousMouseX = currentMouseX;
+      previousMouseY = currentMouseY;
+    }
+  });
+
+  canvasMS.addEventListener('mouseup', (event) => {
+    if (event.button === 0) {
+      isDragging = false;
+    }
+  });
+
+  // キャンバス外でマウスを離した場合に備えて、windowにもmouseupイベントを追加するとより頑健
+  window.addEventListener('mouseup', () => {
+    isDragging = false;
+  });
+
+
+
+
+
+  TMan.add();
+
+  //main loop//メインループ
+  function Loop(id){
+
+  //カメラワールド行列
+  var matWK = new N6LMatrix(B);
+  var radioList = document.getElementsByName("INV");
+  var dt = [];
+  if(radioList[0].checked) {
+    ;
+  }
+  else {
+    matWK = matWK.InverseMat(dt);
+  }
+
+  var az = new N6LVector(matWK.x[3]);     //カメラZ軸行
+  az = az.SetHomo(true);
+  var ay = new N6LVector(matWK.x[2]);     //カメラY軸行
+  ay = ay.SetHomo(true);
+  var ax = az.Cross(ay);                  //カメラX軸行
+  ax = ax.SetHomo(true);
+
+
+  // ... (mousemoveイベント内とほぼ同様の軸取得・回転処理) ...
+
+  // ヨーピッチロール回転 (テキストボックスからの入力値による回転)
+  // Loop関数はpyrの累積値を微小な角度として毎フレーム適用するため、
+  // 各回転後の軸の再取得は省略しても（見た目上）問題になりにくい。
+  // しかし、厳密にはmousemoveと同様に逐次軸を更新するのが最も正確。
+  matWK = matWK.RotAxis(az, pyr.x[3] * -1.0); // ロール (Z軸周り)
+  matWK = matWK.RotAxis(ay, pyr.x[2] * -1.0); // ヨー (Y軸周り)
+  matWK = matWK.RotAxis(ax, pyr.x[1] * -1.0); // ピッチ (X軸周り)
+
+  matWK = matWK.NormalMat();
+
+  //update
+  if(radioList[0].checked) {
+    ;
+  }
+  else {
+    matWK = matWK.InverseMat(dt);
+  }
+  matWK = matWK.SetCol(0,new N6LVector([1,1,1,1]));
+  matWK = matWK.SetHomo(true);
+  B = new N6LMatrix(matWK);
+  tr = new N6LVector(matWK.x[0]);
+  tr = tr.SetHomo(true);
+  up = new N6LVector(matWK.x[2]);
+  up = up.SetHomo(true);
+  la = new N6LVector(matWK.x[3]);
+  la = la.SetHomo(true);
+  A = matWK.TransposedMat().TranslatedMat(tr.Mul(-1)).ScaleMat(new N6LVector([1,1,1,-1],true)).TransposedMat();
+  //出力用テキストボックス更新のためのAなので同次要素w=1を入れたほうがいいかも
+  A = A.SetCol(0,new N6LVector([1,1,1,1]));
+  A = A.SetHomo(true);
+
+  var rot = matWK.Vector();
+  //reset
+  pyr = new N6LVector([1, 0, 0, 0], true); 
+
+
+  //回転情報を取得してテキストボックスを更新
+  var ea = A.EulerAngle(1,2,3);
+  var elm = document.getElementById('rotEA');
+  var str = String(Math.floor(ea.x[1]*(180.0/Math.PI)*fr)/fr)+','+String(Math.floor(ea.x[2]*(180.0/Math.PI)*fr)/fr)+','+String(Math.floor(ea.x[3]*(180.0/Math.PI)*fr)/fr);
+  elm.value = str;
+
+  rot = A.Vector();
+  elm = document.getElementById('rot');
+  str = 'true,4,'+String(Math.floor(rot.x[0]*fr)/fr)+','+String(Math.floor(rot.x[1]*fr)/fr)+','+String(Math.floor(rot.x[2]*fr)/fr)+','+String(Math.floor(rot.x[3]*fr)/fr);
+  elm.value = str;
+
+  var qt = A.Quaternion();
+  elm = document.getElementById('rotQT');
+  str = 'true,4,'+String(Math.floor(qt.q.x[0]*fr)/fr)+','+String(Math.floor(qt.q.x[1]*fr)/fr)+','+String(Math.floor(qt.q.x[2]*fr)/fr)+','+String(Math.floor(qt.q.x[3]*fr)/fr);
+  elm.value = str;
+
+  elm = document.getElementById('rotMT');
+  str = 'true,4\ntrue,4,'+String(Math.floor(A.x[0].x[0]*fr)/fr)+','+String(Math.floor(A.x[0].x[1]*fr)/fr)+','+String(Math.floor(A.x[0].x[2]*fr)/fr)+','+String(Math.floor(A.x[0].x[3]*fr)/fr) +
+        '\ntrue,4,'+String(Math.floor(A.x[1].x[0]*fr)/fr)+','+String(Math.floor(A.x[1].x[1]*fr)/fr)+','+String(Math.floor(A.x[1].x[2]*fr)/fr)+','+String(Math.floor(A.x[1].x[3]*fr)/fr) +  
+        '\ntrue,4,'+String(Math.floor(A.x[2].x[0]*fr)/fr)+','+String(Math.floor(A.x[2].x[1]*fr)/fr)+','+String(Math.floor(A.x[2].x[2]*fr)/fr)+','+String(Math.floor(A.x[2].x[3]*fr)/fr) +  
+        '\ntrue,4,'+String(Math.floor(A.x[3].x[0]*fr)/fr)+','+String(Math.floor(A.x[3].x[1]*fr)/fr)+','+String(Math.floor(A.x[3].x[2]*fr)/fr)+','+String(Math.floor(A.x[3].x[3]*fr)/fr);
+  elm.innerText = str;
+  elm.value = str;
+
+
+
+
+  // AはUI表示用の純粋な回転行列として、B（位置情報含む）から回転部分のみを抽出
+  // Three.jsのカメラに設定するため、NAS6LIBの行列からThree.jsが必要とする情報を抽出
+  // (tr: 位置, up: 上方向ベクトル, la: 注視点（lookAt）ベクトル)
+  camera.position.set(tr.x[1], tr.x[2], tr.x[3]); // NAS6LベクトルのW,X,Y,ZのオーダーなのでThree.jsのX,Y,Zにマッピング
+  camera.up.set(up.x[1], up.x[2], up.x[3]); // NAS6LベクトルのW,X,Y,ZのオーダーなのでThree.jsのX,Y,Zにマッピング
+  camera.lookAt(la.x[1], la.x[2], la.x[3]); // NAS6LベクトルのW,X,Y,ZのオーダーなのでThree.jsのX,Y,Zにマッピング
+
+
+    // レンダリング
+    renderer.render(scene, camera);
+
+    TMan.timer[id].setalerm(function() { Loop(id); }, 50);  //メインループセット
+  }
+
+  Loop(0);
+}
+
+...
+
+```
+  
+---  
+  
   * Input Handling (Keyboard)  
   * Advanced Topics  
     * Optimization Tips  
