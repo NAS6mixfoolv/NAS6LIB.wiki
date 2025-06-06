@@ -19,31 +19,37 @@ This wiki provides detailed information about NAS6LIB, including tutorials, arch
 Include the necessary JavaScript files in your HTML. You'll typically need `vector.js` as core components.  
 Add other modules like `matrix.js`, `quaternion.js`, `planet.js`, etc., as needed for your specific use case.  
   
-html  
+```html  
   
-<script src="https://nas6mixfoolv.github.io/NAS6LIB/javascripts/nas6lib/vector.js"></script><br>
-<br>
+<script src="https://nas6mixfoolv.github.io/NAS6LIB/javascripts/nas6lib/vector.js"></script><br>  
+<br>  
   
+```  
+    
   * **2. Minimum Sample (2D Vector Addition)**  
 Here's a simple JavaScript example to get started:  
   
-JavaScript  
+```JavaScript  
   
 var v1 = new N6LVector([1, 2]);  
 var v2 = new N6LVector([3, 4]);  
 var v3 = v1.Add(v2);  
 console.log(v3.x); // Result: [4, 6]  
   
+```  
+  
 ---  
   
 # Building the main thread  
   
-HTML  
+```HTML    
   
 <script src="https://nas6mixfoolv.github.io/NAS6LIB/javascripts/nas6lib/timer.js"></script><br>  
 <br>  
   
-JavaScript  
+```  
+  
+```JavaScript  
   
 // You do not usually need to wait for DOMContentLoaded to instantiate N6LTimerMan, but  
 // If there is processing that depends on other DOM elements, execute it in DOMContentLoaded.  
@@ -73,6 +79,8 @@ document.addEventListener('DOMContentLoaded', initializeN6L);
   
 // Alternatively, you can use window.addEventListener('load', initializeN6L);  
 // DOMContentLoaded is faster and more suitable for DOM manipulation.  
+  
+```  
   
 ---  
   
