@@ -61,6 +61,7 @@ This wiki provides detailed information about NAS6LIB, including tutorials, arch
 ---
     
 # Minimal tutorial  
+[Back to Table of contents](#table-of-contents)  
   
 * **Quick Start**  
   
@@ -121,6 +122,7 @@ console.log(v3.x); // Result: [4, 6]
 ---  
     
 # Building the main thread  
+[Back to Table of contents](#table-of-contents)  
   
 HTML  
 ```HTML    
