@@ -44,7 +44,7 @@ This wiki provides detailed information about NAS6LIB, including tutorials, arch
       * [testpoly.htm](#testpolyhtm) **[Already written]**  
       * rottest.htm  
     * Coexistence with Three.js (3JS)  
-      * test3js.htm  
+      * [test3js.htm](#test3jshtm) **[Already written]**  
       * rottest3js.htm  
   * Input Handling (Keyboard)  
   * Advanced Topics  
@@ -565,7 +565,167 @@ JavaScript
   
 # rottest.htm  
 # Coexistence with Three.js (3JS)  
+  
+---  
+  
 # test3js.htm  
+[Back to Table of contents](#table-of-contents)  
+[test3js.htm　Demo (External Link)](https://nas6.net/test3js.htm)  
+[test3js.zip　ZipFile (External Link)](https://nas6.net/test3js.zip)  
+  
+Load the library and set the style in the ＜head＞ section.  
+Write the ＜canvas＞ objects in the ＜body＞ section.  
+
+
+
+HTML  
+  
+```HTML
+
+<head>
+...
+<script src="./javascripts/nas6lib/timer.js"></script>
+<script src="./javascripts/threejs/three.js"></script>
+
+<style>
+article, aside, dialog, figure, footer, header,
+hgroup, menu, nav, section { display: block; }
+#cnv0{
+    position: absolute;
+    float: left;
+    top: 120px;
+    left: 20px;
+    background:#8080b0;
+    border: 2px #000000 solid;
+}
+</style>
+
+...
+
+</head>
+<body text="black" link="#3333cc" vlink="#663399" alink="#cc0000" bgcolor="#faebf1" background="./img/kumausagineko.jpg">
+
+...
+
+<div style = 'width:500px; height:250px; border: 0px; overflow:hidden;'>
+  <canvas id="cnv0" name="cnv0" width="500" height="250"></canvas>
+</div>
+
+
+...
+
+
+</body>
+
+...
+
+
+```
+  
+Init() creates a ThreeJS scene, adds a timer, and then calls Loop() to start the main loop.  
+In Loop(), we directly manipulate the Three.js mesh's rotation. Unlike typical Three.js animations  
+that often rely on requestAnimationFrame for browser-synced updates,  
+here we use N6LTimerMan to drive the rendering loop at a fixed interval of 50 milliseconds.  
+After rendering the scene, Loop() is reset via TMan.timer[id].setalerm() to continue the animation.   
+  
+JavaScript  
+  
+```JavaScript
+
+window.addEventListener("DOMContentLoaded", init);//DOM読み込み終了後init()
+var TMan = new N6LTimerMan();  //タイマーマネージャー
+var TimerID = -1;
+
+function init() {
+  const width = 500;
+  const height = 250;
+
+  const renderer = new THREE.WebGLRenderer({
+    canvas: document.querySelector("#cnv0")
+  });
+  renderer.setPixelRatio(window.devicePixelRatio);
+  renderer.setSize(width, height);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(
+    45,
+    width / height,
+    1,
+    10000
+  );
+  camera.position.set(0, 0, 20);
+
+  // 箱を作成
+  const geometry = new THREE.BoxGeometry(5, 5, 5);
+  const loader = new THREE.TextureLoader();
+  const texture = loader.load('./img/koala.jpg');
+  const textureF = loader.load('./img/koalaF.jpg');
+  // マテリアルにテクスチャーを設定
+  const materials = [
+    new THREE.MeshStandardMaterial({map: textureF}),
+    new THREE.MeshStandardMaterial({map: texture}),
+    new THREE.MeshStandardMaterial({map: texture}),
+    new THREE.MeshStandardMaterial({map: texture}),
+    new THREE.MeshStandardMaterial({map: texture}),
+    new THREE.MeshStandardMaterial({map: texture})
+  ];
+  // メッシュを作成
+  const box = new THREE.Mesh(geometry, materials);
+  box.position.set(0, 0, 8);
+  scene.add(box);
+
+  // 平行光源
+  const light = new THREE.DirectionalLight(0xffffff);
+  light.intensity = 2; // 光の強さを倍に
+  light.position.set(1, 1, 1);
+  // シーンに追加
+  scene.add(light);
+
+  TimerID = TMan.add();
+  Loop(TimerID);  //メインループセット
+
+
+ 
+  function Loop(id) {
+
+    box.rotation.x += 1.0 * Math.PI / 180.0;//x軸回りに1度回転
+    box.rotation.y += 2.0 * Math.PI / 180.0;//y軸回りに2度回転
+    box.rotation.z += 3.0 * Math.PI / 180.0;//z軸回りに3度回転
+
+    // レンダリング
+    renderer.render(scene, camera);
+
+    TMan.timer[id].setalerm(function() { Loop(id); }, 50);  //メインループセット
+  }
+
+<!--
+/*
+  // 初回実行
+  Loop();
+
+  function Loop() {
+    requestAnimationFrame(Loop);
+
+    box.rotation.x += 1.0 * Math.PI / 180.0;//x軸回りに1度回転
+    box.rotation.y += 2.0 * Math.PI / 180.0;//y軸回りに2度回転
+    box.rotation.z += 3.0 * Math.PI / 180.0;//z軸回りに3度回転
+
+    renderer.render(scene, camera);
+  }
+*/
+//-->
+
+}
+
+
+```
+
+
+
+
+
+
+---  
+  
 # rottest3js.htm  
   * Input Handling (Keyboard)  
   * Advanced Topics  
