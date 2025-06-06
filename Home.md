@@ -41,7 +41,7 @@ This wiki provides detailed information about NAS6LIB, including tutorials, arch
     * Runge-Kutta Method  
   * Integration with 3D Rendering Libraries  
     * Coexistence with X3DOM  
-      * testpoly.htm  
+      * [testpoly.htm](#testpolyhtm) **[Already written]**  
       * rottest.htm  
     * Coexistence with Three.js (3JS)  
       * test3js.htm  
@@ -58,6 +58,7 @@ This wiki provides detailed information about NAS6LIB, including tutorials, arch
 # Already written  
   
 # Basic Tutorials  
+  
 ---
     
 # Minimal tutorial  
@@ -119,6 +120,7 @@ console.log(v3.x); // Result: [4, 6]
         * Setting Perspective Projection  
         * Setting Orthographic Projection  
     * Time Management with N6LTimerMan  
+  
 ---  
     
 # Building the main thread  
@@ -170,16 +172,397 @@ document.addEventListener('DOMContentLoaded', initializeN6L);
 [N6LTimerMan Multi-threaded construction　Demo & Explanation (External Link)](https://nas6.net/test3jsexp.htm#mttest)  
   
 ---  
+  
   * Physics Simulations (Kepler & Runge-Kutta)  
     * Kepler Equations  
     * Runge-Kutta Method  
-  * Integration with 3D Rendering Libraries  
-    * Coexistence with X3DOM  
-      * testpoly.htm  
-      * rottest.htm  
-    * Coexistence with Three.js (3JS)  
-      * test3js.htm  
-      * rottest3js.htm  
+# Integration with 3D Rendering Libraries  
+# Coexistence with X3DOM  
+  
+---  
+  
+# testpoly.htm  
+[Back to Table of contents](#table-of-contents)  
+[testpoly.htm　Demo (External Link)](https://nas6.net/testpoly.htm)  
+  
+Load the library and set the style in the <head> section.  
+Write the <x3d> objects in the <body> section.  
+  
+HTML  
+```HTML  
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+
+...
+
+<script language="JavaScript" type="text/javascript" src="./javascripts/x3dom/jquery-2.1.4.min.js" ></script>
+<link rel='stylesheet' type='text/css' href='./javascripts/x3dom/x3dom.css'>
+<script language="JavaScript" type='text/javascript' src='./javascripts/x3dom/x3dom.js'> </script>
+<link rel='stylesheet' type='text/css' href='./javascripts/x3dom/x3dom.css'>
+
+
+<script language="JavaScript" type="text/javascript" src="./javascripts/nas6lib/timer.js"></script>
+<script language="JavaScript" type="text/javascript" src="./javascripts/nas6lib/vector.js"></script>
+<script language="JavaScript" type="text/javascript" src="./javascripts/nas6lib/matrix.js"></script>
+<script language="JavaScript" type="text/javascript" src="./javascripts/nas6lib/quaternion.js"></script>
+<script language="JavaScript" type="text/javascript" src="./javascripts/nas6/help.js"></script>
+<script language="JavaScript" type="text/javascript" src="./javascripts/nas6/testpoly.js"></script>
+
+
+<style>
+article, aside, dialog, figure, footer, header,
+hgroup, menu, nav, section { display: block; }
+#x3dabs{
+    position: absolute;
+    float: left;
+    top: 60px;
+    left: 20px;
+    background:#8080b0;
+    border: 2px #000000 solid;
+}
+</style>
+</head>
+<body text="black" link="#3333cc" vlink="#663399" alink="#cc0000" bgcolor="#faebf1" background="./img/kumausagineko.jpg">
+
+...
+
+<div style = 'width:500px; height:250px; border: 0px; overflow:hidden;'>
+
+<x3d id='x3dabs' width='500px' height='250px'>
+    <scene>
+        <Viewpoint id='viewp001' position='0 3 20' orientation='0 1 0 0' description='camera'></Viewpoint>
+<!--
+        <Viewpoint id='viewp001' position='0 0 200' orientation='0 1 0 0' description='camera'></Viewpoint>
+        <navigationInfo type='"none"' id="navType"></navigationInfo>
+//-->
+
+
+	<directionalLight id="directional" direction='1 -1 1' on ="TRUE" intensity='1.0' shadowIntensity='0.0'></directionalLight> 
+	
+        <Transform center='0 0 0' translation='0 0 8' id='box0' DEF='box0'>
+            <Transform rotation='0 1 0 0' id='box1' DEF='box1'>
+
+<!--
+                <shape>
+                    <appearance>
+                        <ImageTexture  url="./img/koala.jpg"></ImageTexture>
+                        <material diffuseColor='0.8 0.8 0.8'></material>
+                    </appearance>
+                    <Box size = '5 5 5'></Box>
+                </shape>
+//-->
+
+                <Shape DEF='Front'>
+                    <IndexedFaceSet coordIndex='0 4 5 1' texCoordIndex='0 1 2 3'>
+                        <Coordinate DEF='Points' point='2.5 2.5 2.5 2.5 -2.5 2.5 2.5 -2.5 -2.5 2.5 2.5 -2.5 -2.5 2.5 2.5 -2.5 -2.5 2.5 -2.5 -2.5 -2.5 -2.5 2.5 -2.5'></Coordinate>
+                        <TextureCoordinate DEF='DefaultTextureCoordinate' point='0 0 1 0 1 1 0 1'></TextureCoordinate>
+                    </IndexedFaceSet>
+                    <Appearance>
+                        <ImageTexture  url="./img/koalaF.jpg"></ImageTexture>
+                        <TextureTransform DEF='Rotate180' rotation='3.14'></TextureTransform>
+                        <material diffuseColor='0.8 0.8 0.8'></material>
+                    </Appearance>
+                </Shape>
+                <Shape DEF='Back'>
+                    <IndexedFaceSet coordIndex='3 2 6 7' texCoordIndex='0 1 2 3'>
+                        <Coordinate USE='Points'></Coordinate>
+                        <TextureCoordinate USE='DefaultTextureCoordinate'></TextureCoordinate>
+                    </IndexedFaceSet>
+                    <Appearance>
+                        <ImageTexture  url="./img/koala.jpg"></ImageTexture>
+                        <TextureTransform DEF='RotateRight' rotation='-1.57'></TextureTransform>
+                        <material diffuseColor='0.8 0.8 0.8'></material>
+                    </Appearance>
+                </Shape>
+                <Shape DEF='Left'>
+                    <IndexedFaceSet coordIndex='7 6 5 4' texCoordIndex='0 1 2 3'>
+                        <Coordinate USE='Points'></Coordinate>
+                        <TextureCoordinate USE='DefaultTextureCoordinate'></TextureCoordinate>
+                    </IndexedFaceSet>
+                    <Appearance>
+                        <ImageTexture  url="./img/koala.jpg"></ImageTexture>
+                        <TextureTransform USE='RotateRight'></TextureTransform>
+                        <material diffuseColor='0.8 0.8 0.8'></material>
+                    </Appearance>
+                </Shape>
+                <Shape DEF='Right'>
+                    <IndexedFaceSet coordIndex='0 1 2 3' texCoordIndex='0 1 2 3'>
+                        <Coordinate USE='Points'></Coordinate>
+                        <TextureCoordinate USE='DefaultTextureCoordinate'></TextureCoordinate>
+                    </IndexedFaceSet>
+                    <Appearance>
+                        <ImageTexture  url="./img/koala.jpg"></ImageTexture>
+                        <TextureTransform USE='RotateRight'></TextureTransform>
+                        <material diffuseColor='0.8 0.8 0.8'></material>
+                    </Appearance>
+                </Shape>
+                <Shape DEF='Top'>
+                    <IndexedFaceSet coordIndex='0 3 7 4' texCoordIndex='0 1 2 3'>
+                        <Coordinate USE='Points'></Coordinate>
+                        <TextureCoordinate USE='DefaultTextureCoordinate'></TextureCoordinate>
+                    </IndexedFaceSet>
+                    <Appearance>
+                        <ImageTexture  url="./img/koala.jpg"></ImageTexture>
+                        <TextureTransform DEF='RotateLeft' rotation='1.57'></TextureTransform>
+                        <material diffuseColor='0.8 0.8 0.8'></material>
+                    </Appearance>
+                </Shape>
+                <Shape DEF='Bottom'>
+                    <IndexedFaceSet coordIndex='1 5 6 2' texCoordIndex='0 1 2 3'>
+                        <Coordinate USE='Points'></Coordinate>
+                        <TextureCoordinate USE='DefaultTextureCoordinate'></TextureCoordinate>
+                    </IndexedFaceSet>
+                    <Appearance>
+                        <ImageTexture  url="./img/koala.jpg"></ImageTexture>
+                        <TextureTransform USE='Rotate180'></TextureTransform>
+                        <material diffuseColor='0.8 0.8 0.8'></material>
+                    </Appearance>
+                </Shape>
+
+            </Transform>
+        </Transform>
+    </scene>
+</x3d>
+
+</div>
+
+...
+
+
+```
+
+JavaScript  
+```JavaScript  
+
+var chk = false;
+var TMan = new N6LTimerMan();  //timer manager//タイマーマネージャー
+var TimerID = -1;
+var x3domRuntime;
+jQuery(document).ready(function(){
+  TimerID = TMan.add();
+  GLoop(TimerID);  //set main loop//メインループセット
+});
+
+var bx = new N6LVector(new Array('1','0','0','8'), true);  //pos Box//Box座標
+var bm = new N6LMatrix(4).UnitMat();  //mat Box//Box回転行列
+
+var bp = new N6LVector([1, 0, 0, 8, 1, 0, 0, 0], true);  //pos Box//Box座標
+
+
+
+//main loop//メインループ
+function GLoop(id){
+  //x3domRuntimeを保存
+  if(x3domRuntime == undefined) x3domRuntime = document.getElementById('x3dabs').runtime;
+
+  //lib test//ライブラリ検証
+  //N6LVectorTest();  //N6LVector.Sphere4D()???
+  //N6LMatrixTest();  //N6LMatrix.Diagonal & N6LMatrix.DiagonalMat???
+  //N6LQuaternionTest();
+
+
+//普通に行列
+//  var MatWK = new N6LMatrix(4).UnitMat();
+//  var v = new N6LVector(4, false);
+//  //unit vector//単位ベクトル
+//  var ax = new N6LVector(4, true).UnitVec(1);
+//  var ay = new N6LVector(4, true).UnitVec(2);
+//  var az = new N6LVector(4, true).UnitVec(3);
+//
+//  //rot mov obj//物体回転移動
+//  MatWK = MatWK.RotAxis(ay, 1.0 * Math.PI / 180.0);  //around y axis rotate 1 degree//y軸回りに1度回転する回転行列を乗算
+//  //test//ライブラリ行列変換検証
+//  //ay.x[0] = 1.0 * Math.PI / 180.0;
+//  //MatWK = MatWK.RotAxisVec(ay);  //around y axis rotate 1 degree//y軸回りに1度回転する回転行列を乗算
+//  bx = MatWK.Mul(bx);  //pos Box multiply matrix//Box座標に回転行列を乗算して更新
+//
+//  //unit vector//単位ベクトル
+//  ax = ax.UnitVec(1);
+//  ay = ay.UnitVec(2);
+//  az = az.UnitVec(3);
+//  //rot obj//物体回転
+//  MatWK = new N6LMatrix(bm);  //mat Box//Box回転行列
+//  MatWK = MatWK.RotAxis(az, 3.0 * Math.PI / 180.0);  //around z axis rotate 3 degree//z軸回りに3度回転する回転行列を乗算
+//  MatWK = MatWK.RotAxis(ay, 2.0 * Math.PI / 180.0);  //around y axis rotate 2 degree//y軸回りに2度回転する回転行列を乗算
+//  bm = MatWK.RotAxis(ax, 1.0 * Math.PI / 180.0);     //around x axis rotate 1 degree//x軸回りに1度回転する回転行列を乗算
+//
+//  //bm = bm.Quaternion().Matrix().Vector().Matrix();  //test//ライブラリ行列相互変換検証
+//  //var dt = new Array();
+//  //bm = bm.InverseMat(dt).InverseMat(dt);  //test//ライブラリ行列変換検証
+//
+//  v = bm.Vector();  //rot vector//回転行列から回転ベクトルを取得
+//
+//  var angle = bm.EulerAngle(3, 2, 1);  //rotate order ZYX //回転順番 ZYX
+//  var tbx = new N6LVector(bx);
+
+
+//姿勢ベクトル演算
+  var VecWK = new N6LVector([1,0,0,0,1,0,0,0],true);
+  var v = new N6LVector(4, false);
+  //unit vector//単位ベクトル
+  var ax = new N6LVector(4, true).UnitVec(1);
+  var ay = new N6LVector(4, true).UnitVec(2);
+  var az = new N6LVector(4, true).UnitVec(3);
+
+  //rot mov obj//物体回転移動
+  var q = new N6LQuaternion().UnitQuat().RotAxisQuat(ay, 1.0 * Math.PI / 180.0);
+  var pv = new N6LVector([1,0,0,0,q.q.x[0],q.q.x[1],q.q.x[2],q.q.x[3]], true)
+  var pvb = new N6LVector([bp.x[0],bp.x[1],bp.x[2],bp.x[3],1,0,0,0], true);
+  VecWK = pv.PosVecMul(pvb);  //around y axis rotate 1 degree//y軸回りに1度回転する回転行列を乗算
+
+  //unit vector//単位ベクトル
+  ax = ax.UnitVec(1);
+  ay = ay.UnitVec(2);
+  az = az.UnitVec(3);
+  //rot obj//物体回転
+  q = new N6LQuaternion().UnitQuat().RotAxisQuat(az, 3.0 * Math.PI / 180.0);
+  pv = new N6LVector([1,0,0,0,q.q.x[0],q.q.x[1],q.q.x[2],q.q.x[3]], true)
+  pvb = new N6LVector([VecWK.x[0],VecWK.x[1],VecWK.x[2],VecWK.x[3],bp.x[4],bp.x[5],bp.x[6],bp.x[7]], true);
+  VecWK = pvb.PosVecMul(pv);  //around z axis rotate 3 degree//z軸回りに3度回転する回転行列を乗算
+  q = new N6LQuaternion().UnitQuat().RotAxisQuat(ay, 2.0 * Math.PI / 180.0);
+  pv = new N6LVector([1,0,0,0,q.q.x[0],q.q.x[1],q.q.x[2],q.q.x[3]], true)
+  VecWK = VecWK.PosVecMul(pv);  //around z axis rotate 3 degree//z軸回りに3度回転する回転行列を乗算
+  q = new N6LQuaternion().UnitQuat().RotAxisQuat(ax, 1.0 * Math.PI / 180.0);
+  pv = new N6LVector([1,0,0,0,q.q.x[0],q.q.x[1],q.q.x[2],q.q.x[3]], true)
+  bp = VecWK.PosVecMul(pv);  //around z axis rotate 3 degree//z軸回りに3度回転する回転行列を乗算
+
+
+  var tbm = bp.PosVecMatrix();
+  var tbx = tbm.Pos();
+  var v = tbm.Vector();  //rot vector//回転行列から回転ベクトルを取得
+
+  var angle = tbm.EulerAngle(3, 2, 1);  //rotate order ZYX //回転順番 ZYX
+
+  
+  //viewp(); //lookat//注視
+  //moveobj(a, pyr);
+
+  //apply x3dom
+  var pos = tbx.ToX3DOM(true);
+  var elm = document.getElementById('box0');
+  elm.setAttribute('translation', pos.toString());
+  var rot = v.ToX3DOM();
+  elm = document.getElementById('box1');
+  elm.setAttribute('rotation', rot.toString());
+
+  //debug//デバッグ用
+  elm = document.getElementById('debug');
+  elm.innerText = 
+  'EulerAngle(rotate per degree z(3)_y(2)_x(1))\n' + angle.x[0] + ' ' + Math.floor(angle.x[1] * 180.0 / Math.PI) + ' ' + Math.floor(angle.x[2] * 180.0 / Math.PI) + ' ' + Math.floor(angle.x[3] * 180.0 / Math.PI); 
+
+  //elm.innerText = 
+  //'テンキーで操縦\npyr = [' + pyr.x[1] + ', ' +pyr.x[2] + ', ' +pyr.x[3] + ']\nV = ' + V +' a = ' + a;
+
+  //elm = document.getElementById('debug');
+  //elm.innerText = 
+  //bx.x[0] + ' ' + bx.x[1] + ' ' + bx.x[2] + ' ' + bx.x[3] + '\n\n' + 
+  //bm.x[0].x[0] + ' ' + bm.x[0].x[1] + ' ' + bm.x[0].x[2] + ' ' + bm.x[0].x[3] + '\n' +
+  //bm.x[1].x[0] + ' ' + bm.x[1].x[1] + ' ' + bm.x[1].x[2] + ' ' + bm.x[1].x[3] + '\n' +
+  //bm.x[2].x[0] + ' ' + bm.x[2].x[1] + ' ' + bm.x[2].x[2] + ' ' + bm.x[2].x[3] + '\n' +
+  //bm.x[3].x[0] + ' ' + bm.x[3].x[1] + ' ' + bm.x[3].x[2] + ' ' + bm.x[3].x[3];
+
+  TMan.timer[id].setalerm(function() { GLoop(id); }, 50);  //reset main loop//メインループ再セット
+}
+
+//################################################################
+//test code//以下、ライブラリテストコード
+//################################################################
+
+...
+
+
+```
+
+The actual code is almost equivalent to the commented out code, so we will look at the simple commented out parts.  
+We are creating unit matrices and unit vectors for each axis.  
+
+JavaScript  
+  
+```JavaScript  
+
+//普通に行列
+//  var MatWK = new N6LMatrix(4).UnitMat();
+//  var v = new N6LVector(4, false);
+//  //unit vector//単位ベクトル
+//  var ax = new N6LVector(4, true).UnitVec(1);
+//  var ay = new N6LVector(4, true).UnitVec(2);
+//  var az = new N6LVector(4, true).UnitVec(3);
+
+```  
+  
+Move the object in a circle  
+  
+JavaScript  
+  
+```JavaScript  
+
+//  //rot mov obj//物体回転移動
+//  MatWK = MatWK.RotAxis(ay, 1.0 * Math.PI / 180.0);  //around y axis rotate 1 degree//y軸回りに1度回転する回転行列を乗算
+...
+//  bx = MatWK.Mul(bx);  //pos Box multiply matrix//Box座標に回転行列を乗算して更新
+
+```  
+  
+Rotate an object in place  
+  
+JavaScript  
+  
+```JavaScript  
+
+//  //unit vector//単位ベクトル
+//  ax = ax.UnitVec(1);
+//  ay = ay.UnitVec(2);
+//  az = az.UnitVec(3);
+//  //rot obj//物体回転
+//  MatWK = new N6LMatrix(bm);  //mat Box//Box回転行列
+//  MatWK = MatWK.RotAxis(az, 3.0 * Math.PI / 180.0);  //around z axis rotate 3 degree//z軸回りに3度回転する回転行列を乗算
+//  MatWK = MatWK.RotAxis(ay, 2.0 * Math.PI / 180.0);  //around y axis rotate 2 degree//y軸回りに2度回転する回転行列を乗算
+//  bm = MatWK.RotAxis(ax, 1.0 * Math.PI / 180.0);     //around x axis rotate 1 degree//x軸回りに1度回転する回転行列を乗算
+
+```  
+  
+Get rotation vector etc.  
+  
+JavaScript  
+  
+```JavaScript  
+
+//  v = bm.Vector();  //rot vector//回転行列から回転ベクトルを取得
+//
+//  var angle = bm.EulerAngle(3, 2, 1);  //rotate order ZYX //回転順番 ZYX
+//  var tbx = new N6LVector(bx);
+
+```  
+  
+Apply the changes to x3dom and finally reset the main loop to continue.  
+  
+JavaScript  
+  
+```JavaScript  
+
+  //apply x3dom
+  var pos = tbx.ToX3DOM(true);
+  var elm = document.getElementById('box0');
+  elm.setAttribute('translation', pos.toString());
+  var rot = v.ToX3DOM();
+  elm = document.getElementById('box1');
+  elm.setAttribute('rotation', rot.toString());
+
+...
+
+  TMan.timer[id].setalerm(function() { GLoop(id); }, 50);  //reset main loop//メインループ再セット
+
+
+```  
+
+---  
+  
+# rottest.htm  
+# Coexistence with Three.js (3JS)  
+# test3js.htm  
+# rottest3js.htm  
   * Input Handling (Keyboard)  
   * Advanced Topics  
     * Optimization Tips  
