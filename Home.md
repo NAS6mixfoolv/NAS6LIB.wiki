@@ -5,6 +5,7 @@ This wiki provides detailed information about NAS6LIB, including tutorials, arch
 ---  
   
 ### Table of contents  
+* Basic Tutorials
   * [Minimal tutorial](#minimal-tutorial)
   * [Building the main thread](#building-the-main-thread)
   
