@@ -198,18 +198,17 @@ HTML
 
 ...
 
-<script language="JavaScript" type="text/javascript" src="./javascripts/x3dom/jquery-2.1.4.min.js" ></script>
-<link rel='stylesheet' type='text/css' href='./javascripts/x3dom/x3dom.css'>
-<script language="JavaScript" type='text/javascript' src='./javascripts/x3dom/x3dom.js'> </script>
+<script src="./javascripts/x3dom/jquery-2.1.4.min.js" ></script>
+<script src='./javascripts/x3dom/x3dom.js'> </script>
 <link rel='stylesheet' type='text/css' href='./javascripts/x3dom/x3dom.css'>
 
 
-<script language="JavaScript" type="text/javascript" src="./javascripts/nas6lib/timer.js"></script>
-<script language="JavaScript" type="text/javascript" src="./javascripts/nas6lib/vector.js"></script>
-<script language="JavaScript" type="text/javascript" src="./javascripts/nas6lib/matrix.js"></script>
-<script language="JavaScript" type="text/javascript" src="./javascripts/nas6lib/quaternion.js"></script>
-<script language="JavaScript" type="text/javascript" src="./javascripts/nas6/help.js"></script>
-<script language="JavaScript" type="text/javascript" src="./javascripts/nas6/testpoly.js"></script>
+<script src="./javascripts/nas6lib/timer.js"></script>
+<script src="./javascripts/nas6lib/vector.js"></script>
+<script src="./javascripts/nas6lib/matrix.js"></script>
+<script src="./javascripts/nas6lib/quaternion.js"></script>
+<script src="./javascripts/nas6/help.js"></script>
+<script src="./javascripts/nas6/testpoly.js"></script>
 
 
 <style>
