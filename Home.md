@@ -9,7 +9,7 @@ Please read the machine translation.
 
 ### * **Upcoming explanations**  
   * [Basic Tutorials](Basic-Tutorials)  
-    * [Minimal tutorial](Basic-Tutorials#minimal-tutorial) **[Already written]**  
+    * [Minimal tutorial](Basic-Tutorials#minimal-tutorial)  
     * Matrices and Vectors (Fundamental Operations)  
       * N6LMatrix & N6LVector basics  
         * Creation, initialization  
@@ -36,17 +36,17 @@ Please read the machine translation.
         * Setting Perspective Projection  
         * Setting Orthographic Projection  
     * Time Management with N6LTimerMan  
-      * [Building the main thread](Basic-Tutorials#building-the-main-thread) **[Already written]**  
-  * Physics Simulations (Kepler & Runge-Kutta)  
-    * Kepler Equations  
-    * Runge-Kutta Method  
+      * [Building the main thread](Basic-Tutorials#building-the-main-thread)  
+  * [Physics Simulations (Kepler & Runge-Kutta)](Physics-Simulations-(Kepler-&-Runge‐Kutta))  
+    * [Kepler Equations](Physics-Simulations-(Kepler-&-Runge‐Kutta)#kepler-equations)  
+    * [Runge-Kutta Method](Physics-Simulations-(Kepler-&-Runge‐Kutta)#runge-kutta-method)  
   * [Integration with 3D Rendering Libraries](Integration-with-3D-Rendering-Libraries)  
     * Coexistence with X3DOM  
-      * [testpoly.htm](Integration-with-3D-Rendering-Libraries#testpolyhtm) **[Already written]**  
-      * [rottest.htm](Integration-with-3D-Rendering-Libraries#rottesthtm) **[Already written]**  
+      * [testpoly.htm](Integration-with-3D-Rendering-Libraries#testpolyhtm)  
+      * [rottest.htm](Integration-with-3D-Rendering-Libraries#rottesthtm)  
     * Coexistence with Three.js (3JS)  
-      * [test3js.htm](Integration-with-3D-Rendering-Libraries#test3jshtm) **[Already written]**  
-      * [rottest3js.htm](Integration-with-3D-Rendering-Libraries#rottest3jshtm) **[Already written]**  
+      * [test3js.htm](Integration-with-3D-Rendering-Libraries#test3jshtm)  
+      * [rottest3js.htm](Integration-with-3D-Rendering-Libraries#rottest3jshtm)  
   * Input Handling (Keyboard)  
   * Advanced Topics  
     * Optimization Tips  
