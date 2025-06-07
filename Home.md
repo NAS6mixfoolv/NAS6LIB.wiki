@@ -49,9 +49,9 @@ Please read the machine translation.
       * [test3js.htm](Integration-with-3D-Rendering-Libraries#test3jshtm)  
       * [rottest3js.htm](Integration-with-3D-Rendering-Libraries#rottest3jshtm)  
   * Input Handling (Keyboard)  
-  * Custom ThreeJS Shaders  
-    * TransparentShader.js  
-    * WaterPlane.js  
+  * [Custom ThreeJS Shaders](Custom-ThreeJS-Shaders)  
+    * [TransparentShader.js](Custom-ThreeJS-Shaders#transparentshaderjs)  
+    * [WaterPlane.js](Custom-ThreeJS-Shaders#waterplanejs)  
   * Advanced Topics  
     * Optimization Tips  
     * Debugging Numerical Issues  
@@ -80,6 +80,7 @@ Please read the machine translation.
     * [DeepRelativityDiscussion.md](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/DeepRelativityDiscussion.md)
   
 * **Advanced documentation**  
+  * [Custom ThreeJS Shaders](Custom-ThreeJS-Shaders)  
   * **Related articles**  
   
 ---  
