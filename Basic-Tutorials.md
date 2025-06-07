@@ -113,3 +113,5 @@ document.addEventListener('DOMContentLoaded', initializeN6L);
 [N6LTimerMan Multi-threaded construction　Demo & Explanation (External Link)](https://nas6.net/test3jsexp.htm#mttest)  
   
 ---  
+
+[Back to Table of contents](Home#table-of-contents)  
