@@ -474,7 +474,7 @@ JavaScript
 var q1 = new N6LQuaternion([1, 0, 0, 1]);
 var q2 = new N6LQuaternion([1, 0, 1, 0]);
 var q3 = q1.Mul(q2);
-console.log(q3.q.x); // Result: [1, -1, 1, 1]
+console.log(q3.q.x); // Result: [0.5, -0.5, 0.5, 0.5]
 var q4 = q3.NormalQuat();
 console.log(q4.q.x); // Result: [0.5, -0.5, 0.5, 0.5]
 
