@@ -36,7 +36,7 @@ Please read the machine translation.
         * Setting Perspective Projection  
         * Setting Orthographic Projection  
     * Time Management with N6LTimerMan  
-      * [Building the main thread](#building-the-main-thread) **[Already written]**  
+      * [Building the main thread](Basic-Tutorials#building-the-main-thread) **[Already written]**  
   * Physics Simulations (Kepler & Runge-Kutta)  
     * Kepler Equations  
     * Runge-Kutta Method  
