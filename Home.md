@@ -49,6 +49,9 @@ Please read the machine translation.
       * [test3js.htm](Integration-with-3D-Rendering-Libraries#test3jshtm)  
       * [rottest3js.htm](Integration-with-3D-Rendering-Libraries#rottest3jshtm)  
   * Input Handling (Keyboard)  
+  * Custom ThreeJS Shaders  
+    * TransparentShader.js  
+    * WaterPlane.js  
   * Advanced Topics  
     * Optimization Tips  
     * Debugging Numerical Issues  
