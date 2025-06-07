@@ -2,7 +2,7 @@
 [Back to Table of contents](Home#table-of-contents)  
   
 ---
-    
+  
 # Minimal tutorial  
   
 * **Quick Start**  
@@ -35,18 +35,168 @@ console.log(v3.x); // Result: [4, 6]
   
 ---  
 
-    * Matrices and Vectors (Fundamental Operations)  
-      * N6LMatrix & N6LVector basics  
-        * Creation, initialization  
-        * Addition, subtraction, multiplication (vectors and matrices, matrices and matrices), Division (for convenience)  
-        * Normalization, finding length  
-        * Inner product, cross product (Vector)  
-        * Transpose, inverse matrix (Matrix)  
-        * Coordinate transformation basics  
-          * Creating and applying rotation, translation, and scale matrices  
-          * Conversion between local and world coordinates  
-          * Homogeneous Coordinates & the bHomo Flag  
+# Matrices and Vectors (Fundamental Operations)  
+[Back to Table of contents](Home#table-of-contents)  
+  
+#  * N6LMatrix & N6LVector basics  
+  
+Loading the Library  
+  
+HTML  
+  
+```HTML  
+  
+<script src="https://nas6mixfoolv.github.io/NAS6LIB/javascripts/nas6lib/vector.js"></script>  
+<script src="https://nas6mixfoolv.github.io/NAS6LIB/javascripts/nas6lib/matrix.js"></script>  
+<script src="https://nas6mixfoolv.github.io/NAS6LIB/javascripts/nas6lib/quaternion.js"></script>  
+  
+  
+```  
+  
+---  
+
+#    * Creation, initialization  
+[Back to Table of contents](Home#table-of-contents)  
+  
+**elements order is w-x-y-z-...**  
+  
+JavaScript    
+  
+```JavaScript  
+
+//Fourth-order vector
+var veca = new N6LVector(4);
+//Homo fourth-order vector
+var vecb = new N6LVector(4, true);
+//Third-order vector
+var vecc = new N6LVector(new Array(1, 2, 3));
+//x-axis unit homo fourth-order vector
+var vecd = new N6LVector(new Array(1, 1, 0, 0), true);
+var vece = new N6LVector([1, 1, 0, 0], true);
+var vecf = new N6LVector(4, true).UnitVec(1);
+//zero homo fourth-order vector
+var vecg = new N6LVector(new Array(1, 0, 0, 0), true);
+var vech = new N6LVector([1, 0, 0, 0], true);
+var veci = new N6LVector(4, true).ZeroVec();
+//deep copy
+var vecf = new N6LVector(veci);
+
+//4 rows and 4 columns
+var mata = new N6LMatrix(4);
+//4 rows and 8 columns
+var matb = new N6LMatrix(4, 8);
+//4 rows and 4 columns unit matrix
+var matc = new N6LMatrix(new Array(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1), 4, 4);
+var matd = new N6LMatrix(new Array(
+      new N6LVector(new Array(1, 0, 0, 0)),
+      new N6LVector(new Array(0, 1, 0, 0)), 
+      new N6LVector(new Array(0, 0, 1, 0)),
+　    new N6LVector(new Array(0, 0, 0, 1)) ));
+var mate = new N6LMatrix([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]] );
+//deep copy
+var matf = new N6LMatrix(mate); 
+/*
+note:Fourth-order or more is considered to be a homogeneous coordinates
+If you want to make a fourth-order or more conventional coordinate N6LMatrix.SetHomo(false)**
+Please continue to build declaration
+*/
+
+```
+  
+---  
+
+#    * Addition, subtraction, multiplication (vectors and matrices, matrices and matrices), Division (for convenience)  
+[Back to Table of contents](Home#table-of-contents)  
+JavaScript    
+  
+```JavaScript  
+
+/*
+When bHomo=true, the w element is skipped.
+*/
+
+//[1, 2] + [3, 4] = [4, 6]
+var v1 = new N6LVector([1, 2]);
+var v2 = new N6LVector([3, 4]);
+var v3 = v1.Add(v2);
+console.log(v3.x); // Result: [4, 6]  
+//[1, 2] + 3 = [4, 5]
+var v4 = v1.Add(3);
+console.log(v4.x); // Result: [4, 5]  
+
+//[3, 4] - [1, 2] = [2, 2]
+var v5 = v2.Sub(v1);
+console.log(v5.x); // Result: [2, 2]  
+//[3, 4] - 2 = [1, 2]
+var v6 = v2.Sub(2);
+console.log(v6.x); // Result: [1, 2]  
+
+//[1, 2] * [3, 4] = 11
+var n1 = v1.Mul(v2);
+console.log(n1); // Result: 11  
+//[1, 2] * [[1, 2], [3, 4]] = [7, 10]
+var m1 = new N6LMatrix([[1, 2], [3, 4]]);
+var v7 = v1.Mul(m1);
+console.log(v7.x); // Result: [7, 10]  
+//[1, 2] * 2 = [2, 4]
+var v8 = v1.Mul(2);
+console.log(v8.x); // Result: [2, 4]  
+
+//[3, 4] / [1, 2] = 5
+var n2 = v2.Div(v1);
+consaole.log(n2); // Result: 5  
+//[3, 4] / [[1, 2], [3, 4]] = [2.333..., 2.5]
+var v9 = v2.Div(m1);
+console.log(v9.x); // Result: [2.333..., 2.5]  
+//[3, 4] / 2 = [1.5, 2]
+var v10 = v2.Div(2);
+console.log(v10.x); // Result: [1.5, 2]  
+
+//
+
+
+
+```
+  
+---  
+
+#    * Normalization, finding length  
+[Back to Table of contents](Home#table-of-contents)  
+  
+---  
+
+#    * Inner product, cross product (Vector)  
+[Back to Table of contents](Home#table-of-contents)  
+  
+---  
+
+#    * Transpose, inverse matrix (Matrix)  
+[Back to Table of contents](Home#table-of-contents)  
+  
+---  
+
+#    * Coordinate transformation basics  
+[Back to Table of contents](Home#table-of-contents)  
+  
+---  
+
+#      * Creating and applying rotation, translation, and scale matrices  
+[Back to Table of contents](Home#table-of-contents)  
+  
+---  
+
+#      * Conversion between local and world coordinates  
+[Back to Table of contents](Home#table-of-contents)  
+  
+---  
+
+#      * Homogeneous Coordinates & the bHomo Flag  
+[Back to Table of contents](Home#table-of-contents)  
+  
+---  
+
     * Quaternions (N6LQuaternion)  
+[Back to Table of contents](Home#table-of-contents)  
       * Quaternion basics  
         * Benefits of quaternions as rotation representation (avoiding gimbal lock, etc.)  
         * Creation, initialization  
