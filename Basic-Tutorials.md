@@ -146,20 +146,20 @@ console.log(v8.x); // Result: [2, 4]
 
 //[3, 4] / [1, 2] = 5
 var n2 = v2.Div(v1);
-consaole.log(n2); // Result: 5  
-//[3, 4] / [[1, 2], [3, 4]] = [2.333..., 2.5]
+console.log(n2); // Result: 5  
+//[3, 4] / [[1, 2], [3, 4]] = [4.333..., 2.5]
 var v9 = v2.Div(m1);
-console.log(v9.x); // Result: [2.333..., 2.5]  
+console.log(v9.x); // Result: [4.333..., 2.5]  
 //[3, 4] / 2 = [1.5, 2]
 var v10 = v2.Div(2);
 console.log(v10.x); // Result: [1.5, 2]  
 
 //Matrix
 
-//[[1, 2], [3, 4]] + [[2, 4], [6, 8]] = [[3, 5], [9, 12]]
+//[[1, 2], [3, 4]] + [[2, 4], [6, 8]] = [[3, 6], [9, 12]]
 var m2 = new N6LMatrix([[2, 4], [6, 8]]);
 var m3 = m1.Add(m2);
-console.log(m3.x); // Result: [[3, 5], [9, 12]]  
+console.log(m3.x); // Result: [[3, 6], [9, 12]]  
 //[[1, 2], [3, 4]] + 2 = [[3, 4], [5, 6]]
 var m4 = m1.Add(2);
 console.log(m4.x); // Result: [[3, 4], [5, 6]]  
@@ -181,9 +181,9 @@ console.log(v11.x); // Result: [5, 11]
 var m8 = m1.Mul(2);
 console.log(m8.x); // Result: [[2, 4], [6, 8]]
 
-//[[2, 4], [6, 8]] / [[1, 2], [3, 4]] = [[3.333..., 2], [8.666..., 4]]
+//[[2, 4], [6, 8]] / [[1, 2], [3, 4]] = [[3.333..., 2], [8.666..., 5]]
 var m9 = m2.Div(m1);
-console.log(m9.x); // Result: [[3.333..., 2], [8.666..., 4]]  
+console.log(m9.x); // Result: [[3.333..., 2], [8.666..., 5]]  
 //[[2, 4], [6, 8]] / [1, 2] = [4, 10]
 var v12 = m2.Div(v1);
 console.log(v12.x); // Result: [4, 10]  
@@ -208,13 +208,13 @@ JavaScript
 var v1 = new N6LVector([3, 4]);
 var n1 = v1.Abs();  
 console.log(n1); // Result: 5  
-//[3, 4].Normal() = [3/5, 4/5]
+//[3, 4].Normal() = [3/5=0.6, 4/5=0.8]
 var v2 = v1.NormalVec();
-console.log(v2.x); // Result: [3/5, 4/5]
-//[3, 4].Normal([6, 8]) = [3/5, 4/5]
+console.log(v2.x); // Result: [3/5=0.6, 4/5=0.8]
+//[3, 4].Normal([6, 8]) = [3/5=0.6, 4/5=0.8]
 var v3 = new N6LVector([6, 8]);
 var v4 = v1.NormalVec(v3);
-console.log(v4.x); // Result: [3/5, 4/5]
+console.log(v4.x); // Result: [3/5=0.6, 4/5=0.8]
 
 //Matrix
 
