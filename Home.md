@@ -10,17 +10,17 @@ Please read the machine translation.
 ### * **Upcoming explanations**  
   * [Basic Tutorials](Basic-Tutorials)  
     * [Minimal tutorial](Basic-Tutorials#minimal-tutorial)  
-    * Matrices and Vectors (Fundamental Operations)  
+    * [Matrices and Vectors (Fundamental Operations)](Basic-Tutorials#matrices-and-vectors-fundamental-operations)  
       * N6LMatrix & N6LVector basics  
-        * Creation, initialization  
-        * Addition, subtraction, multiplication (vectors and matrices, matrices and matrices), Division (for convenience)  
-        * Normalization, finding length  
-        * Inner product, cross product (Vector)  
-        * Transpose, inverse matrix (Matrix)  
+        * [Creation, initialization](Basic-Tutorials#-creation-initialization)  
+        * [Addition, subtraction, multiplication (vectors and matrices, matrices and matrices), Division (for convenience)](Basic-Tutorials#-addition-subtraction-multiplication-vectors-and-matrices-matrices-and-matrices-division-for-convenience)  
+        * [Normalization, Absolute Value](Basic-Tutorials#-normalization-absolute-value)  
+        * [Inner product, cross product (Vector)](Basic-Tutorials#-inner-product-cross-product-vector)  
+        * [Transpose, inverse matrix (Matrix)](Basic-Tutorials#-transpose-inverse-matrix-matrix)  
         * Coordinate transformation basics  
-          * Creating and applying rotation, translation, and scale matrices  
-          * Conversion between local and world coordinates  
-          * Homogeneous Coordinates & the bHomo Flag  
+          * [Creating and applying rotation, translation, and scale matrices](Basic-Tutorials#-creating-and-applying-rotation-translation-and-scale-matrices)  
+          * [Conversion between local and world coordinates](Basic-Tutorials#-conversion-between-local-and-world-coordinates)  
+          * [Homogeneous Coordinates & the bHomo Flag](Basic-Tutorials#-homogeneous-coordinates--the-bhomo-flag)  
     * Quaternions (N6LQuaternion)  
       * Quaternion basics  
         * Benefits of quaternions as rotation representation (avoiding gimbal lock, etc.)  
