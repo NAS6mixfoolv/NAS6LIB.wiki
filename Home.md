@@ -56,4 +56,27 @@ Please read the machine translation.
   
 ---  
   
+# Study order  
+  
+* **Beginner documentation**  
+  * [Minimal tutorial](Basic-Tutorials#minimal-tutorial)  
+  * [Building the main thread](Basic-Tutorials#building-the-main-thread)  
+  * [Integration with 3D Rendering Libraries](Integration-with-3D-Rendering-Libraries)  
+  * **Related articles**  
+    * [README.md](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/README.md)
+    * [ClassMethod.md](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/ClassMethod.md)
+    * [Matrices and Vectors (Fundamental Operations)](Basic-Tutorials#matrices-and-vectors-fundamental-operations)  
+  
+* **Intermediate documentation**  
+  * [Physics Simulations (Kepler & Runge-Kutta)](Physics-Simulations-(Kepler-&-Runge‐Kutta))  
+  * **Related articles**  
+    * [AddvancedReadMe.md](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/AddvancedReadMe.md)
+    * [DeepRelativityDiscussion.md](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/DeepRelativityDiscussion.md)
+  
+* **Advanced documentation**  
+  * **Related articles**  
+  
+---  
+  
+[Back to Table of contents](#table-of-contents)  
   
