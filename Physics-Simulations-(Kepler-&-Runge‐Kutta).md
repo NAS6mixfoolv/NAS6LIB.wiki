@@ -2,11 +2,69 @@
 [Back to Table of contents](Home#table-of-contents)  
 [solarsystem.htm　Demo (External Link)](https://nas6.net/solarsystem.htm)  
 [solarsystem.zip　ZipFile (External Link)](https://nas6.net/solarsystem.zip)  
-
-A look at the solarsystem overview  
-Loading the Library  
   
-HTML  
+This page provides an overview of the solar system simulation project,  
+which leverages X3DOM for 3D rendering and custom JavaScript libraries (NAS6LIB) for physics calculations.  
+You can explore the solar system dynamics using two distinct orbital calculation methods: the faster,  
+approximate Keplerian Equations and the more accurate, computationally intensive N-body Runge-Kutta Method.  
+
+* **A look at the solarsystem overview**  
+  
+This section outlines the core processes that drive the solar system simulation,  
+from initial setup to real-time screen updates, based on the chosen physics model.  
+
+* **1.Initialization Process**
+  This phase sets up the initial conditions for the celestial bodies and the simulation engine.  
+  It determines the starting positions and velocities of planets based on the current date.  
+  
+  * **1.A. Initialization with Kepler Equations**  
+    When the Keplerian method is selected, this sub-process initializes the simulation using simpler, analytical orbital calculations.  
+    * **1.A.1. Initialization of Planet Information (N6LMassPoint)**  
+      This step involves calculating each planet's initial position and velocity based on its orbital elements and the current simulation date.    
+      These are then stored in N6LMassPoint objects, which are simplified representations of celestial bodies used for calculations.  
+  
+  * **1.B. Initialization with Runge-Kutta Method**  
+    If the N-body Runge-Kutta method is chosen, this more complex initialization prepares the system for  
+    dynamic gravitational interactions between all bodies.  
+    * **1.B.1. Initialization of Planet Information (N6LMassPoint)**  
+      Similar to the Keplerian method, this involves calculating initial positions and velocities for all planets.  
+      However, these N6LMassPoint objects will later be used by the Runge-Kutta solver to account for mutual gravitational pulls.  
+    * **1.B.2. Initialization of Runge-Kutta Method (N6LRngKt)**  
+      This crucial step initializes the N6LRngKt solver with the set of N6LMassPoint objects and the chosen time step.    
+      It prepares the solver to perform iterative calculations, predicting the future states of all interacting bodies.  
+  
+* **2.Screen Update**  
+This phase continuously refreshes the visual representation of the solar system in the X3D scene,  
+translating calculated physical positions into rendered 3D objects.  
+
+  * **2.A. Screen Update with Kepler Equations**
+  For the Keplerian method, the screen update re-initializes planet positions for the new simulation time  
+  and refreshes their visual representations.  
+    * **2.A.1. Re-Initialization of Planet Information (N6LMassPoint)**  
+    At each frame update, PlanetInit is called again to calculate the exact position of each planet based  
+    on the new elapsed time according to Kepler's laws. The N6LMassPoint objects are then updated with these fresh positions.  
+  
+  * **2.B. Screen Update with Runge-Kutta Method**  
+    When using the Runge-Kutta method, the screen update involves advancing the N-body simulation through its iterative solver  
+    and then refreshing the visual scene.  
+    * **2.B.1. Update of Runge-Kutta Method (N6LRngKt)**  
+      The N6LRngKt solver performs multiple sub-steps for each frame to accurately integrate the gravitational forces  
+      between all planets. After these calculations, the N6LMassPoint objects hold the updated positions and velocities,  
+      which are then used to refresh the X3D scene.  
+
+---  
+  
+**Loading the Library**  
+This section details the external JavaScript and CSS libraries required for the solar system simulation to function,  
+as well as the custom libraries providing its core functionalities.  
+
+  
+**HTML**  
+The HTML code snippet demonstrates how essential libraries are included. jQuery is used for DOM manipulation and event handling,  
+while X3DOM powers the 3D rendering of the celestial bodies and their orbits.  
+The NAS6LIB custom libraries (e.g., vector.js, matrix.js, planet.js, rngkt.js) provide the mathematical utilities  
+and physics models for the simulation.  
+
   
 ```HTML  
 
@@ -26,7 +84,9 @@ HTML
 
 ```
 
-JavaScript  
+**JavaScript**  
+This refers to the main JavaScript file (solarsystem.js) that orchestrates the entire simulation logic,  
+integrating the loaded libraries and handling user interactions.  
   
 ```JavaScript  
 
@@ -597,11 +657,48 @@ function setline() {
 
 ```  
   
-A framework for initialization and main loop  
-Updates the camera viewpoint (position, orientation, and center of rotation) in the X3D scene.  
-Updates the translation (position) of X3DOM sphere elements to reflect calculated planet positions.  
+* **A Framework for Initialization and Main Loop**  
+This part describes the overarching structure of the simulation, including how it starts, runs its main animation cycle,  
+and updates key visual elements like camera viewpoints and planet positions in the X3D scene.  
   
-JavaScript  
+  * **Initialization on Document Ready:**
+  The jQuery(document).ready() block ensures that the core simulation setup runs only after the entire HTML document has been loaded.  
+  It sets the initial date, resets UI fields, initializes simulation parameters, and schedules the start of the main animation loop.  
+  
+  * **Main Animation Loop (GLoop(id)):**
+  This is the heart of the simulation, responsible for continuously updating the 3D scene. It first ensures the X3DOM runtime is available,  
+  then updates the camera's viewpoint (viewp()), manages data loading/waiting states (onWaiting()),  
+  and executes the simulation's physics updates if running (onRunning()). The loop reschedules itself using  
+  a custom timer manager (TMan) to maintain a consistent animation rate.  
+
+  * **init(b):**
+  This function sets critical simulation parameters based on user input. It controls the simulation's Speed and Zoom levels,  
+  and most importantly, determines whether the Keplerian (CalcWay = 0) or N-body Runge-Kutta (CalcWay = 1) method  
+  will be used for calculations. It then calls the appropriate initialization function (InitKepler() or InitRelative()).  
+  
+  * **onWaiting():**  
+  This function handles the state where the simulation is waiting for essential data (e.g., planet orbital elements from CSV)  
+  to be loaded or for initial setup to complete. Once ready, it updates the visual elements (setmp(), setline()) and,  
+  if enabled, transitions the simulation to the running state.  
+  
+  * **onRunning():**  
+  Executed when the simulation is actively running, this function manages the accumulated simulation time (time) and the time step (dt).  
+  It then dispatches to the appropriate frame update function, either UpdateFrameRelative() for N-body calculations  
+  or UpdateFrameKepler() for Keplerian calculations, driving the core physics engine.  
+  
+  * **setmp():**  
+  This function takes the calculated positions of the planets (from the mp array, which holds N6LMassPoint objects)  
+  and applies them as translation attributes to the corresponding X3DOM sphere elements in the 3D scene.  
+  It also handles necessary coordinate system conversions and scaling (using CNST_AU and Zoom) to correctly display the planets  
+  in the X3DOM environment.  
+  
+  * **viewp():**  
+  Responsible for updating the camera's perspective within the X3D scene. It retrieves the current camera state,  
+  calculates the target position based on the user-selected planet (scaled and adjusted for X3DOM's coordinate system),  
+  and then sets the position, orientation, and centerOfRotation attributes of the X3D Viewpoint element,  
+  allowing for dynamic camera movement and rotation around the chosen celestial body.  
+  
+**JavaScript**  
   
 ```JavaScript  
 
@@ -743,9 +840,31 @@ function viewp() {
 
 ```
   
-Planet Initialization and Data Handling  
+* **Planet Initialization and Data Handling**  
+This section describes how the simulation retrieves and processes planet data, and how it calculates their initial positions  
+and velocities based on their orbital elements.  
   
-JavaScript  
+  * **PlanetInit(dat):**  
+  This function serves as the primary entry point for initializing or updating planet positions based on a given date (dat).  
+  If planet data has not yet been loaded (fFst > 0), it triggers the asynchronous loading of orbital data from PData000.txt via readCSV().  
+  Once data is available, it iterates through each planet, calculates its position using Kepler's laws (planet[i].kepler()),  
+  and converts these positions from the orbital plane to the standard ecliptic plane (planet[i].ecliptic()).  
+  It also approximates the initial velocity and creates N6LMassPoint objects for subsequent physics calculations.  
+  
+  * **readedCSV(res):**
+  This is a callback function executed after the CSV data containing planet orbital elements is successfully read.  
+  It parses each row of the CSV data, extracting parameters like name, epoch, semi-major axis, eccentricity, inclination, mass, and radius.  
+  It then uses these parameters to create and initialize N6LPlanet objects, which encapsulate the orbital mechanics,  
+  and N6LMassPoint objects, which represent the planets for the physics engine.  
+
+  * **setline():**  
+  This function is responsible for drawing the orbital paths of the planets in the X3D scene. For each planet (excluding the Sun),  
+  it calculates a series of points along its orbit by applying Kepler's laws for a full revolution.  
+  These points are then formatted into a string for X3DOM's IndexedLineSet element, creating a visual representation of the orbit.  
+  It also calculates and applies the necessary rotations to correctly orient these orbits in the 3D ecliptic coordinate system  
+  based on the planet's orbital inclination and other angular parameters.  
+  
+**JavaScript**  
   
 ```JavaScript  
 
@@ -983,10 +1102,21 @@ function setline() {
 # Kepler Equations  
 [Back to Table of contents](Home#table-of-contents)  
   
-Initializes the simulation for Keplerian orbit calculations.  
-Updates the simulation frame based on Keplerian orbital mechanics.  
+This section details the implementation of the Keplerian orbital calculation method, which provides  
+a computationally light way to simulate planetary motion around a central body.  
   
-JavaScript  
+* **InitKepler():**
+This function specifically initializes the simulation when the Keplerian method is chosen.  
+It ensures that planet data is loaded (if not already), obtains the current date from the UI, and then calls PlanetInit()  
+to calculate the initial positions of all planets based on this date using Keplerian mechanics.  
+  
+* **UpdateFrameKepler():**
+This function updates the simulation frame when using Keplerian orbital mechanics. It advances the total simulation time (time)  
+by the defined time step (dt) and calculates a new simulation date. Crucially, it then calls PlanetInit() again  
+with this new date to re-calculate the position of each planet precisely for that moment in time.  
+Finally, it updates the visual elements in the X3DOM scene (setmp()) and the date display in the UI (setday()).  
+  
+**JavaScript**  
   
 ```JavaScript  
 
@@ -1026,10 +1156,24 @@ function UpdateFrameKepler() {
 # Runge-Kutta Method  
 [Back to Table of contents](Home#table-of-contents)  
   
-Initializes the simulation for N-body (relative) calculations.  
-Updates the simulation frame using the N-body (relative) calculation method.  
+This section describes the implementation of the Runge-Kutta method for N-body simulations,  
+offering a higher fidelity approach to modeling the gravitational interactions between multiple celestial bodies.  
   
-JavaScript  
+* **InitRelative():**
+This function initializes the simulation when the N-body (relative) calculation method is selected.  
+After ensuring planet data is loaded and obtaining the current date, it calls PlanetInit() to get the initial positions.  
+It then sets the time step (dt) specifically for the N-body simulation (in seconds).  
+Finally, it creates copies of the initial N6LMassPoint objects and passes them to rk.Init(), which sets up  
+the Runge-Kutta solver to begin the complex iterative calculations.  
+  
+* **UpdateFrameRelative():**  
+This function advances the simulation frame using the N-body Runge-Kutta method. It calculates the total time advance  
+for the current frame and then performs multiple sub-steps to ensure accurate integration of the gravitational forces.  
+In each sub-step, rk.UpdateFrame() is called to compute the new positions and velocities of all mass points.  
+A Sun's origin correction is applied in each sub-step, adjusting all planet positions to keep the Sun fixed at the origin.  
+After all sub-steps, the simulation date is updated, and setmp() is called to refresh the X3DOM scene with the new, relative planet positions.  
+  
+**JavaScript**  
   
 ```JavaScript  
 
