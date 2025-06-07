@@ -262,9 +262,10 @@ JavaScript
 //[[1, 0, 0, 0], [2, 0, 0, 1], [3, 0, 1, 0], [4, -1, 0, 0]].Inverse() = [[1, 0, 0, 0], [2, 0, 0, -1], [3, 0, 1, 0], [4, 1, 0, 0]]
 var m1 = new N6LMatrix([[1, 0, 0, 0], [2, 0, 0, 1], [3, 0, 1, 0], [4, -1, 0, 0]]);
 var m2 = m1.TransposedMat();
-console.log(m2.x); // Result: [[1, 0, 0, 0], [2, 0, 0, -1], [3, 0, 1, 0], [4, 1, 0, 0]]
-var m3 = m1.InverseMat();
-console.log(m3.x); // Result: [[1, 0, 0, 0], [0, 0, 0, -1], [0, 0, 1, 0], [0, 1, 0, 0]]
+console.log(m2.x); // Result: [[1, 2, 3, 4], [0, 0, 0, -1], [0, 0, 1, 0], [0, 1, 0, 0]]
+var dt = [];
+var m3 = m1.InverseMat(dt);
+console.log(m3.x); // Result: [[1, 0, 0, 0], [2, 0, 0, -1], [3, 0, 1, 0], [4, 1, 0, 0]]
 
 
 //[[0, 0, 1], [0, 1, 0], [-1, 0, 0]].Transpose() = [[0, 0, -1], [0, 1, 0], [1, 0, 0]]
@@ -272,7 +273,7 @@ console.log(m3.x); // Result: [[1, 0, 0, 0], [0, 0, 0, -1], [0, 0, 1, 0], [0, 1,
 var m4 = new N6LMatrix([[0, 0, 1], [0, 1, 0], [-1, 0, 0]]);
 var m5 = m4.TransposedMat();
 console.log(m5.x); // Result: [[0, 0, -1], [0, 1, 0], [1, 0, 0]]
-var m6 = m4.InverseMat();
+var m6 = m4.InverseMat(dt);
 console.log(m6.x); // Result: [[0, 0, -1], [0, 1, 0], [1, 0, 0]]
 
 ```
@@ -286,6 +287,14 @@ JavaScript
   
 ```JavaScript  
 
+//Matrix
+
+//[[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]].Translate([1, 2, 3, 4]) = [[1, 0, 0, 0], [2, 1, 0, 0], [3, 0, 1, 0], [4, 0, 0, 1]]
+var m1 = new N6LMatrix(4).UnitMat();
+var v1 = new N6LVector([1, 2, 3, 4], true);
+var m2 = m1.TranslatedMat(v1);
+console.log(m2.x); // Result: [[1, 0, 0, 0], [2, 1, 0, 0], [3, 0, 1, 0], [4, 0, 0, 1]]
+
 ```
     
 ---  
@@ -296,6 +305,18 @@ JavaScript
 JavaScript    
   
 ```JavaScript  
+
+//Matrix
+
+var m1 = new N6LMatrix(4).UnitMat();
+var v2 = new N6LVector([Math.PI / 2.0, 0, 1, 0], true);
+var v3 = new N6LVector([1, 2, 2, 2],true);
+var v4 = new N6LVector([1, 3, 4, 5],true);
+var m3 = m1.AffineMat(v3, v2, v4);
+console.log(m3.x); // Result: [[1, 0, 0, 0], [3, 0, 0, 2], [4, 0, 2, 0], [5, -2, 0, 0]]
+var v5 = new N6LVector([1, 0, 1, 0], true);
+var m4 = m3.RotAxis(v5, -Math.PI / 2.0);
+console.log(m4.x); // Result: [[1, 0, 0, 0], [3, 2, 0, 0], [4, 0, 2, 0], [5, 0, 0, 2]]
 
 ```
   
@@ -308,11 +329,114 @@ JavaScript
   
 ```JavaScript  
 
+//Local & World
+
+//Matrix
+var um = new N6LMatrix(4).UnitMat();
+var ay = new N6LVector(4, true).UnitVec(2);
+var lm1 = um.RotAxis(ay, Math.PI / 2.0);
+var tr = new N6LVector([1, 0, 0, 5], true);
+var lm2 = lm1.TranslatedMat(tr);
+console.log(lm2.x); // Result: Local[[1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0], [5, -1, 0, 0]]
+var lm3 = lm2.TranslatedMat(tr.Mul(-1));
+var lm4 = lm3.RotAxis(ay, -Math.PI / 2.0);
+console.log(lm4.x); // Result: World[[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+
 ```
   
 ---  
 
 #      * Homogeneous Coordinates & the bHomo Flag  
+[Back to Table of contents](Home#table-of-contents)  
+  
+This section explains how N6L handles homogeneous coordinates and the significance of the bHomo flag,  
+which dictates special behaviors within the library.  
+  
+* **Coordinate System Expectation**  
+N6L is fundamentally based on DirectX's conventions, therefore, it expects a row-major, left-handed coordinate system.  
+  
+It's important to note that if you're interacting with other libraries or APIs that adopt a right-handed coordinate system,  
+ you might need to perform transformations like transposition or Z-axis inversion (multiplication by -1) during input and output.  
+However, as long as you're performing calculations purely within N6L, these external conversions aren't strictly necessary,  
+provided you consistently align your internal conventions.  
+  
+* **N6L's Matrix Layout**  
+
+While homogeneous transformation matrices are typically represented as:  
+  
+M = |ROT T|  
+　　|0　　1|  
+  
+where ROT is the rotation component and T is the translation component, N6L adopts a slightly different,  
+though functionally equivalent, row-major layout for its internal representation. This specific arrangement does not cause any calculation issues.  
+  
+N6L's expected matrix layout (row-major):  
+  
+M = |1　0　0　0|  // Row 0: W-element  
+　　|Tx Xx Xy Xz|  // Row 1: Local X-axis component  
+　　|Ty Yx Yy Yz|  // Row 2: Local Y-axis component  
+　　|Tz Zx Zy Zz|  // Row 3: Local Z-axis component  
+  
+Key Benefits of Homogeneous Coordinates  
+Using a homogeneous coordinate system and 4x4 matrices allows various 3D graphics transformations to be handled  
+as unified linear algebra operations. The benefits are immense:  
+  
+* **Unified Transformation Representation:**  
+
+  * Diverse transformations like translation, rotation, scaling, shearing, and even perspective projection  
+    can all be expressed as a single 4x4 matrix multiplication. This simplifies complex transformation chains  
+    (e.g., object rotation → translation → camera view transform) into straightforward matrix products,  
+    significantly streamlining your code. Without homogeneous coordinates, different transformation types  
+    would require distinct calculation methods, leading to much more complex code.  
+  
+  * Efficient Inverse Matrix Calculation (Especially for Rotation): 
+    You can extract the 3x3 rotation part from a 4x4 homogeneous matrix and leverage its orthogonal matrix properties  
+    to find its inverse simply by transposing it. This optimization avoids computationally expensive general inverse matrix calculations  
+    (like Gaussian elimination) and greatly contributes to real-time graphics performance.  
+  
+  * Perspective Projection Representation:  
+    The w component of homogeneous coordinates is indispensable for representing perspective projection (depth perception).  
+    As an object's distance changes, its w component varies, enabling correct perspective in the final 3D-to-2D projection.  
+  
+  * Distinguishing Points and Vectors (Transformation Characteristics):  
+    In homogeneous coordinates, points (positions) are typically represented as (x, y, z, 1)  
+    and direction vectors as (x, y, z, 0). This distinction automatically dictates their behavior  
+    when a transformation matrix is applied:  
+  
+  * Points are affected by translation.
+    Direction vectors are not affected by translation (only by rotation and scaling).  
+    This characteristic is also achieved automatically through a single matrix operation.  
+
+* **The bHomo Flag: N6L's Magic Switch**
+
+The bHomo flag acts as a special switch within N6L, enabling unique behaviors when set to true.  
+  
+**When bHomo is true, N6L performs specific operations:**  
+For arithmetic operations, transpositions, and other transformations, N6L extracts the 3x3 ROT component (omitting the w component),  
+performs the operation on this 3x3 sub-matrix, and then recombines the w component afterwards.  
+  
+This behavior leverages the intrinsic properties of homogeneous coordinate calculations, allowing for a more intuitive  
+and streamlined way to describe transformations.  
+  
+**Important Note:** There are cases where the bHomo flag must be false at the end of a transformation chain  
+(e.g., when converting back to non-homogeneous 3D coordinates for specific operations).  
+Forgetting to appropriately toggle or manage the bHomo flag can lead to unexpected visual errors and bugs.  
+Always ensure bHomo is set to true or false according to the intended use case of the matrix.  
+By using N6LXXX.SetHomo(rh) // setting the bHomo flag, N6LXXX.ToHomo() // adding the w element,  
+and N6LXXX.ToNormal() // removing the w element, etc,  
+you can manipulate the bHomo flag relatively safely. 
+  
+---  
+  
+#    * Quaternions (N6LQuaternion)  
+[Back to Table of contents](Home#table-of-contents)  
+
+      * Quaternion basics  
+#        * Benefits of quaternions as rotation representation (avoiding gimbal lock, etc.)  
+
+---  
+  
+#        * Creation, initialization  
 [Back to Table of contents](Home#table-of-contents)  
   
 JavaScript    
@@ -322,26 +446,98 @@ JavaScript
 ```
   
 ---  
-
-    * Quaternions (N6LQuaternion)  
+    
+#        * Multiplication, normalization  
 [Back to Table of contents](Home#table-of-contents)  
-      * Quaternion basics  
-        * Benefits of quaternions as rotation representation (avoiding gimbal lock, etc.)  
-        * Creation, initialization  
-        * Multiplication, normalization  
-        * Mutual conversion with matrices (cooperation between N6LQuaternion, N6LVector and N6LMatrix)  
-      * Application to animation Slerp (spherical linear interpolation), etc.  
-    * Camera and Projection  
-      * View Matrix  
-        * Constructing the LookAt matrix  
-        * Camera movement and rotation  
-      * Projection Matrix  
-        * Setting Perspective Projection  
-        * Setting Orthographic Projection  
-    * Time Management with N6LTimerMan  
+  
+JavaScript    
+  
+```JavaScript  
+
+```
   
 ---  
     
+#        * Mutual conversion with matrices (cooperation between N6LQuaternion, N6LVector and N6LMatrix)  
+[Back to Table of contents](Home#table-of-contents)  
+   
+JavaScript    
+  
+```JavaScript  
+
+```
+  
+---  
+    
+#     * Application to animation Slerp (spherical linear interpolation), etc.  
+[Back to Table of contents](Home#table-of-contents)  
+   
+JavaScript    
+  
+```JavaScript  
+
+```
+  
+---  
+    
+#   * Camera and Projection  
+[Back to Table of contents](Home#table-of-contents)  
+  
+JavaScript    
+  
+```JavaScript  
+
+```
+  
+---  
+    
+      * View Matrix  
+#        * Constructing the LookAt matrix  
+[Back to Table of contents](Home#table-of-contents)  
+  
+JavaScript    
+  
+```JavaScript  
+
+```
+  
+---  
+    
+#        * Camera movement and rotation  
+[Back to Table of contents](Home#table-of-contents)  
+  
+JavaScript    
+  
+```JavaScript  
+
+```
+  
+---  
+    
+      * Projection Matrix  
+#        * Setting Perspective Projection  
+[Back to Table of contents](Home#table-of-contents)  
+  
+JavaScript    
+  
+```JavaScript  
+
+```
+  
+---  
+    
+#        * Setting Orthographic Projection  
+  
+JavaScript    
+  
+```JavaScript  
+
+```
+  
+---  
+    
+    * Time Management with N6LTimerMan  
+  
 # Building the main thread  
 [Back to Table of contents](Home#table-of-contents)  
   
