@@ -756,13 +756,13 @@ function init() {
   camera = new THREE.PerspectiveCamera(45,width / height,1,10000);
   camera.position.set(0, 0, 20);
 
-  // camera.projectionMatrix is ​​the Three.js projection matrix. It is converted to NAS6LIB format, but is not used directly in this demo.
+  // camera.projectionMatrix is ??the Three.js projection matrix. It is converted to NAS6LIB format, but is not used directly in this demo.
   // Mainly for the purpose of initializing B as the camera's world transformation matrix.
   // Ideally, you should initialize B to match camera.position.set(0, 0, 20);.
   // Alternatively, you can initialize B to a pure identity matrix and construct B separately based on camera.position.
   var Proj = camera.projectionMatrix;
   B = B.From3JS(Proj); // Convert Three.js matrix to NAS6LIB format
-  B = B.SetHomo(true); // Set W component of homogeneous coordinate to 1 and normalize
+//  B = B.SetHomo(true); // Set W component of homogeneous coordinate to 1 and normalize
 
   const geometry = new THREE.BoxGeometry(5, 5, 5);
   const loader = new THREE.TextureLoader();
@@ -813,7 +813,7 @@ function init() {
       const currentMouseY = event.pageY - rect.top;
 
       // Camera yaw and pitch sensitivity adjustment. Radians per 1px
-      const rotationSpeed ​​= 0.005;
+      const rotationSpeed = 0.005;
 
       // Mouse horizontal movement deltaX corresponds to camera yaw (around Y axis) rotation,
       // Mouse vertical movement deltaY corresponds to camera pitch (around X axis) rotation.
@@ -884,6 +884,7 @@ function init() {
         matWK = matWK.InverseMat(dt);
       }
       // matWK = matWK.SetCol(0,new N6LVector([1,1,1,1])); // This line may not be needed for some purposes
+      matWK = matWK.SetCol(0,new N6LVector([1,0,0,0])); // This line may not be needed for some purposes
       // matWK = matWK.SetHomo(true); // Normalize W component
 
       // Save final camera world matrix in B
@@ -945,19 +946,21 @@ function init() {
     } else {
       matWK = matWK.InverseMat(dt);
     }
-    matWK = matWK.SetCol(0,new N6LVector([1,1,1,1]));
-    matWK = matWK.SetHomo(true);
+//    matWK = matWK.SetCol(0,new N6LVector([1,1,1,1]));
+    matWK = matWK.SetCol(0,new N6LVector([1,0,0,0]));
+//    matWK = matWK.SetHomo(true);
     B = new N6LMatrix(matWK);
     tr = new N6LVector(matWK.x[0]);
     tr = tr.SetHomo(true);
     up = new N6LVector(matWK.x[2]);
     up = up.SetHomo(true);
-    la ​​= new N6LVector(matWK.x[3]);
-    la ​​= la.SetHomo(true);
+    la = new N6LVector(matWK.x[3]);
+    la = la.SetHomo(true);
     A = matWK.TransposedMat().TranslatedMat(tr.Mul(-1)).ScaleMat(new N6LVector([1,1,1,-1],true)).TransposedMat();
     //This is for updating the output text box, so it may be better to insert the homogeneous element w=1
-    A = A.SetCol(0,new N6LVector([1,1,1,1]));
-    A = A.SetHomo(true);
+//    A = A.SetCol(0,new N6LVector([1,1,1,1]));
+    A = A.SetCol(0,new N6LVector([1,0,0,0]));
+//    A = A.SetHomo(true);
 
     var rot = matWK.Vector();
     //reset
