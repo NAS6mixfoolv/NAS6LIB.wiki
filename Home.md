@@ -8,6 +8,7 @@ Please read the machine translation.
 ### Table of contents  
 
 ### * **Upcoming explanations**  
+* [Study order](#study-order)
   * [Basic Tutorials](Basic-Tutorials)  
     * [Minimal tutorial](Basic-Tutorials#minimal-tutorial)  
     * [Matrices and Vectors (Fundamental Operations)](Basic-Tutorials#matrices-and-vectors-fundamental-operations)  
