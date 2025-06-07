@@ -230,30 +230,77 @@ console.log(m2.x); // Result: [[1, 0], [0, 1]]
 #    * Inner product, cross product (Vector)  
 [Back to Table of contents](Home#table-of-contents)  
   
+JavaScript    
+  
+```JavaScript  
+  
+//Vector
+
+//[3, 4].Dot([5, 6]) = 3*5+4*6=39
+var v1 = new N6LVector([3, 4]);
+var v2 = new N6LVector([5, 6]);
+var n1 = v1.Dot(v2);  
+console.log(n1); // Result: 3*5+4*6=39  
+//[3, 4].Cross([5, 6]) = 3*6-4*5=-2
+var n2 = v1.Cross(v2);
+console.log(n2); // Result: 3*6-4*5=-2
+
+```  
+  
 ---  
 
 #    * Transpose, inverse matrix (Matrix)  
 [Back to Table of contents](Home#table-of-contents)  
   
+JavaScript    
+  
+```JavaScript  
+
+```
+    
 ---  
 
 #    * Coordinate transformation basics  
 [Back to Table of contents](Home#table-of-contents)  
   
+JavaScript    
+  
+```JavaScript  
+
+```
+    
 ---  
 
 #      * Creating and applying rotation, translation, and scale matrices  
 [Back to Table of contents](Home#table-of-contents)  
+  
+JavaScript    
+  
+```JavaScript  
+
+```
   
 ---  
 
 #      * Conversion between local and world coordinates  
 [Back to Table of contents](Home#table-of-contents)  
   
+JavaScript    
+  
+```JavaScript  
+
+```
+  
 ---  
 
 #      * Homogeneous Coordinates & the bHomo Flag  
 [Back to Table of contents](Home#table-of-contents)  
+  
+JavaScript    
+  
+```JavaScript  
+
+```
   
 ---  
 
