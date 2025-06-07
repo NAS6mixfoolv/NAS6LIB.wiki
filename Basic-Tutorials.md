@@ -433,7 +433,14 @@ you can manipulate the bHomo flag relatively safely.
 
       * Quaternion basics  
 #        * Benefits of quaternions as rotation representation (avoiding gimbal lock, etc.)  
-
+  
+The rotation matrix when rotating an object around the zyz axis by angles φθψ is called the Euler angle rotation formula,  
+but as is well known, this causes the problem of gimbal lock. The reason is that rotating around the zyz axis is  
+a rotation around a global axis, not a local one, so if you rotate it by 90 degrees, the axes will overlap  
+and you will not be able to rotate as you intended. This phenomenon is called gimbal lock. How can you avoid gimbal lock?  
+You can avoid it by rotating around a local axis, that is, an arbitrary axis, instead of a global axis. This rotation  
+around an arbitrary axis is a quaternion rotation or Rodrigues rotation, so you can use that.  
+  
 ---  
   
 #        * Creation, initialization  
@@ -442,6 +449,14 @@ you can manipulate the bHomo flag relatively safely.
 JavaScript    
   
 ```JavaScript  
+
+var quta = new N6LQuaternion(1, 0, 0, 0);
+var qutb = new N6LQuaternion(1, new Array(0, 0, 0));
+var qutc = new N6LQuaternion(new Array(1, 0, 0, 0));
+var qutd = new N6LQuaternion(new N6LVector([1, 0, 0, 0]));
+var qute = new N6LQuaternion(1, new N6LVector([1, 2, 3, 4], true));
+var qutf = new N6LQuaternion([1, 0, 0, 0]);
+var qutg = new N6LQuaternion(quta); //deep copy
 
 ```
   
@@ -454,6 +469,15 @@ JavaScript
   
 ```JavaScript  
 
+//Quaternion
+
+var q1 = new N6LQuaternion([1, 0, 0, 1]);
+var q2 = new N6LQuaternion([1, 0, 1, 0]);
+var q3 = q1.Mul(q2);
+console.log(q3.q.x); // Result: [1, -1, 1, 1]
+var q4 = q3.NormalQuat();
+console.log(q4.q.x); // Result: [0.5, -0.5, 0.5, 0.5]
+
 ```
   
 ---  
@@ -465,6 +489,15 @@ JavaScript
   
 ```JavaScript  
 
+//Vector←→Matrix←→Quaternion
+
+var v1 = new N6LVector([Math.PI / 2.0, 0, 1, 0], true);
+var m1 = v1.Matrix();
+var q1 = m1.Quaternion();
+var m2 = q1.Matrix();
+var v2 = m2.Vector();
+console.log(v2.x); // Result: [Math.PI / 2.0 = 1.571, 0, 1, 0]
+
 ```
   
 ---  
@@ -475,6 +508,21 @@ JavaScript
 JavaScript    
   
 ```JavaScript  
+
+var q1 = new N6LQuaternion([1, 0, 0, 1]);
+var q2 = new N6LQuaternion([1, 0, 1, 0]);
+var q3 = q1.Lerp(q2, 0.5);
+console.log(q3.q.x); // Result: [0.816, 0, 0.408, 0.408]
+var q4 = q1.Lerp(q2, 1);
+console.log(q4.q.x); // Result: [0.707, 0, 0.707, 0]
+var q5 = q1.Slerp(q2, 0.5);
+console.log(q5.q.x); // Result: [0.816, 0, 0.408, 0.408]
+var q6 = q1.Slerp(q2, 1);
+console.log(q6.q.x); // Result: [0.707, 0, 0.707, 0]
+var q7 = q1.Slerp2(q2, 0.5);
+console.log(q7.q.x); // Result: [0.816, 0, 0.408, 0.408]
+var q8 = q1.Slerp2(q2, 1);
+console.log(q8.q.x); // Result: [0.707, 0, 0.707, 0]
 
 ```
   
