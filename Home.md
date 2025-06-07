@@ -58,6 +58,8 @@ Please read the machine translation.
     * Customization  
   * FAQ  
   
+[Back to NAS6LIB Repository](https://github.com/NAS6mixfoolv/NAS6LIB/)  
+  
 ---  
   
 # Study order  
