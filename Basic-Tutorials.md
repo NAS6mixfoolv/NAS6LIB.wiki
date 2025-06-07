@@ -195,7 +195,7 @@ console.log(m10.x); // Result: [[1, 2], [3, 4]]
   
 ---  
 
-#    * Normalization, finding length  
+#    * Normalization, Absolute Value  
 [Back to Table of contents](Home#table-of-contents)  
   
 JavaScript    
