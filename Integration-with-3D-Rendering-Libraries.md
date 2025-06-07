@@ -1,7 +1,16 @@
 # Integration with 3D Rendering Libraries  
 [Back to Table of contents](Home#table-of-contents)  
-
+  
+This section explores how **NAS6LIB++ can be effectively integrated with popular web-based 3D rendering libraries  
+like **X3DOM** and **Three.js**. It demonstrates how NAS6LIB's robust mathematical and physics capabilities  
+can drive 3D scene transformations, camera controls, and object movements within these rendering environments.  
+  
+---  
+  
 # Coexistence with X3DOM  
+  
+This part details the integration of NAS6LIB with X3DOM, a declarative 3D framework for HTML5.  
+It showcases how NAS6LIB can control X3DOM elements to perform complex transformations and animations.  
   
 ---  
   
@@ -9,8 +18,12 @@
 [testpoly.htm　Demo (External Link)](https://nas6.net/testpoly.htm)  
 [testpoly.zip　ZipFile (External Link)](https://nas6.net/testpoly.zip)  
   
-Load the library and set the style in the ＜head＞ section.  
-Write the ＜x3d＞ objects in the ＜body＞ section.  
+This example demonstrates a basic setup for integrating NAS6LIB with X3DOM to animate objects.  
+It illustrates how to define a 3D scene in HTML and use NAS6LIB's JavaScript to apply transformations.  
+  
+**Page Structure:**
+The necessary libraries are loaded and styles are set within the ＜head＞ section of the HTML.  
+The 3D scene is defined using ＜x3d＞ tags within the ＜body＞ section.  
   
 HTML  
 ```HTML  
@@ -155,7 +168,9 @@ hgroup, menu, nav, section { display: block; }
 
 
 ```
-
+  
+This JavaScript file contains the core logic for animating objects in the X3DOM scene using NAS6LIB.  
+  
 JavaScript  
 ```JavaScript  
 
@@ -298,13 +313,16 @@ function GLoop(id){
 
 ```
   
-In the GLoop JavaScript code, there are a few approaches for the transformation:  
-a direct matrix operation (commented out), and an orientation vector operation (currently active).  
-Both achieve similar transformation results.  
-We'll cover the simpler commented out matrix operation here, as it's conceptually similar.  
+**Transformation Approaches in GLoop:**  
+The GLoop JavaScript code showcases different methods for object transformation. It includes examples of:  
   
-We are creating unit matrices and unit vectors for each axis.  
-
+  * **Direct Matrix Operations:** An approach (currently commented out but conceptually similar to the active method)  
+  where transformations are applied directly using 4x4 matrices.
+  * **Orientation Vector Operations:** The currently active method, which achieves similar results using orientation vectors,  
+  often derived from matrices or quaternions.  
+  
+This section highlights the creation of unit matrices and unit vectors for each axis as foundational elements for transformations.  
+  
 JavaScript  
   
 ```JavaScript  
@@ -319,7 +337,10 @@ JavaScript
 
 ```  
   
-Move the object in a circle  
+**Moving the Object in a Circle:**  
+This code snippet illustrates how to apply a rotational transformation to an object's position, causing it to move in a circular path.  
+It involves multiplying the object's position vector by a rotation matrix, typically rotating around a specific axis  
+(e.g., the Y-axis by 1 degree per frame) to simulate orbital motion.  
   
 JavaScript  
   
@@ -332,7 +353,9 @@ JavaScript
 
 ```  
   
-Rotate an object in place  
+Rotating an Object In Place:  
+This part of the code demonstrates how to apply rotations to an object's local orientation, making it spin around its own axes  
+(X, Y, and Z). It involves composing multiple rotation matrices to achieve complex rotational animations.  
   
 JavaScript  
   
@@ -350,7 +373,10 @@ JavaScript
 
 ```  
   
-Get rotation vector etc.  
+**Get rotation vector etc.**  
+This section explains how to extract rotation information from a transformation matrix. It shows how to obtain  
+an orientation vector (often a quaternion or axis-angle representation) from a rotation matrix and how to  
+calculate Euler angles (here, using ZYX order) from a matrix, which can be useful for debugging or specific control.  
   
 JavaScript  
   
@@ -363,7 +389,11 @@ JavaScript
 
 ```  
   
-Apply the changes to x3dom and finally reset the main loop to continue.  
+**Applying Changes to X3DOM and Resetting the Main Loop:**
+Finally, the calculated positions (pos) and rotations (rot) from NAS6LIB are converted into X3DOM's SFVec3f  
+and SFRotation formats, respectively, and applied to the translation and rotation attributes of  
+the corresponding X3D elements (e.g., 'box0', 'box1'). The GLoop function then uses  
+TMan.timer[id].setalerm() to schedule its next execution, ensuring continuous animation.  
   
 JavaScript  
   
@@ -391,7 +421,12 @@ JavaScript
 [rottest.htm　Demo (External Link)](https://nas6.net/rottest.htm)  
 [rottestWithX3DOMAndThreeJS.zip　ZipFile (External Link)](https://nas6.net/rottestWithX3DOMAndThreeJS.zip)  
   
-Creating a scene with x3d (Note: the skybox image must be flipped horizontally and the z-axis position must be inverted)  
+This example focuses on demonstrating object rotation within an X3DOM scene, emphasizing visual setup with a skybox and scene elements.  
+
+**Scene Creation with X3D:**
+This HTML snippet shows how an X3D scene is set up, including a Viewpoint (camera), a Background (skybox),  
+and a DirectionalLight. A notable tip is provided regarding the skybox images: they must be flipped horizontally,  
+and their Z-axis positions might need to be inverted for correct display.  
   
 HTML  
   
@@ -418,7 +453,8 @@ HTML
 
 ```
 
-The main loop looks like this.  
+**The Main Loop:**
+The rottest.js code contains the main animation loop (GLoop) that drives the rotation of objects within this X3D scene.
   
 JavaScript  
   
@@ -525,17 +561,22 @@ function GLoop(id){
 # Coexistence with Three.js (3JS)  
 [Back to Table of contents](Home#table-of-contents)  
   
+This section outlines how NAS6LIB can be used in conjunction with Three.js, a popular and powerful 3D JavaScript library,  
+to manage transformations and animations.  
+  
 ---  
   
 # test3js.htm  
 [test3js.htm　Demo (External Link)](https://nas6.net/test3js.htm)  
 [test3js.zip　ZipFile (External Link)](https://nas6.net/test3js.zip)  
   
-Load the library and set the style in the ＜head＞ section.  
-Write the ＜canvas＞ objects in the ＜body＞ section.  
+This example demonstrates the basic integration of NAS6LIB with Three.js  
+for animating objects, highlighting the setup of a Three.js canvas.  
 
-
-
+**Page Structure:**
+The ＜head＞ section includes NAS6LIB's timer.js and Three.js itself. The 3D rendering takes place within a ＜canvas＞ element,  
+which is styled and positioned in the ＜body＞ section.  
+  
 HTML  
   
 ```HTML
@@ -580,11 +621,11 @@ hgroup, menu, nav, section { display: block; }
 
 ```
   
-Init() creates a ThreeJS scene, adds a timer, and then calls Loop() to start the main loop.  
-In Loop(), we directly manipulate the Three.js mesh's rotation. Unlike typical Three.js animations  
-that often rely on requestAnimationFrame for browser-synced updates,  
-here we use N6LTimerMan to drive the rendering loop at a fixed interval of 50 milliseconds.  
-After rendering the scene, Loop() is reset via TMan.timer[id].setalerm() to continue the animation.   
+The Init() function sets up the Three.js scene, adds a timer from N6LTimerMan, and then calls Loop() to begin the main animation loop.  
+The Loop() function directly manipulates the rotation of Three.js meshes. Unlike typical Three.js animations that often rely on  
+requestAnimationFrame for browser-synced updates, this example uses N6LTimerMan to drive the rendering loop at  
+a fixed interval (50 milliseconds). After rendering the scene, Loop() is reset via TMan.timer[id].setalerm()  
+to continue the animation at the specified interval.  
   
 JavaScript  
   
@@ -669,7 +710,11 @@ function init() {
 [rottest3js.htm　Demo (External Link)](https://nas6.net/rottest3js.htm)  
 [rottestWithX3DOMAndThreeJS.zip　ZipFile (External Link)](https://nas6.net/rottestWithX3DOMAndThreeJS.zip)  
   
-The init() and Loop() look like this.  
+This example further explores object rotation, specifically within a Three.js environment, building upon the test3js.htm example.  
+  
+**Initialization and Main Loop:**  
+This section indicates that the init() and Loop() functions in rottest3js.js handle the setup and animation logic  
+for the Three.js scene, similar to test3js.htm but tailored for rotation-specific demonstrations.  
   
 JavaScript  
   
