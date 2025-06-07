@@ -1,7 +1,7 @@
 # Integration with 3D Rendering Libraries  
 [Back to Table of contents](Home#table-of-contents)  
   
-This section explores how **NAS6LIB++ can be effectively integrated with popular web-based 3D rendering libraries  
+This section explores how **NAS6LIB** can be effectively integrated with popular web-based 3D rendering libraries  
 like **X3DOM** and **Three.js**. It demonstrates how NAS6LIB's robust mathematical and physics capabilities  
 can drive 3D scene transformations, camera controls, and object movements within these rendering environments.  
   
