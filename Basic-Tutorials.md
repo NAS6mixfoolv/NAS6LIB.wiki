@@ -431,7 +431,7 @@ you can manipulate the bHomo flag relatively safely.
 #    * Quaternions (N6LQuaternion)  
 [Back to Table of contents](Home#table-of-contents)  
 
-      * Quaternion basics  
+#      * Quaternion basics  
 #        * Benefits of Quaternions as Rotation Representation (Avoiding Gimbal Lock)
 
 The rotation matrix for rotating an object around the ZYZ axes by angles ϕ, θ, and ψ is known as the Euler angle rotation formula.  
