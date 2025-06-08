@@ -568,6 +568,7 @@ function GLoop(id){
   
 This section outlines how NAS6LIB can be used in conjunction with Three.js, a popular and powerful 3D JavaScript library,  
 to manage transformations and animations.  
+  
 ---  
   
 # test3JS000.htm  
