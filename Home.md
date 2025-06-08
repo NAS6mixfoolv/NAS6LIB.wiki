@@ -13,7 +13,7 @@ This wiki provides detailed information about NAS6LIB, including tutorials, arch
   
 [Links inside the wiki]  
   
-* [Study order](Study-order#study-order)
+* [Study order](Study-order#study-order) : If you would like to see the table of contents for each learning order, please click here.
   
   * [Basic Tutorials](Basic-Tutorials)  
     * [Minimal tutorial](Basic-Tutorials#minimal-tutorial)  
