@@ -568,6 +568,17 @@ function GLoop(id){
   
 This section outlines how NAS6LIB can be used in conjunction with Three.js, a popular and powerful 3D JavaScript library,  
 to manage transformations and animations.  
+---  
+  
+# test3JS000.htm  
+
+A simple page and file set that allows you to test the basic operations of NAS6LIB in the console.  
+**It also includes minimal integration samples with 3D rendering libraries such as Three.js and X3DOM.**  
+Please enable comments and add test code to make use of it.  
+[TestPage　ZipFile (External Link)](https://nas6.net/TestPage.zip)  
+  
+Here are some notes and workarounds for upgrading:  
+[FAQ Regarding Three.js Version Upgrades Beyond R148](Advanced-Topics#faq-regarding-threejs-version-upgrades-beyond-r148)  
   
 ---  
   
