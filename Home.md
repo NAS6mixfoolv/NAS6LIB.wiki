@@ -2,6 +2,16 @@
   
 This wiki provides detailed information about NAS6LIB, including tutorials, architecture, advanced features, and detailed technical specifications.  
   
+**Operating environment**  
+  
+NAS6LIB works in major browser environments.  
+Currently, it has been confirmed to work with  
+jQuery 3.7.1  
+x3dom 1.8.3  
+ThreeJS R130  
+  
+Related files will be updated in due course.  
+  
 ---  
   
 ### Table of contents  
