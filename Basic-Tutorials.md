@@ -432,14 +432,21 @@ you can manipulate the bHomo flag relatively safely.
 [Back to Table of contents](Home#table-of-contents)  
 
       * Quaternion basics  
-#        * Benefits of quaternions as rotation representation (avoiding gimbal lock, etc.)  
+#        * Benefits of Quaternions as Rotation Representation (Avoiding Gimbal Lock)
+
+The rotation matrix for rotating an object around the ZYZ axes by angles ϕ, θ, and ψ is known as the Euler angle rotation formula.  
+However, this method commonly leads to a problem called gimbal lock. 
+
+Gimbal lock occurs because Euler angles typically define rotations around a fixed set of global axes  
+(or sometimes, successive rotations around a mix of global and intermediate axes, which can still lead to similar issues).  
+When two of these axes align (e.g., after a 90-degree rotation around one axis, another axis becomes collinear with a third),  
+you lose a degree of rotational freedom. This prevents further rotation around the now-aligned axes in distinct directions,  
+leading to unexpected or uncontrollable rotations.  
   
-The rotation matrix when rotating an object around the zyz axis by angles φθψ is called the Euler angle rotation formula,  
-but as is well known, this causes the problem of gimbal lock. The reason is that rotating around the zyz axis is  
-a rotation around a global axis, not a local one, so if you rotate it by 90 degrees, the axes will overlap  
-and you will not be able to rotate as you intended. This phenomenon is called gimbal lock. How can you avoid gimbal lock?  
-You can avoid it by rotating around a local axis, that is, an arbitrary axis, instead of a global axis. This rotation  
-around an arbitrary axis is a quaternion rotation or Rodrigues rotation, so you can use that.  
+To avoid gimbal lock, you need a rotation representation that doesn't suffer from this axis alignment problem.  
+Quaternions (or axis-angle representations, like Rodrigues' rotation formula) provide a solution by representing rotations around  
+an arbitrary axis. Since quaternions directly encode an axis of rotation and an angle about that axis,  
+they inherently avoid the issue of axes collapsing, thus preventing gimbal lock.  
   
 ---  
   
@@ -531,56 +538,94 @@ console.log(q8.q.x); // Result: [0.707, 0, 0.707, 0]
 #   * Camera and Projection  
 [Back to Table of contents](Home#table-of-contents)  
   
-JavaScript    
+This section explains the fundamental concepts of camera and projection in 3D graphics, which are essential  
+for rendering 3D scenes onto a 2D screen. We'll focus on the relevant functionalities provided by the N6LMatrix and N6LVector libraries.  
   
-```JavaScript  
-
-```
-  
----  
-    
       * View Matrix  
+  
+The View Matrix is crucial for positioning the viewer in a 3D scene. It transforms objects from the world coordinate system to the view space,  
+which is essentially the camera's perspective.  
+  
+---  
+  
 #        * Constructing the LookAt matrix  
-[Back to Table of contents](Home#table-of-contents)  
   
-JavaScript    
+To make the camera "look at" a specific point in 3D space, N6LMatrix provides dedicated LookAtMat methods:  
   
-```JavaScript  
-
-```
+* **N6LMatrix.LookAtMat(eye, lookat, up):**  
+This method creates a view matrix based on the camera's position (eye) in world space, the target point (lookat)  
+it's facing, and the camera's upward direction (up). Think of this as precisely aiming a real-world camera at a subject.  
   
----  
-    
+* **N6LMatrix.LookAtMat2(rh):**  
+This is an overloaded version of LookAtMat. It uses the N6LMatrix instance itself (presumably representing the camera's current pose)  
+as the eye position and rh as the lookat target to calculate the view matrix. This is useful for adjusting an existing camera's gaze.  
+  
 #        * Camera movement and rotation  
-[Back to Table of contents](Home#table-of-contents)  
   
-JavaScript    
+Controlling camera motion primarily involves translation (movement) and rotation (orientation changes).  
+The N6LMatrix library offers powerful tools to achieve this:  
   
-```JavaScript  
-
-```
+* **N6LMatrix.MoveMat(outmat, outv, d, pyr, v, a, vmin, vmax):**  
+This comprehensive method handles both camera movement and rotation in a single call.  
+outmat[0] and outv[0] are output parameters that return the matrix and velocity after the movement.  
+d: Represents the displacement vector for translation.  
+pyr: A 4-dimensional vector defining the camera's pitch, yaw, and roll.  
+v: The current velocity.  
+a: Acceleration.  
+vmin, vmax: Velocity limits (a value of 987654321.0 signifies no limit).  
+This method allows for integrated simulation of physics-based camera motion, including acceleration, deceleration, and velocity capping.  
+  
+* **N6LMatrix.TranslatedMat():**  
+For simpler translational movements, this method generates a basic translation matrix.  
+  
+* **N6LMatrix.RotAxis() (and other rotation-related methods):**  
+These methods generate rotation matrices, used for changing the camera's orientation.  
+  
+* **N6LMatrix.InverseMat(dt, sw):**  
+This method calculates the inverse of a matrix, also providing its determinant. It's incredibly useful for deriving the view matrix  
+from a camera's world matrix, or for reverting complex transformations. The sw parameter offers flexibility  
+in choosing the inverse calculation algorithm.  
+  
+By combining these functionalities, you can implement anything from interactive camera controls to automated camera paths in your 3D scenes.  
   
 ---  
-    
+  
       * Projection Matrix  
+  
+After objects are transformed into view space, they are finally projected onto the 2D screen using a Projection Matrix.  
+There are two main types of projections: Perspective Projection and Orthographic Projection.  
+  
 #        * Setting Perspective Projection  
 [Back to Table of contents](Home#table-of-contents)  
   
-JavaScript    
+Perspective projection simulates how the human eye perceives depth: distant objects appear smaller, and closer objects appear larger.  
+It's essential for creating realistic 3D scenes with a sense of depth and scale.  
   
-```JavaScript  
+* **N6LMatrix.FrustumMat(left, right, top, bottom, near, far):**
+This method constructs the perspective projection matrix. Its parameters define the view frustum?the truncated pyramid  
+that represents the visible volume of the 3D world.  
+left, right, top, bottom: Coordinates of the left, right, top, and bottom clipping planes of the frustum.  
+near, far: Distances to the near and far clipping planes. These parameters collectively determine the field of view and aspect ratio,  
+defining which part of the 3D space will be projected onto the screen.  
 
-```
+* **N6LVector.FromLogAxis(base, range, x) / N6LVector.ToLogAxis(base, range, x):**
+These methods facilitate conversions between logarithmic and normal axes. This is particularly useful for improving the precision  
+of the depth buffer in scenes containing both very near and very distant objects, mitigating Z-fighting issues.  
   
----  
-    
+* **N6LVector.FrustumInfVec(base, range, v) / N6LVector.InvFrustumInfVec(base, range, v, z):**  
+These methods are used for infinity perspective projection, a specialized form where the far clipping plane is conceptually at infinity,  
+often used for optimizing depth range.  
+  
 #        * Setting Orthographic Projection  
   
-JavaScript    
-  
-```JavaScript  
+Orthographic projection provides a view without perspective. Objects maintain their original size regardless of their distance from the camera,  
+making it ideal for CAD applications, 2D games, or technical drawings where consistent scale is crucial.  
 
-```
+* **N6LMatrix.OrthoMat(left, right, top, bottom, near, far):**  
+This method constructs the orthographic projection matrix. Its parameters define a rectangular bounding box that represents the visible volume.  
+left, right, top, bottom: Coordinates of the left, right, top, and bottom boundaries of the projection box.  
+near, far: Distances to the near and far clipping planes. Unlike perspective projection, all objects within this defined box will be projected  
+with their actual size, regardless of their depth.  
   
 ---  
     
