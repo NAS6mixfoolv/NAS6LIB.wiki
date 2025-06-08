@@ -62,6 +62,7 @@ Related files will be updated in due course.
       * [testpoly.htm](Integration-with-3D-Rendering-Libraries#testpolyhtm)  
       * [rottest.htm](Integration-with-3D-Rendering-Libraries#rottesthtm)  
     * [Coexistence with Three.js (3JS)](Integration-with-3D-Rendering-Libraries#coexistence-with-threejs-3js)  
+      * [test3JS000.htm](Integration-with-3D-Rendering-Libraries#test3js000htm)  
       * [test3js.htm](Integration-with-3D-Rendering-Libraries#test3jshtm)  
       * [rottest3js.htm](Integration-with-3D-Rendering-Libraries#rottest3jshtm)  
   * [Input Handling (Keyboard)](Advanced-Topics#-input-handling-keyboard)  
