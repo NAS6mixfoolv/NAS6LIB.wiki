@@ -1,7 +1,6 @@
 # Welcome to the NAS6LIB wiki!  
   
 This wiki provides detailed information about NAS6LIB, including tutorials, architecture, advanced features, and detailed technical specifications.  
-Please read the machine translation.  
   
 ---  
   
