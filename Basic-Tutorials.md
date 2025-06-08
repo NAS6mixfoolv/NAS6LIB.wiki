@@ -541,7 +541,7 @@ console.log(q8.q.x); // Result: [0.707, 0, 0.707, 0]
 This section explains the fundamental concepts of camera and projection in 3D graphics, which are essential  
 for rendering 3D scenes onto a 2D screen. We'll focus on the relevant functionalities provided by the N6LMatrix and N6LVector libraries.  
   
-      * View Matrix  
+#      * View Matrix  
   
 The View Matrix is crucial for positioning the viewer in a 3D scene. It transforms objects from the world coordinate system to the view space,  
 which is essentially the camera's perspective.  
@@ -590,7 +590,7 @@ By combining these functionalities, you can implement anything from interactive 
   
 ---  
   
-      * Projection Matrix  
+#      * Projection Matrix  
   
 After objects are transformed into view space, they are finally projected onto the 2D screen using a Projection Matrix.  
 There are two main types of projections: Perspective Projection and Orthographic Projection.  
