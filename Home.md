@@ -7,13 +7,15 @@ Please read the machine translation.
   
 ### Table of contents  
 
-### * **Upcoming explanations**  
-* [README.md](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/README.md)
-* [ClassMethod.md](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/ClassMethod.md)
-* [AddvancedReadMe.md](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/AddvancedReadMe.md)
-* [DeepRelativityDiscussion.md](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/DeepRelativityDiscussion.md)
+* [README.md [Links outside the wiki]](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/README.md)
+* [ClassMethod.md [Links outside the wiki]](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/ClassMethod.md)
+* [AddvancedReadMe.md [Links outside the wiki]](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/AddvancedReadMe.md)
+* [DeepRelativityDiscussion.md [Links outside the wiki]](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/DeepRelativityDiscussion.md)
   
-* [Study order](#study-order)
+[Links inside the wiki]  
+  
+* [Study order](Study-order#study-order)
+  
   * [Basic Tutorials](Basic-Tutorials)  
     * [Minimal tutorial](Basic-Tutorials#minimal-tutorial)  
     * [Matrices and Vectors (Fundamental Operations)](Basic-Tutorials#matrices-and-vectors-fundamental-operations)  
@@ -63,38 +65,8 @@ Please read the machine translation.
     * [Customization](Advanced-Topics#-customization)  
   * [FAQ](Advanced-Topics#-faq)  
   
-[Back to NAS6LIB Repository](https://github.com/NAS6mixfoolv/NAS6LIB/)  
-  
 ---  
   
-# Study order  
+[Back to NAS6LIB Repository [Links outside the wiki]](https://github.com/NAS6mixfoolv/NAS6LIB/)  
   
-* **Beginner documentation**  
-  * [Minimal tutorial](Basic-Tutorials#minimal-tutorial)  
-  * [Building the main thread](Basic-Tutorials#building-the-main-thread)  
-  * [Integration with 3D Rendering Libraries](Integration-with-3D-Rendering-Libraries)  
-  * **Related articles**  
-    * [README.md](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/README.md)
-    * [ClassMethod.md](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/ClassMethod.md)
-    * [Matrices and Vectors (Fundamental Operations)](Basic-Tutorials#matrices-and-vectors-fundamental-operations)  
-    * [Quaternions (N6LQuaternion)](#-quaternions-n6lquaternion)  
-    * [Camera and Projection](#-camera-and-projection)  
-    * [Input Handling (Keyboard)](Advanced-Topics#-input-handling-keyboard)  
-    * [FAQ](Advanced-Topics#-faq)  
-  
-* **Intermediate documentation**  
-  * [Physics Simulations (Kepler & Runge-Kutta)](Physics-Simulations-(Kepler-&-Runge‐Kutta))  
-  * **Related articles**  
-    * [AddvancedReadMe.md](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/AddvancedReadMe.md)
-    * [DeepRelativityDiscussion.md](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/DeepRelativityDiscussion.md)
-  
-* **Advanced documentation**  
-  * [Custom ThreeJS Shaders](Custom-ThreeJS-Shaders)  
-  * **Related articles**  
-    * [Advanced Topics](Advanced-Topics)  
-  
----  
-  
-[Back to Table of contents](#table-of-contents)  
-[Back to NAS6LIB Repository](https://github.com/NAS6mixfoolv/NAS6LIB/)  
   
