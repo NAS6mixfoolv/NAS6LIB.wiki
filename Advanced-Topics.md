@@ -21,7 +21,7 @@ Below are common errors resulting from this change and their solutions.
 ESM uses import statements for module loading. With Three.js R148 and later, path resolution,  
 especially for the core library, has become stricter.  
   
-**Solution**
+**Solution**  
 Before importing, it's recommended to define module paths using an importmap within your HTML.  
 This allows for cleaner and more concise import statements in your JavaScript files.  
   
@@ -52,7 +52,7 @@ In an <script type="module"> environment, directly embedding JavaScript function
 or onload is no longer recommended. Functions defined within a module are not exposed to the global scope,  
 leading to "function not defined" errors when called directly from HTML attributes.  
   
-**Solution**
+**Solution**  
 Remove inline script attributes from your HTML elements and register event handlers  
 within your JavaScript module using addEventListener.  
   
