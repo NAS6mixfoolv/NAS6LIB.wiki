@@ -18,7 +18,7 @@ Below are common errors resulting from this change and their solutions.
   
 ---  
   
-**1. Changes in import Path Resolution** 
+**1. Changes in import Path Resolution**  
 ESM uses import statements for module loading.  
 With Three.js R148 and later, path resolution,  
 especially for the core library, has become stricter.  
