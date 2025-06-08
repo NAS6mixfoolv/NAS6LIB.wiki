@@ -1,6 +1,6 @@
 # Study order  
   
-* **Beginner documentation**  
+* **Beginner documentation** : Basic knowledge of 3DCG and NAS6LIB  
   * [Minimal tutorial](Basic-Tutorials#minimal-tutorial)  
   * [Building the main thread](Basic-Tutorials#building-the-main-thread)  
   * [Integration with 3D Rendering Libraries](Integration-with-3D-Rendering-Libraries)  
@@ -13,13 +13,13 @@
     * [Input Handling (Keyboard)](Advanced-Topics#-input-handling-keyboard)  
     * [FAQ](Advanced-Topics#-faq)  
   
-* **Intermediate documentation**  
+* **Intermediate documentation** : Relatively advanced knowledge, such as using the NAS6LIB physics engine  
   * [Physics Simulations (Kepler & Runge-Kutta)](Physics-Simulations-(Kepler-&-Runge‐Kutta))  
   * **Related articles**  
     * [AddvancedReadMe.md [Links outside the wiki]](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/AddvancedReadMe.md)
     * [DeepRelativityDiscussion.md [Links outside the wiki]](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/DeepRelativityDiscussion.md)
   
-* **Advanced documentation**  
+* **Advanced documentation** : Specialized knowledge such as using custom shaders  
   * [Custom ThreeJS Shaders](Custom-ThreeJS-Shaders)  
   * **Related articles**  
     * [Advanced Topics](Advanced-Topics)  
