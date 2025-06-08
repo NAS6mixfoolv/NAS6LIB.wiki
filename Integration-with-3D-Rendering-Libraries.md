@@ -575,6 +575,7 @@ to manage transformations and animations.
 
 A simple page and file set that allows you to test the basic operations of NAS6LIB in the console.  
 **It also includes minimal integration samples with 3D rendering libraries such as Three.js and X3DOM.**  
+Please note that upgrading these libraries (especially Three.js beyond R148) may introduce compatibility issues.  
 Please enable comments and add test code to make use of it.  
 [TestPage　ZipFile (External Link)](https://nas6.net/TestPage.zip)  
   
