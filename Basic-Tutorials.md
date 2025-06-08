@@ -629,7 +629,7 @@ with their actual size, regardless of their depth.
   
 ---  
     
-    * Time Management with N6LTimerMan  
+#    * Time Management with N6LTimerMan  
   
 # Building the main thread  
 [Back to Table of contents](Home#table-of-contents)  
