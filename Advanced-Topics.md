@@ -7,7 +7,8 @@
   
 # FAQ Regarding Three.js Version Upgrades Beyond R148  
   
-# Q: **After upgrading Three.js beyond R148**, my previously working JavaScript code is now throwing errors.  
+# Q: **After upgrading Three.js beyond R148**,  
+my previously working JavaScript code is now throwing errors.  
   
 **A: Three.js underwent significant changes with R148 (released in December 2022)**,  
 primarily driving the full adoption of **ES Modules (ESM)**. This shift deprecates the global scope,  
@@ -48,7 +49,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js'; // Resol
   
 ```  
   
-**2. Deprecation of Inline Scripts**
+**2. Deprecation of Inline Scripts**  
 In an <script type="module"> environment, directly embedding JavaScript functions within HTML attributes like onclick  
 or onload is no longer recommended. Functions defined within a module are not exposed to the global scope,  
 leading to "function not defined" errors when called directly from HTML attributes.  
