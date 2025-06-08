@@ -48,15 +48,15 @@ Please read the machine translation.
     * [Coexistence with Three.js (3JS)](Integration-with-3D-Rendering-Libraries#coexistence-with-threejs-3js)  
       * [test3js.htm](Integration-with-3D-Rendering-Libraries#test3jshtm)  
       * [rottest3js.htm](Integration-with-3D-Rendering-Libraries#rottest3jshtm)  
-  * Input Handling (Keyboard)  
+  * [Input Handling (Keyboard)](Advanced-Topics#-input-handling-keyboard)  
   * [Custom ThreeJS Shaders](Custom-ThreeJS-Shaders)  
     * [TransparentShader.js](Custom-ThreeJS-Shaders#transparentshaderjs)  
     * [WaterPlane.js](Custom-ThreeJS-Shaders#waterplanejs)  
-  * Advanced Topics  
-    * Optimization Tips  
-    * Debugging Numerical Issues  
-    * Customization  
-  * FAQ  
+  * [Advanced Topics](Advanced-Topics)  
+    * [Optimization Tips](Advanced-Topics#-optimization-tips)  
+    * [Debugging Numerical Issues](Advanced-Topics#-debugging-numerical-issues)  
+    * [Customization](Advanced-Topics#-customization)  
+  * [FAQ](Advanced-Topics#-faq)  
   
 [Back to NAS6LIB Repository](https://github.com/NAS6mixfoolv/NAS6LIB/)  
   
@@ -74,6 +74,8 @@ Please read the machine translation.
     * [Matrices and Vectors (Fundamental Operations)](Basic-Tutorials#matrices-and-vectors-fundamental-operations)  
     * [Quaternions (N6LQuaternion)](#-quaternions-n6lquaternion)  
     * [Camera and Projection](#-camera-and-projection)  
+    * [Input Handling (Keyboard)](Advanced-Topics#-input-handling-keyboard)  
+    * [FAQ](Advanced-Topics#-faq)  
   
 * **Intermediate documentation**  
   * [Physics Simulations (Kepler & Runge-Kutta)](Physics-Simulations-(Kepler-&-Runge‐Kutta))  
@@ -84,6 +86,7 @@ Please read the machine translation.
 * **Advanced documentation**  
   * [Custom ThreeJS Shaders](Custom-ThreeJS-Shaders)  
   * **Related articles**  
+    * [Advanced Topics](Advanced-Topics)  
   
 ---  
   
