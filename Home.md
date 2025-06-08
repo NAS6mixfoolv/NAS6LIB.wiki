@@ -8,11 +8,12 @@ Please read the machine translation.
 ### Table of contents  
 
 ### * **Upcoming explanations**  
-* [Study order](#study-order)
 * [README.md](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/README.md)
 * [ClassMethod.md](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/ClassMethod.md)
 * [AddvancedReadMe.md](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/AddvancedReadMe.md)
 * [DeepRelativityDiscussion.md](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/DeepRelativityDiscussion.md)
+  
+* [Study order](#study-order)
   * [Basic Tutorials](Basic-Tutorials)  
     * [Minimal tutorial](Basic-Tutorials#minimal-tutorial)  
     * [Matrices and Vectors (Fundamental Operations)](Basic-Tutorials#matrices-and-vectors-fundamental-operations)  
