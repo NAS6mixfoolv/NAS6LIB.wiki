@@ -1,8 +1,9 @@
 # Basic Tutorials  
 [Back to Table of contents](Home#table-of-contents)  
   
-A file set of simple pages for console testing.  
-Please use it by enabling comments or adding test code as appropriate.  
+A simple page and file set that allows you to test the basic operations of NAS6LIB in the console.  
+**It also includes minimal integration samples with 3D rendering libraries such as Three.js and X3DOM.**  
+Please enable comments and add test code to make use of it.  
 [TestPage　ZipFile (External Link)](https://nas6.net/TestPage.zip)  
     
 ---
