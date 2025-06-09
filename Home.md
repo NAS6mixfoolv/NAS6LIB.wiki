@@ -71,6 +71,7 @@ Related files will be updated in due course.
     * [TransparentShader.js](Custom-ThreeJS-Shaders#transparentshaderjs)  
     * [WaterPlane.js](Custom-ThreeJS-Shaders#waterplanejs)  
   * [Advanced Topics](Advanced-Topics)  
+    * [Debugging Techniques for Advanced Topics](Advanced-Topics#debugging-techniques-for-advanced-topics)  
     * [Optimization Tips](Advanced-Topics#-optimization-tips)  
     * [Debugging Numerical Issues](Advanced-Topics#-debugging-numerical-issues)  
     * [Customization](Advanced-Topics#-customization)  
