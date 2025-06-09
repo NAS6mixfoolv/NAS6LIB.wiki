@@ -52,7 +52,7 @@ when their magnitude is critical for operations like rotation or interpolation.
   
 ---  
   
-# Debugging Numerical Issues  
+# Effective solutions to floating-point rounding errors  
 [Back to Table of contents](Home#table-of-contents)  
   
 Floating-point arithmetic introduces inevitable **rounding errors** that can silently accumulate and lead to significant bugs,  
