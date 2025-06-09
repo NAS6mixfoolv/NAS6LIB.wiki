@@ -565,8 +565,9 @@ for rendering 3D scenes onto a 2D screen. We'll focus on the relevant functional
 in the projection formula is not intended to adhere to any particular standard convention.  
 The focus is on demonstrating the core mathematical concept of perspective projection using the provided `frustum` function.  
   
-This section outlines a basic demonstration of 3D wireframe rendering using only HTML Canvas and custom mathematical calculations,  
-without relying on external 3D libraries like Three.js or X3DOM. It serves as a fundamental example of how perspective projection works from scratch.  
+This section outlines a basic demonstration of 3D wireframe rendering using only HTML Canvas  
+and custom mathematical calculations, without relying on external 3D libraries like Three.js or X3DOM.  
+It serves as a fundamental example of how perspective projection works from scratch.  
   
 **Core Concepts and Formulas**  
 The demonstration revolves around two primary transformations and their application:  
