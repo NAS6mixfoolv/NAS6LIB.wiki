@@ -62,6 +62,7 @@ Related files will be updated in due course.
       * [testpoly.htm](Integration-with-3D-Rendering-Libraries#testpolyhtm)  
       * [rottest.htm](Integration-with-3D-Rendering-Libraries#rottesthtm)  
     * [Coexistence with Three.js (3JS)](Integration-with-3D-Rendering-Libraries#coexistence-with-threejs-3js)  
+      * [The outline of the collaboration between NAS6LIB and Three.js](Integration-with-3D-Rendering-Libraries#the-outline-of-the-collaboration-between-nas6lib-and-threejs)  
       * [test3JS000.htm](Integration-with-3D-Rendering-Libraries#test3js000htm)  
       * [test3js.htm](Integration-with-3D-Rendering-Libraries#test3jshtm)  
       * [rottest3js.htm](Integration-with-3D-Rendering-Libraries#rottest3jshtm)  
