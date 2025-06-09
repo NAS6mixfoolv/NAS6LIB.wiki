@@ -557,6 +557,128 @@ console.log(q8.q.x); // Result: [0.707, 0, 0.707, 0]
 This section explains the fundamental concepts of camera and projection in 3D graphics, which are essential  
 for rendering 3D scenes onto a 2D screen. We'll focus on the relevant functionalities provided by the N6LMatrix and N6LVector libraries.  
   
+# Simple Perspective Projection Test  
+
+[Simple Perspective Projection Test　Demo & Explanation (External Link)](https://nas6.net/perth.htm)  
+  
+This section outlines a basic demonstration of 3D wireframe rendering using only HTML Canvas and custom mathematical calculations,  
+without relying on external 3D libraries like Three.js or X3DOM. It serves as a fundamental example of how perspective projection works from scratch.  
+  
+**Core Concepts and Formulas**  
+The demonstration revolves around two primary transformations and their application:  
+  
+* **Rotation Formula (Rodrigues' Rotation Formula Equivalent):**  
+This rot function handles rotations of a 3D point p around an arbitrary axis a by an angle th.  
+This custom implementation directly reflects the mathematical principles of rotation.  
+  
+```JavaScript
+
+function rot(a, th, p) {
+  var c = Math.cos(th), s = Math.sin(th);
+  return [
+    (c + a[0] * a[0] * (1 - c)) * p[0] + (a[0] * a[1] * (1 - c) - a[2] * s) * p[1] + (a[0] * a[2] * (1 - c) + a[1] * s) * p[2],
+    (a[1] * a[0] * (1 - c) + a[2] * s) * p[0] + (c + a[1] * a[1] * (1 - c)) * p[1] + (a[1] * a[2] * (1 - c) - a[0] * s) * p[2],
+    (a[2] * a[0] * (1 - c) - a[1] * s) * p[0] + (a[2] * a[1] * (1 - c) + a[0] * s) * p[1] + (c + a[2] * a[2] * (1 - c)) * p[2]
+  ];
+}
+
+```  
+  
+* **Near-Plane Perspective Projection Formula:**  
+The frustum function implements a simple perspective projection onto a near plane.  
+A 3D point P = (Px, Py, Pz) is projected to a 2D point P' = (P'x, P'y) on the screen.  
+  
+The formula used is:  
+  
+P' = [ (n / Pz) * Px, (n / Pz) * Py ]  
+  
+where n is the distance to the near plane.  
+  
+```JavaScript  
+
+function frustum(n, p) {
+  return [(n / p[2]) * p[0], (n / p[2]) * p[1]];
+}
+
+```
+  
+**Animation Loop Structure**  
+The demonstration features an animation loop (GLoop) managed by a N6LTimerMan.  
+  
+* **Entry Point and Main Loop Setup:**  
+The enter3 function initializes the scene and sets up the main animation loop to run every 50 milliseconds.  
+  
+```JavaScript
+
+function enter3() {
+  init(); // Initializes 3D points and time
+  TMan.add(); // Adds timer to manager
+  TMan.timer[0].setalerm(function() { GLoop(0); }, 50); // Set main loop alarm
+  return true;
+}
+
+```  
+  
+**Main Loop (GLoop):**  
+  
+Each frame, the GLoop function performs a series of transformations on the 3D points:  
+  
+**1.Combined Rotation:** Points are successively rotated around the Z, Y, and X axes at different speeds.  
+**2.Z-axis Translation:** Points are translated along the Z-axis (e.g., rp[i][2] += 40) to adjust their distance from the camera.  
+**3.Perspective Projection:** Each transformed 3D point is then projected onto the 2D near plane using the frustum function.  
+**4.Wireframe Drawing:** The projected 2D points are connected to form the wireframe, which is then drawn on the HTML Canvas.  
+
+```JavaScript  
+
+function GLoop(id) {
+  // ... (time increment and variable declarations)
+  // Rotation, Translation & Perspective Transformation
+  for (i = 0; i < p.length; i++) rp[i] = rot([0, 0, 1], 1 * time, p[i]); // Z-axis rotation
+  for (i = 0; i < rp.length; i++) rp[i] = rot([0, 1, 0], 2 * time, rp[i]); // Y-axis rotation
+  for (i = 0; i < rp.length; i++) rp[i] = rot([1, 0, 0], 3 * time, rp[i]); // X-axis rotation
+  for (i = 0; i < rp.length; i++) rp[i][2] += 40; // Z-axis translation
+  for (i = 0; i < rp.length; i++) pp[i] = frustum(1, rp[i]); // Perspective projection
+  // ... (Wireframe drawing on Canvas)
+}
+
+```  
+  
+---  
+  
+# Screen (x,y) to 3D (X,Y,Z) Coordinate Conversion (Picking)  
+  
+The page also explains the fundamental principle behind converting a 2D screen coordinate back to a 3D world coordinate,  
+often referred to as "picking" or "ray casting."  
+  
+Given the perspective projection formulas:  
+x = (n / Z) * X  
+y = (n / Z) * Y  
+  
+The inverse transformations can be derived as:  
+X = (Z / n) * x  
+Y = (Z / n) * y  
+  
+And from these, we can express Z:  
+Z = (n / x) * X  
+Z = (n / y) * Y  
+  
+Combining these leads to the relationship between X and Y on the projected plane:  
+(n / x) * X = (n / y) * Y  
+X = (x / y) * Y or Y = (y / x) * X  
+  
+The core idea is to:  
+  
+1.Assume a 3D object's Z-coordinate (e.g., Z = -5 for an XY plane at that depth, with n = 1).  
+  
+2.Calculate the corresponding X and Y coordinates: X = (Z / n) * x = 5x Y = (Z / n) * y = 5y  
+  
+3.Essentially, the picking process involves starting from a known Z-coordinate  
+(e.g., the near plane Z=n) and iterating outwards (by increasing Z) until a 3D object is found  
+that satisfies the derived relationships between its 3D coordinates (X, Y, Z)  
+and the 2D screen coordinates (x, y). The first object encountered along this "ray" is the one "picked."  
+  
+---  
+　　
 #      * View Matrix  
   
 The View Matrix is crucial for positioning the viewer in a 3D scene. It transforms objects from the world coordinate system to the view space,  
