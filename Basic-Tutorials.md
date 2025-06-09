@@ -1,4 +1,4 @@
-# Basic Tutorials  
+# Project Template and Basic Tutorials  
 [Back to Table of contents](Home#table-of-contents)  
   
 A simple page and file set that allows you to test the basic operations of NAS6LIB in the console.  
