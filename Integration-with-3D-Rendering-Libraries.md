@@ -645,8 +645,8 @@ For example, you can use NAS6LIB to create specific physics simulations or compl
 the final transformation results in a Three.js model.  
   
 **Summary**  
-Homogeneous coordinates are a clever mathematical trick that allows all transformations in 3D graphics, such as "movement," "rotation,"  
-and "scaling," to be handled in a unified format, as "multiplication with a 4x4 matrix."  
+Homogeneous coordinates are a clever mathematical trick that allows all transformations in 3D graphics, such as  
+"movement," "rotation," and "scaling," to be handled in a unified format, as "multiplication with a 4x4 matrix."  
   
 The rendering pipeline is a "series of calculations" that chains together these matrix multiplications using homogeneous coordinates,  
 and ultimately accurately renders a 3D model on a 2D screen.  
