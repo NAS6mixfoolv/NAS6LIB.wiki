@@ -25,6 +25,33 @@ and the intricate interplay of its components, which is invaluable for refining 
     
 #    * Optimization Tips  
 #    * Debugging Numerical Issues  
+  
+---  
+  
+# Quaternion Normalization and Debugging Pitfalls  
+[Back to Table of contents](Home#table-of-contents)  
+
+Debugging quaternions can be tricky, as seemingly minor deviations can lead to significant issues.  
+In earlier versions of my implementation (VB+C#+XNA), most normalization-related bugs were already ironed out.  
+However, during the porting to JavaScript, I found that removing normalization, especially in addition operations,  
+made the calculations conceptually easier to understand.  
+This, unfortunately, introduced **latent bugs related to quaternion normalization**.  
+  
+Quaternion interpolation methods like LERP (Linear Interpolation) and SLERP (Spherical Linear Interpolation)  
+heavily rely on the **dot product of their vector components** for efficient calculation.  
+In my N6LQuaternion.Slerp2() method, a common approach is to solve SLERP  
+by leveraging vector addition (or subtraction, depending on the specific algorithm).  
+  
+**The critical issue arises here: if the quaternions involved in these addition (or similar) operations**  
+**are not properly normalized, it leads to fatal errors in the interpolation.**  
+While non-normalized quaternions might seem more intuitive for basic addition operations,  
+they pose a significant risk when used in contexts like SLERP where accurate normalization is paramount.  
+Therefore, **even if additions with non-normalized quaternions appear conceptually simpler,**  
+**they are dangerous for rotation-based calculations.** Always ensure quaternions are normalized  
+when their magnitude is critical for operations like rotation or interpolation.  
+  
+---  
+  
 #    * Customization  
 #  * Input Handling (Keyboard)  
 #  * FAQ  
