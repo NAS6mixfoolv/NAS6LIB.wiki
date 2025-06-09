@@ -10,6 +10,8 @@ Please enable comments and add test code to make use of it.
   
 # Minimal tutorial  
   
+Please scroll up a little to see the project template.  
+  
 * **Quick Start**  
   
   * **1. Load the Library**  
