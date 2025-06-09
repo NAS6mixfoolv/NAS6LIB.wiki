@@ -453,6 +453,15 @@ Quaternions (or axis-angle representations, like Rodrigues' rotation formula) pr
 an arbitrary axis. Since quaternions directly encode an axis of rotation and an angle about that axis,  
 they inherently avoid the issue of axes collapsing, thus preventing gimbal lock.  
   
+When comparing quaternions to the equivalent Rodrigues' rotation formula,  
+a significant advantage of quaternions lies in their computational efficiency.  
+By using quaternions, we can omit two trigonometric function calculations (sine and cosine)  
+that are typically required by Rodrigues' formula when converting to a rotation matrix.  
+Consequently, this also eliminates the need for time-consuming Maclaurin series expansions  
+that computers use to approximate these trigonometric functions.  
+This direct bypass of complex calculations is precisely why quaternion-based rotations  
+are known for their higher computational speed and numerical stability.  
+  
 ---  
   
 #        * Creation, initialization  
