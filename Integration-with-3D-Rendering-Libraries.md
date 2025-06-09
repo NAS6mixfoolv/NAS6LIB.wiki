@@ -571,7 +571,91 @@ to manage transformations and animations.
   
 ---  
   
+# The outline of the collaboration between NAS6LIB and Three.js: A journey through homogeneous coordinates and the rendering pipeline  
+
+Welcome to the world of 3D graphics using NAS6LIB and Three.js!  
+Here, we will explain in an easy-to-understand way the important roles of "homogeneous coordinates" and "rendering pipelines"  
+that lie behind the magical journey of a 3D model to be displayed on the screen.  
+  
+**1. 3D models are a collection of "points"**  
+  
+First, imagine it. 3D models do not directly exist in a computer as "three-dimensional objects" as we think of them. In fact,  
+they are represented as a collection of many **"points".**  
+These points are called **"vertices"**, and each has a position in space (coordinates).  
+If you connect these vertices with lines, you get a wireframe, and if you fill them with faces, you get the three-dimensional models we usually see.  
+  
+**2. Coordinates that identify the "location"**  
+  
+Each vertex represents its position in three-dimensional space with three numbers: (x, y, z). These are called **"coordinates".**  
+For example, to move an object along the y axis, you might think that you just need to add the same value to the y coordinates of all vertices.  
+  
+**3. Making calculations smarter: the introduction of "homogeneous coordinates"**  
+  
+However, in the 3D world, three basic types of transformations are frequently performed: "translation (translation)",  
+"rotation (rotation transformation)", and ****"scaling (scaling transformation)".  
+Rotation and scaling can be expressed by multiplying coordinates (matrix multiplication).  
+However, translation (translation) requires adding to coordinates.  
+This mixes up the types of calculations, which is very inconvenient. If we could uniformly express all transformations as "multiplication",  
+calculations would be much easier, right?  
+  
+That's where "homogeneous coordinates" come in!  
+  
+We express a 3D point (x, y, z) as a 4D point of (x, y, z, w) by adding another component w to the 3D point (x, y, z, w).  
+Usually, in 3D graphics, w=1 is used.  
+  
+A point (x, y, z) is (x, y, z, 1) in homogeneous coordinates.  
+A directional vector (x, y, z) (which does not move, so the w component is 0) is (x, y, z, 0) in homogeneous coordinates.  
+  
+By adding this w component, all transformations (translation, rotation, scaling) can be expressed with just one "matrix multiplication".  
+
+**4. Chain of transformations: the core of the rendering pipeline**  
+  
+Before a 3D model is displayed on the screen, it is transformed in various coordinate systems in succession. This is called the **rendering pipeline**.  
+By using homogeneous coordinates, all of these transformations can be performed with a unified calculation of **multiplying matrices one after another**.  
+  
+**The main transformations are as follows.**
+  
+**Model transformation:**
+  
+Determines the position, rotation, and size of the model itself. For example, when you change the position, rotation, or scale of an object in Three.js,  
+this model transformation matrix is calculated internally.  
+The role of NAS6LIB: NAS6LIB's N6LVector, N6LMatrix, and N6LQuaternion classes can be used to efficiently calculate and manipulate  
+this model transformation matrix.For example, it is possible to manage rotation with quaternions and apply them to Three.js matrices.  
+  
+**View Transformation:**
+  
+Determines where in the scene the camera is facing and in what direction. It's as if the camera is moving and rotating to capture the entire scene.  
+In Three.js, it is controlled by Camera.lookAt() and Camera.position, etc.  
+  
+**Projection Transformation:**
+  
+Projects a 3D scene onto a 2D screen. Distant objects can appear smaller (perspective projection) or be projected parallel  
+without any sense of perspective (parallel projection).  
+In Three.js, PerspectiveCamera and OrthographicCamera take on this role.  
+All these transformations are applied in sequence by matrix multiplication using homogeneous coordinates.  
+  
+**5. Integration between NAS6LIB and Three.js**  
+  
+NAS6LIB provides powerful mathematical classes (such as N6LMatrix, N6LVector, and N6LQuaternion) to handle these homogeneous coordinates.  
+Three.js has its own Matrix4 and Vector3 classes, but by using NAS6LIB, it is possible to perform more complex custom transformations  
+and specific mathematical calculations using the NAS6LIB API and then apply the results to Three.js objects.  
+For example, you can use NAS6LIB to create specific physics simulations or complex animation logic, and then reflect  
+the final transformation results in a Three.js model.  
+  
+**Summary**  
+Homogeneous coordinates are a clever mathematical trick that allows all transformations in 3D graphics, such as "movement," "rotation,"  
+and "scaling," to be handled in a unified format, as "multiplication with a 4x4 matrix."  
+  
+The rendering pipeline is a "series of calculations" that chains together these matrix multiplications using homogeneous coordinates,  
+and ultimately accurately renders a 3D model on a 2D screen.  
+  
+NAS6LIB is a tool for efficiently performing these matrix and vector calculations,  
+and in combination with the powerful rendering functions of Three.js, it expands the possibilities of your 3D graphics expression.  
+  
+---  
+  
 # test3JS000.htm  
+[Back to Table of contents](Home#table-of-contents)  
 
 A simple page and file set that allows you to test the basic operations of NAS6LIB in the console.  
 **It also includes minimal integration samples with 3D rendering libraries such as Three.js and X3DOM.**  
