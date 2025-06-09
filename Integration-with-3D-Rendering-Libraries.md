@@ -612,21 +612,25 @@ By adding this w component, all transformations (translation, rotation, scaling)
 
 **4. Chain of transformations: the core of the rendering pipeline**  
   
-Before a 3D model is displayed on the screen, it is transformed in various coordinate systems in succession. This is called the **rendering pipeline**.  
-By using homogeneous coordinates, all of these transformations can be performed with a unified calculation of **multiplying matrices one after another**.  
+Before a 3D model is displayed on the screen, it is transformed in various coordinate systems in succession.  
+This is called the **rendering pipeline**.  
+By using homogeneous coordinates, all of these transformations can be performed  
+with a unified calculation of **multiplying matrices one after another**.  
   
 **The main transformations are as follows.**
   
 **Model transformation:**
   
-Determines the position, rotation, and size of the model itself. For example, when you change the position, rotation, or scale of an object in Three.js,  
+Determines the position, rotation, and size of the model itself. For example, when you change the position, rotation,  
+or scale of an object in Three.js,  
 this model transformation matrix is calculated internally.  
 The role of NAS6LIB: NAS6LIB's N6LVector, N6LMatrix, and N6LQuaternion classes can be used to efficiently calculate and manipulate  
 this model transformation matrix.For example, it is possible to manage rotation with quaternions and apply them to Three.js matrices.  
   
 **View Transformation:**
   
-Determines where in the scene the camera is facing and in what direction. It's as if the camera is moving and rotating to capture the entire scene.  
+Determines where in the scene the camera is facing and in what direction. It's as if  
+the camera is moving and rotating to capture the entire scene.  
 In Three.js, it is controlled by Camera.lookAt() and Camera.position, etc.  
   
 **Projection Transformation:**
