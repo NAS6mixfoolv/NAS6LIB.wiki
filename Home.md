@@ -76,8 +76,10 @@ Related files will be updated in due course.
     * [Debugging Techniques for Advanced Topics](Advanced-Topics#debugging-techniques-for-advanced-topics)  
     * [Optimization Tips](Advanced-Topics#-optimization-tips)  
     * [Debugging Numerical Issues](Advanced-Topics#-debugging-numerical-issues)  
+      * [Quaternion Normalization and Debugging Pitfalls](Advanced-Topics#quaternion-normalization-and-debugging-pitfalls)  
     * [Customization](Advanced-Topics#-customization)  
   * [FAQ](Advanced-Topics#-faq)  
+    * [Q: After upgrading Three.js beyond R148](Advanced-Topics#q-after-upgrading-threejs-beyond-r148)  
   
 ---  
   
