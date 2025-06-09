@@ -571,7 +571,9 @@ to manage transformations and animations.
   
 ---  
   
-# The outline of the collaboration between NAS6LIB and Three.js: A journey through homogeneous coordinates and the rendering pipeline  
+# The outline of the collaboration between NAS6LIB and Three.js:  
+  
+**A journey through homogeneous coordinates and the rendering pipeline**  
 
 Welcome to the world of 3D graphics using NAS6LIB and Three.js!  
 Here, we will explain in an easy-to-understand way the important roles of "homogeneous coordinates" and "rendering pipelines"  
