@@ -3,15 +3,14 @@
   
 This section introduces custom shaders developed for Three.js, a popular JavaScript 3D library.  
 These shaders enhance the visual capabilities of Three.js by enabling advanced rendering effects.  
+[ThreeJSProjects.zip　ZipFile (External Link)](https://nas6.net/ThreeJSProjects.zip)  
   
 ---
   
 # TransparentShader.js  
 [Back to Table of contents](Home#table-of-contents)  
 [TransCube.htm　Demo (External Link)](https://nas6.net/javascripts/threejs/examples/TransCube.htm)  
-[TransCube.zip　ZipFile (External Link)](https://nas6.net/TransCube.zip)  
 [earth3js.htm　Demo (External Link)](https://nas6.net/javascripts/threejs/examples/earth3js.htm)  
-[earth3js.zip　ZipFile (External Link)](https://nas6.net/earth3js.zip)  
 [TransparentShader.js  Explanation (External Link)](https://nas6.net/prg3js002.htm)  
   
 TransparentShader.js is a custom shader designed to achieve various transparency effects within Three.js.  
@@ -24,9 +23,7 @@ This shader is useful for creating glass-like materials, ghosting effects, or vi
 # WaterPlane.js  
 [Back to Table of contents](Home#table-of-contents)  
 [WaterPlaneTest.htm　Demo (External Link)](https://nas6.net/javascripts/threejs/examples/WaterPlaneTest.htm)  
-[WaterPlaneTest.zip　ZipFile (External Link)](https://nas6.net/WaterPlaneTest.zip)  
 [MijuBubble.htm　Demo (External Link)](https://nas6.net/javascripts/threejs/examples/MijuBubble.htm)  
-[MijuBubble.zip　ZipFile (External Link)](https://nas6.net/MijuBubble.zip)  
 [WaterPlane.js  Explanation (External Link)](https://nas6.net/prg3js001.htm)  
   
 WaterPlane.js is a custom shader specifically created to render realistic water surfaces in Three.js.  
