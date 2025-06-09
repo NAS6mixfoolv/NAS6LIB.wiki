@@ -52,11 +52,42 @@ when their magnitude is critical for operations like rotation or interpolation.
   
 ---  
   
+# Debugging Numerical Issues  
+[Back to Table of contents](Home#table-of-contents)  
+  
+Floating-point arithmetic introduces inevitable **rounding errors** that can silently accumulate and lead to significant bugs,  
+especially in complex calculations like those involving quaternions and matrices. A highly effective technique to combat  
+these errors and enforce mathematical precision is to **explicitly force values to their theoretical ideal**  
+**when they are within an acceptable error margin.**  
+  
+Consider the following code snippet:  
+  
+```JavaScript  
+
+if ((NUM - eps < P) && (P < NUM + eps)) {
+    P = NUM;
+}
+
+```  
+  
+Here, NUM represents the theoretically correct value, P is the computed value, and eps (epsilon) is a small tolerance value (e.g., 1e-6).  
+This code checks if P falls within a small interval around NUM. If it does, **P is snapped directly to NUM.**  
+  
+This seemingly simple operation wields immense power against rounding errors. It prevents tiny discrepancies from propagating  
+and causing issues like NaN (Not-a-Number) in functions such as Math.acos(), which demand arguments strictly  
+within a -1.0 to 1.0 range. By ensuring that values like dot products, which should theoretically be  
+1.0, are clamped to 1.0 when they are infinitesimally close, it dramatically enhances the robustness of  
+your numerical computations, preventing subtle yet critical bugs from manifesting.  
+  
+---  
+  
+  
 #    * Customization  
 #  * Input Handling (Keyboard)  
 #  * FAQ  
   
 # FAQ Regarding Three.js Version Upgrades Beyond R148  
+[Back to Table of contents](Home#table-of-contents)  
   
 # Q: **After upgrading Three.js beyond R148**,  
 my previously working JavaScript code is now throwing errors.  
