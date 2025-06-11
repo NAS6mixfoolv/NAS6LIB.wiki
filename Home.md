@@ -60,6 +60,7 @@ Related files will be updated in due course.
     * [Kepler Equations](Physics-Simulations-(Kepler-&-Runge‐Kutta)#kepler-equations)  
     * [Runge-Kutta Method](Physics-Simulations-(Kepler-&-Runge‐Kutta)#runge-kutta-method)  
   * [Integration with 3D Rendering Libraries](Integration-with-3D-Rendering-Libraries)  
+  * [Access NAS6LIB with general placement rules](Integration-with-3D-Rendering-Libraries#access-nas6lib-with-general-placement-rules)  
     * [Coexistence with X3DOM](Integration-with-3D-Rendering-Libraries#coexistence-with-x3dom)  
       * [testpoly.htm](Integration-with-3D-Rendering-Libraries#testpolyhtm)  
       * [rottest.htm](Integration-with-3D-Rendering-Libraries#rottesthtm)  
