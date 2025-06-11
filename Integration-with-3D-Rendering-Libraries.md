@@ -10,9 +10,67 @@ A simple page and file set that allows you to test the basic operations of NAS6L
 Please enable comments and add test code to make use of it.  
 [TestPage　ZipFile (External Link)](https://nas6.net/TestPage.zip)  
   
+# Access NAS6LIB with general placement rules  
+  
+NAS6LIB has a unique placement rule with a leading w,  
+but it can also be accessed with general placement rules.  
+  
+```JavaScript
+
+//Accessor Test
+
+var v = new N6LVector().Create([1,2,3,4], true);
+var ary = v.Get("array");
+var len = v.Get("length");
+var acs = v.GetAccessor("x");
+//Zero fill x→z//acs acts directly as an iterator
+for(; acs < len; acs++) ary[acs] = 0.0;
+console.log(ary); // Result: [4, 0, 0, 0]
+
+var m = new N6LMatrix().Create([
+[1,0,0,1],
+[0,1,0,2],
+[0,0,1,3],
+[0,0,0,4]]);
+var arym = m.Get("array");
+var vv = m.Get("v0");//x axis
+var aryv = vv.Get("array");
+var lenv = vv.Get("length");
+var acsv = vv.GetAccessor("x");
+//Zero fill x→z//acs acts as a direct iterator
+for(; acsv < lenv; acsv++) aryv[acsv] = 0.0;
+m.Set("m23", 1);
+console.log(arym); // Result: [[4,0,0,0], [1,0,0,0], [2,0,1,0], [1,0,0,1]]
+var mm = new N6LMatrix().Create([
+1,0,0,1,
+0,1,0,2,
+0,0,1,3,
+0,0,0,4],4,4);
+var arymm = mm.Get("array");
+console.log(arymm); // Result: [[4,0,0,0], [1,1,0,0], [2,0,1,0], [3,0,0,1]]
+
+var q = new N6LQuaternion().Create([1,2,3,4]);
+var aryq = q.Get("array");
+var lenq = q.Get("length");
+var acsq = q.GetAccessor("x");
+//Zero fill x→z//acs acts directly as an iterator
+for(; acsq < lenq; acsq++) aryq[acsq] = 0.0;
+console.log(aryq); // Result: [4, 0, 0, 0]
+
+var l = new N6LLnQuaternion().Create([1,2,3]);
+var aryl = l.Get("array");
+var lenl = l.Get("length");
+var acsl = l.GetAccessor("y");
+//Zero fill y→z//acs acts directly as an iterator
+for(; acsl < lenl; acsl++) aryl[acsl] = 0.0;
+console.log(aryl); // Result: [1, 0, 0]
+
+```
+  
 ---  
   
 # Coexistence with X3DOM  
+[Back to Table of contents](Home#table-of-contents)  
   
 This part details the integration of NAS6LIB with X3DOM, a declarative 3D framework for HTML5.  
 It showcases how NAS6LIB can control X3DOM elements to perform complex transformations and animations.  
