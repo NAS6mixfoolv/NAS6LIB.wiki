@@ -12,6 +12,8 @@ Please enable comments and add test code to make use of it.
   
 # Access NAS6LIB with general placement rules  
   
+Please scroll up a little to see the project template.  
+  
 NAS6LIB has a unique placement rule with a leading w,  
 but it can also be accessed with general placement rules.  
   
