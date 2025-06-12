@@ -90,26 +90,25 @@ your numerical computations, preventing subtle yet critical bugs from manifestin
 [Back to Table of contents](Home#table-of-contents)  
   
 # Q: **After upgrading Three.js beyond R148**,  
+
 my previously working JavaScript code is now throwing errors.  
   
 **A: Three.js underwent significant changes with R148 (released in December 2022)**,  
-primarily driving the full adoption of **ES Modules (ESM)**. This shift deprecates the global scope,  
-meaning code loaded with <script type="module"> will, by default, have its access to external scopes concealed.  
+primarily driving the full adoption of **ES Modules (ESM)**. This is a fundamental shift:  
+any JavaScript file that uses the Three.js library or its add-ons must now be loaded using ＜script type="module"＞ in your HTML.  
+This change means that code relying on the global scope, which was common in older versions,  
+will no longer work by default. Functions and variables defined within a module are not automatically exposed globally. 
   
 Below are common errors resulting from this change and their solutions.  
   
----  
-  
-**1. Changes in import Path Resolution**  
-ESM uses import statements for module loading.  
-With Three.js R148 and later, path resolution,  
-especially for the core library, has become stricter.  
+**1. Changes in Import Path Resolution**  
+ESM uses import statements for module loading. With Three.js R148 and later, path resolution, especially for the core library, has become stricter.  
   
 **Solution**  
-Before importing, it's recommended to define module paths using an importmap within your HTML.  
-This allows for cleaner and more concise import statements in your JavaScript files.  
+Before importing, it's highly recommended to define module paths using an **importmap** within your HTML. 
+This allows for cleaner and more concise import statements in your JavaScript files, making your code easier to read and maintain.  
   
-```HTML  
+```HTML
 
 <script type="importmap">
   {
@@ -120,25 +119,30 @@ This allows for cleaner and more concise import statements in your JavaScript fi
   }
 </script>
 
-```  
-
-With this importmap, you can import modules simply in your JavaScript files:  
+```
+  
+With this importmap, you can now import modules simply in your JavaScript files:  
   
 ```JavaScript
 
 import * as THREE from 'three'; // Resolves to "./javascripts/threejs/build/three.module.js"
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'; // Resolves to "./javascripts/threejs/examples/jsm/controls/OrbitControls.js"
+
+```
   
-```  
+**Note on importmap support:** importmap is a relatively new Web standard. While widely supported by modern browsers,  
+some older browser versions might not support it. In such cases, you may need to use a module bundler (like Vite, Webpack, or Rollup)  
+or specify direct relative/absolute URLs in your import statements. For larger or more complex projects, adopting a module bundler  
+is generally recommended for better dependency management and optimization.  
   
 **2. Deprecation of Inline Scripts**  
-In an <script type="module"> environment, directly embedding JavaScript functions within HTML attributes like onclick  
-or onload is no longer recommended. Functions defined within a module are not exposed to the global scope,  
-leading to "function not defined" errors when called directly from HTML attributes.  
+In a ＜script type="module"＞ environment, directly embedding JavaScript functions within HTML attributes like onclick or onload is no longer recommended.  
+Functions defined within a module are **not exposed to the global scope,** meaning calling them directly from HTML attributes  
+will lead to "function not defined" errors.  
   
 **Solution**  
-Remove inline script attributes from your HTML elements and register event handlers  
-within your JavaScript module using addEventListener.  
+Remove inline script attributes from your HTML elements and register event handlers within your JavaScript module using addEventListener.  
+This is the modern and robust way to handle DOM events.  
   
 Before (HTML):  
   
@@ -189,4 +193,3 @@ function BTNFUNC() {
   
 [Back to Table of contents](Home#table-of-contents)  
 [Back to NAS6LIB Repository [Links outside the wiki]](https://github.com/NAS6mixfoolv/NAS6LIB/)  
-  
