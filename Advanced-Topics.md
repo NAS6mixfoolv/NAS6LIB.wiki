@@ -131,8 +131,9 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js'; // Resol
 ```
   
 **Note on importmap support:** importmap is a relatively new Web standard. While widely supported by modern browsers,  
-some older browser versions might not support it. In such cases, you may need to use a module bundler (like Vite, Webpack, or Rollup)  
-or specify direct relative/absolute URLs in your import statements. For larger or more complex projects, adopting a module bundler  
+some older browser versions might not support it. In such cases, you may need to use a module bundler  
+(like Vite, Webpack, or Rollup) or specify direct relative/absolute URLs in your import statements.  
+For larger or more complex projects, adopting a module bundler  
 is generally recommended for better dependency management and optimization.  
   
 **2. Deprecation of Inline Scripts**  
