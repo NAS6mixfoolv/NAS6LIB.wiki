@@ -20,6 +20,7 @@ Related files will be updated in due course.
 * [ClassMethod.md [Links outside the wiki]](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/ClassMethod.md)
 * [AddvancedReadMe.md [Links outside the wiki]](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/AddvancedReadMe.md)
 * [DeepRelativityDiscussion.md [Links outside the wiki]](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/DeepRelativityDiscussion.md)
+* [Zip Files Links [Links outside the wiki]](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/README.md#zip-files-links)  
   
 [Links inside the wiki]  
   
