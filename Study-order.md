@@ -12,6 +12,7 @@
     * [Camera and Projection](Basic-Tutorials#-camera-and-projection)  
     * [Input Handling (Keyboard)](Advanced-Topics#-input-handling-keyboard)  
     * [FAQ](Advanced-Topics#-faq)  
+    * [Zip Files Links [Links outside the wiki]](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/README.md#zip-files-links)  
   
 * **Intermediate documentation** : Relatively advanced knowledge, such as using the NAS6LIB physics engine  
   * [Physics Simulations (Kepler & Runge-Kutta)](Physics-Simulations-(Kepler-&-Runge‐Kutta))  
