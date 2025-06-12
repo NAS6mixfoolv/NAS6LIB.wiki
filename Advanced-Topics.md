@@ -139,7 +139,7 @@ is generally recommended for better dependency management and optimization.
 **2. Deprecation of Inline Scripts**  
 In a ＜script type="module"＞ environment, directly embedding JavaScript functions within HTML attributes like onclick  
 or onload is no longer recommended. Functions defined within a module are **not exposed to the global scope,**  
-meaning calling them directly from HTML attributes will lead to "function not defined" errors.  
+meaning calling them directly from HTML attributes will lead to **"function not defined"** errors.  
   
 **Solution**  
 Remove inline script attributes from your HTML elements and register event handlers within your JavaScript module using addEventListener.  
