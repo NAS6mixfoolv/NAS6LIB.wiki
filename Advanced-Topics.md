@@ -369,6 +369,8 @@ You can then re-enable N6LKeyBoard's monitoring when direct keyboard control is 
 for instance, during gameplay.  
   
 # Future Implementation Idea: A Unified N6LInput System  
+[Back to Table of contents](Home#table-of-contents)  
+  
 While N6LKeyBoard currently provides robust and flexible management for keyboard input,  
 an exciting future direction for NAS6LIB could be to expand this into a more comprehensive N6LInput system.  
 This unified system would aim to abstract away the specific input device, allowing applications to respond  
