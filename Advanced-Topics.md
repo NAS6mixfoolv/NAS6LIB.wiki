@@ -351,7 +351,7 @@ to mark the space key as pressed. This crucial step typically happens within the
 such as document.onkeydown = function(e) { KeyB.keystate[e.keyCode] = true; /* ... **/ }.  
 **5.Application Use:**  
 Your application code can then query this state to react to the key press.  
-You'd typically check it using if (KeyB.keystate[KeyB.indexof("VK_SPACE")]) { /* ... */ }.  
+You'd typically check it using if (KeyB.keystate[KeyB.indexof("VK_SPACE")]) { /** ... */ }.  
   
 While N6LKeyBoard offers **Alias IDs** and **Unity Alias IDs** for more abstract and flexible input handling  
 (allowing you to check if (KeyB.isPressUnityAlias("JUMP")) instead of a specific key),  
