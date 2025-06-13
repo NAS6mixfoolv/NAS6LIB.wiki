@@ -24,6 +24,55 @@ and the intricate interplay of its components, which is invaluable for refining 
 ---  
     
 #    * Optimization Tips  
+[Back to Table of contents](Home#table-of-contents)  
+  
+# Use Quaternions for Faster Rotation  
+  
+If you want to achieve faster speeds and better optimization,  
+use quaternions rather than matrices for rotation transformations.  
+
+Matrix rotation transformations are implemented using Rodrigues' rotation formula, and since the Maclaurin expansion  
+in the two trigonometric function calls required to derive sin and cos is a heavier process than rotation using quaternions,  
+it is more efficient to avoid rotation using matrices and use quaternions instead.  
+  
+```JavaScript
+
+//Before optimization
+var m0 = new N6LMatrix(4).UnitMat();
+var az = new N6LVector(4, true).UnitVec(3);//global z-axis
+var ay = new N6LVector(4, true).UnitVec(2);//global y-axis
+var ax = new N6LVector(4, true).UnitVec(1);//global x-axis
+var mWK = m0.RotAxis(az, 10 * Math.PI / 180.0);//10 degree rotation around z-axis
+mWK = mWK.RotAxis(ay, 20 * Math.PI / 180.0);//20 degree rotation around y-axis
+var ansM0 = mWK.RotAxis(ax, 30 * Math.PI / 180.0);//30 degree rotation around x-axis
+console.log(ansM0.x);
+var ansV0 = ansM0.Vector()//Rotation vector;
+console.log(ansV0.x);
+//This rotation vector is //30,20,10 in XYZ Euler angles
+
+//After optimization
+var m1 = new N6LMatrix(4).UnitMat();
+var q0 = new N6LQuaternion().UnitQuat();//Rotation quaternion
+var az1 = new N6LVector(4, true).UnitVec(3);//global z axis
+var ay1 = new N6LVector(4, true).UnitVec(2);//global y axis
+var ax1 = new N6LVector(4, true).UnitVec(1);//global x axis
+var qWK = q0.RotAxisQuat(az1, 10 * Math.PI / 180.0);//10 degree rotation around z axis
+qWK = qWK.RotAxisQuat(ay1, 20 * Math.PI / 180.0);//Rotate 20 degrees around the y axis
+qWK = qWK.RotAxisQuat(ax1, 30 * Math.PI / 180.0);//Rotate 30 degrees around the x axis
+var ansM1 = m1.Mul(qWK.Matrix());//Apply rotation
+console.log(ansM1.x);
+var ansV1 = ansM1.Vector()//Rotation vector;
+console.log(ansV1.x);
+//This rotation vector is //30,20,10 in XYZ Euler angles
+
+//Equivalence check//result : "Success!"
+if(ansV0.EpsEqual(ansV1, 1e-6)) console.log("Success!");
+else console.log("Error!");
+
+```
+  
+---  
+  
 #    * Debugging Numerical Issues  
   
 ---  
