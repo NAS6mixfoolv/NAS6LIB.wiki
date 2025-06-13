@@ -2,11 +2,11 @@
   
 * **Beginner documentation** : Basic knowledge of 3DCG and NAS6LIB  
   * [Project Template and Basic Tutorials](Basic-Tutorials#project-template-and-basic-tutorials) : Introducing the Simple Template  
-  * [Building the main thread](Basic-Tutorials#building-the-main-thread)  
   * [Integration with 3D Rendering Libraries](Integration-with-3D-Rendering-Libraries)  
   * **Related articles** : Important things to dig deeper into after learning the basics  
     * [README.md [Links outside the wiki]](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/README.md) : Introduction
     * [ClassMethod.md [Links outside the wiki]](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/ClassMethod.md) : Class Method Reference
+    * [Building the main thread](Basic-Tutorials#building-the-main-thread)  
     * [Matrices and Vectors (Fundamental Operations)](Basic-Tutorials#matrices-and-vectors-fundamental-operations)  
     * [Quaternions (N6LQuaternion)](Basic-Tutorials#-quaternions-n6lquaternion)  
     * [Camera and Projection](Basic-Tutorials#-camera-and-projection)  
