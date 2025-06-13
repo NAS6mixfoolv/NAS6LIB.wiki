@@ -189,6 +189,7 @@ N6LKeyBoard offers a set of methods to interact with these concepts and efficien
   Assigns or changes the keyboard state checking method after initialization.  
     * Parameters: func: method
   * **N6LKeyBoard.setenable(b):**  
+  This method was introduced to avoid conflicts between monitoring keyboard input and browser text box input, etc.  
   Enables or disables keyboard input processing.  
     * Parameters: b: enable (bool)  
   
