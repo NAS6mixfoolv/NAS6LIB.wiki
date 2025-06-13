@@ -280,7 +280,7 @@ This table lists the "Real IDs" (key codes) used by N6LKeyBoard for a U.S. stand
 | 0xCX | VK_OEM_3 : [`~ ] | VK_$C1 | VK_$C2 | VK_$C3 | VK_$C4 | VK_$C5 | VK_$C6 | VK_$C7 |
 | 0xCX | VK_$C8 | VK_$C9 | VK_$CA | VK_$CB | VK_$CC | VK_$CD | VK_$CE | VK_$CF |
 | 0xDX | VK_$D0 | VK_$D1 | VK_$D2 | VK_$D3 | VK_$D4 | VK_$D5 | VK_$D6 | VK_$D7 |
-| 0xDX | VK_$D8 | VK_$D9 | VK_$DA | VK_OEM_4 : [[{] | VK_OEM_5 : [｜] | VK_OEM_6 : []}] | VK_OEM_7 : ['] | VK_OEM_8 |
+| 0xDX | VK_$D8 | VK_$D9 | VK_$DA | VK_OEM_4 : [{] | VK_OEM_5 : [｜] | VK_OEM_6 : [}] | VK_OEM_7 : ['] | VK_OEM_8 |
 | 0xEX | VK_$E0 | VK_OEM_AX | VK_OEM_102 : [_] | VK_ICO_HELP | VK_ICO_00 | VK_PROCESSKEY | VK_ICO_CLEAR | VK_PACKET |
 | 0xEX | VK_$E8 | VK_OEM_RESET | VK_OEM_JUMP | VK_OEM_PA1 | VK_OEM_PA2 | VK_OEM_PA3 | VK_OEM_WSCTRL | VK_OEM_CUSEL |
 | 0xFX | VK_OEM_ATTN | VK_OEM_FINISH | VK_OEM_COPY | VK_OEM_AUTO | VK_OEM_ENLW | VK_OEM_BACKTAB | VK_ATTN | VK_CRSEL |
