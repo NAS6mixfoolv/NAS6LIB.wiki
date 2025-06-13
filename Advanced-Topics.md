@@ -330,23 +330,43 @@ if (KeyB.keystate[KeyB.indexof(KeyB.ToReal("VK_N1"))]) { // Check if numpad 1 ke
 These functions allow you to process multiple physical keys as a single logical input,  
 enhancing the flexibility and maintainability of your input handling.  
   
-**How keyboard monitoring works**  
+**How Keyboard Monitoring Works**  
+At its core, N6LKeyBoard detects key presses by trapping the internal index number corresponding to a key's Real ID.  
+For instance, pressing the space key ultimately triggers a check against its Real ID,  
+VK_SPACE, and its associated internal index number (typically 0x20).  
   
-In the N6LKeyBoard mechanism, the final method for detecting the space key press is to trap  
-the internal index number (0x20) corresponding to the real ID VK_SPACE.  
+Here's a breakdown of the key press detection process:  
   
-In other words, the following process is used to determine whether a key has been pressed:  
+**1.Physical Key Press:**  
+The user presses a key on the keyboard, like the spacebar.  
+**2.System/Browser Event:**  
+The operating system or web browser generates an event for this key press.  
+This event contains the raw key code information, which N6LKeyBoard understands as a Real ID like VK_SPACE.  
+**3.Event Capture:**  
+N6LKeyBoard intercepts this browser event. It then translates the raw key code into its corresponding Real ID  
+and its unique internal index number (e.g., 0x20 for VK_SPACE).  
+**4.State Update:**  
+N6LKeyBoard updates its internal KeyB.keystate property. For example, KeyB.keystate[0x20] is set to true  
+to mark the space key as pressed. This crucial step typically happens within the library's event handler,  
+such as document.onkeydown = function(e) { KeyB.keystate[e.keyCode] = true; ... }.  
+**5.Application Use:**  
+Your application code can then query this state to react to the key press.  
+You'd typically check it using if (KeyB.keystate[KeyB.indexof("VK_SPACE")]) { /* ... */ }.  
   
-1. Physical key pressed: The user presses the space key.  
-2. Event issued by the system/browser: The OS or browser issues an event indicating that the space key has been pressed,  
-which contains key code information equivalent to VK_SPACE.  
-3. Event capture by N6LKeyBoard: N6LKeyBoard captures this event.  
-4. Mapping to real ID: The captured key code is internally mapped to a real ID called VK_SPACE.  
-5. Obtaining the index number: The index number 0x20 corresponding to VK_SPACE  
-is obtained via N6LKeyBoard.indexof("VK_SPACE") (or similar internal logic).  
-6. Update the state: Update the value of KeyB.keystate[0x20] to true (or a value indicating the pressed state).  
-7. Use in an application: In your application code, use this index number to check the pressed state of the space key:  
-if(KeyB.keystate[KeyB.indexof("VK_SPACE")]).  
+While N6LKeyBoard offers **Alias IDs** and **Unity Alias IDs** for more abstract and flexible input handling  
+(allowing you to check if (KeyB.isPressUnityAlias("JUMP")) instead of a specific key),  
+these advanced features build directly upon this fundamental mechanism of monitoring Real IDs  
+and their corresponding index numbers.  
+  
+**Preventing Conflicts with Browser Input**
+The N6LKeyBoard.setenable(b) method plays a critical role in preventing conflicts between N6LKeyBoard's direct key monitoring  
+and standard browser input fields like text boxes (＜input type="text"＞ or ＜textarea＞).  
+When N6LKeyBoard is enabled (setenable(true)), it actively captures key events,  
+which can interfere with the browser's default text input behavior.  
+By calling N6LKeyBoard.setenable(false), you temporarily disable N6LKeyBoard's event capturing.  
+This allows the browser to handle input to text boxes without interference.  
+You can then re-enable N6LKeyBoard's monitoring when direct keyboard control is needed again,  
+for instance, during gameplay.  
   
 ---  
   
