@@ -157,18 +157,18 @@ especially useful in games and intricate applications.
 **Core Concepts of N6LKeyBoard**  
 N6LKeyBoard handles keyboard input based on three main concepts:  
   
-** 1. Real ID:**  
+**1. Real ID:**  
 This is the actual identifier assigned to a physical keyboard key,  
 often represented by VK_ constants (Virtual Key codes) from the U.S. standard keyboard layout.  
 Examples include "VK_N1" (numpad 1) or "VK_A" (A key). These are the most fundamental key IDs recognized by the system.  
   
-** 2. Alias ID:**  
+**2. Alias ID:**  
 You can assign multiple "aliases" or "alternative names" to a single Real ID or even another Alias ID.  
 For instance, VK_RETURN (Enter key) can have an alias VK_ENTER. If you want both the spacebar (VK_SPACE)  
 and the 'W' key (VK_W) to trigger a "JUMP" action, you would create "JUMP" aliases for both their Real IDs.  
 This allows your program to simply check if the "JUMP" Alias is active, abstracting away the specific physical key.  
   
-** 3. Unity Alias ID:**  
+**3. Unity Alias ID:**  
 This concept allows you to group multiple Real IDs or Alias IDs into a single logical entity.  
 For example, VK_LSHIFT (Left Shift) and VK_RSHIFT (Right Shift) are distinct Real IDs.  
 If they each have a general VK_SHIFT alias, you could then unify these under a "MODIFIER_SHIFT" Unity Alias.  
