@@ -157,22 +157,24 @@ especially useful in games and intricate applications.
 **Core Concepts of N6LKeyBoard**  
 N6LKeyBoard handles keyboard input based on three main concepts:  
   
-**1. Real ID:**  
-This is the **actual identifier assigned to a physical keyboard key.**  
-Examples include "VK_N1" (numpad 1) or "VK_A" (A key).  
-These are the most fundamental key IDs recognized by the system.  
+** 1. Real ID:**  
+This is the actual identifier assigned to a physical keyboard key,  
+often represented by VK_ constants (Virtual Key codes) from the U.S. standard keyboard layout.  
+Examples include "VK_N1" (numpad 1) or "VK_A" (A key). These are the most fundamental key IDs recognized by the system.  
   
-**2. Alias ID:**  
-You can assign **multiple "aliases" or "meanings"** to a single Real ID or even another Alias ID.  
-For instance, if you want both the spacebar and the 'W' key to trigger a "JUMP" action, you can map  
-both their Real IDs to a "JUMP" Alias. This way, your program only needs to check if the "JUMP" Alias is active.  
+** 2. Alias ID:**  
+You can assign multiple "aliases" or "alternative names" to a single Real ID or even another Alias ID.  
+For instance, VK_RETURN (Enter key) can have an alias VK_ENTER. If you want both the spacebar (VK_SPACE)  
+and the 'W' key (VK_W) to trigger a "JUMP" action, you would create "JUMP" aliases for both their Real IDs.  
+This allows your program to simply check if the "JUMP" Alias is active, abstracting away the specific physical key.  
   
-**3. Unity Alias ID:**  
-This concept allows you to **group multiple Alias IDs into a single logical entity.**  
-For example, "Left Shift" and "Right Shift" are distinct physical keys,  
-but their respective aliases (e.g., both "SHIFT") can be unified under a single "SHIFT_MODIFIER" Unity Alias.  
-This simplifies checks like "is any Shift key pressed?".  
-It's also useful for confirming when all associated keys for a command have been released.  
+** 3. Unity Alias ID:**  
+This concept allows you to group multiple Real IDs or Alias IDs into a single logical entity.  
+For example, VK_LSHIFT (Left Shift) and VK_RSHIFT (Right Shift) are distinct Real IDs.  
+If they each have a general VK_SHIFT alias, you could then unify these under a "MODIFIER_SHIFT" Unity Alias.  
+This simplifies checks like "is any Shift key (left or right) pressed?".  
+Unity aliases are also crucial for determining when all associated keys for a command have been released,  
+ensuring robust input handling for combined actions.  
   
 **N6LKeyBoard Functionality Overview**  
 N6LKeyBoard offers a set of methods to interact with these concepts and efficiently retrieve keyboard states:  
@@ -180,52 +182,148 @@ N6LKeyBoard offers a set of methods to interact with these concepts and efficien
 * **Initialization and Callbacks:**  
   
   * **N6LKeyBoard Constructor (via initKeyBoard function):**  
-  Initializes the keyboard manager, linking it with N6LTimerMan and a keyboard state checking method (func).  
-  func is regularly called by the timer to monitor key states.  
+  Initializes the keyboard manager. As seen in the example ＜body onload="initKeyBoard(tman, function() { func(); });"＞,  
+  it ties a timer manager (tman) with your custom keyboard check method (func).  
+  This func is regularly called by the timer to monitor key states.  
   * **N6LKeyBoard.setfunc(func):**  
   Assigns or changes the keyboard state checking method after initialization.  
+    * Parameters: func: method
   * **N6LKeyBoard.setenable(b):**  
   Enables or disables keyboard input processing.  
+    * Parameters: b: enable (bool)  
   
 * **ID Conversion and Information Retrieval:**  
   
   * **N6LKeyBoard.indexof(str):**  
-  Retrieves the internal numeric index (ID) for a given Real ID string,  
-  allowing efficient access to key states in KeyB.keystate.  
+  Retrieves the internal numeric index (integer) for a given **Real ID string**.  
+  This index is then used to access the key's state in the KeyB.keystate array/object.  
+    * Parameters: str: string (Real ID) 
+    * Returns: Index of Real ID (integer) 
   * **N6LKeyBoard.ToAlias(str, ret):**  
-  Converts a Real ID or Alias ID into a list of associated Alias IDs,  
-  returning the deepest Alias ID in the hierarchy.  
+  Converts a **Real ID string** to its associated **Alias ID(s)**.  
+  The ret array will be populated with a list of Alias IDs,  
+  and the method returns the "deepest" Alias ID string (presumably the most specific one).  
+    * Parameters: str: string (Real ID); ret: Array (list of Alias IDs)  
+    * Returns: Deepest Alias ID (string)  
   * **N6LKeyBoard.ToReal(str):**  
-  Converts an Alias ID back to its corresponding Real ID (physical key identifier).  
+  Converts an **Alias ID string** to its corresponding **Real ID string** (physical key identifier).  
+    * Parameters: str: string (Alias ID)  
+    * Returns: Real ID (string)  
   
-* **Alias and Unity Alias Management:**
+* **Alias and Unity Alias Management:**  
   
   * **N6LKeyBoard.addAlias(ary):**  
-  Adds a new alias mapping. ary is typically [sourceID, newAliasID],  
-  assigning an alternate name to an existing ID.  
+  Adds a new alias mapping. ary should be an Array in the format [srcID, destID],  
+  where srcID is the existing Real/Alias ID and destID is the new Alias ID to link to it.  
+    * Parameters: ary: Array ([srcID, destID])  
   * **N6LKeyBoard.delAlias(str):**  
-  Removes alias definitions associated with a specified Real ID or Alias ID.  
+  Removes alias definitions associated with a specified **Real ID or Alias ID**.  
+    * Parameters: str: string (Real ID or Alias ID)  
   * **N6LKeyBoard.addUnityAlias(ary):**  
   Links multiple IDs (Real IDs, Alias IDs, etc.) to a single Unity Alias ID.  
-  ary is typically [associatedID, unityAliasID, ...]  
+  ary should be an Array in the format [unityAliasID, tiedID1, tiedID2, ...] where unityAliasID is the unified name,  
+  and tiedIDx are the IDs to be grouped under it.  
+    * Parameters: ary: Array ([unityAliasID, tiedID, ...])  
   * **N6LKeyBoard.delUnityAlias(str):**  
-  Deletes the definition of a specified Unity Alias ID.  
+  Deletes the definition of a specified **Unity Alias ID**.  
+    * Parameters: str: string (Alias ID)  
   
 * **State Retrieval:**  
   
   * **KeyB.keystate:**  
-  A property (array or object) holding the current pressed state of all keys.  
-  You can check KeyB.keystate[KeyB.indexof("VK_A")] to see if a specific key is pressed.  
+  A property (likely an array indexed by internal numeric IDs) that holds the current pressed state of all keys.  
+  You can check if(KeyB.keystate[KeyB.indexof(KeyB.ToReal("VK_N1"))]) to see if a specific key (like numpad 1) is pressed.  
   * **N6LKeyBoard.UnityAlias(str):**  
-  Gets the Unity Alias ID that a given Alias ID belongs to.  
+  Gets the **Unity Alias ID string** that a given **Alias ID string** belongs to.  
+    * Parameters: str: string (Alias ID)  
+    * Returns: Unity Alias ID (string)  
   * **N6LKeyBoard.isPressUnityAlias(str):**  
-  Returns a boolean indicating whether a specific Unity Alias ID is currently active  
+  Returns a boolean indicating whether a specific **Unity Alias ID** is currently active  
   (i.e., if any key associated with that Unity Alias is pressed).  
-  This simplifies checking for complex key combinations or variations using a single logical name.  
+  This allows checking for complex key combinations or variations using a single logical name.  
+    * Parameters: str: string (Alias ID)  
+    * Returns: Press info of Unity Alias ID (boolean)  
   
-The N6LKeyBoard class goes beyond simple key detection.  
-It provides a layer of abstraction and flexible management,  
-empowering application developers to build sophisticated input systems.  
+---  
+  
+**Key Code / Real ID Table (U.S. Standard Keyboard)**  
+This table lists the "Real IDs" (key codes) used by N6LKeyBoard for a U.S. standard keyboard layout.  
+0xYX indicates the hexadecimal value of the key ID.  
+  
+| 0xYX | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+| 0x0X | VK_$00 | VK_LBUTTON | VK_RBUTTON | VK_CANCEL : Break | VK_MBUTTON | VK_XBUTTON1 | VK_XBUTTON2 | VK_$07 |
+| VK_BACK : BackSpace | VK_TAB : Tab | VK_$0A | VK_$0B | VK_CLEAR | VK_RETURN : Enter | VK_$0E | VK_$0F |
+| 0x1X | VK_SHIFT : Shift | VK_CONTROL : Ctrl | VK_MENU : Alt | VK_PAUSE | VK_CAPITAL | VK_KANA | VK_$16 | VK_JUNJA |
+| VK_FINAL | VK_KANJI | VK_$1A | VK_ESCAPE : Esc | VK_CONVERT : 変換 | VK_NONCONVERT : 無変換 | VK_ACCEPT | VK_MODCHANGE |
+| 0x2X | VK_SPACE : Space | VK_PRIOR : PgUp | VK_NEXT : PgDn | VK_END : End | VK_HOME : Home | VK_LEFT : ← | VK_UP : ↑ | VK_RIGHT : → |
+| VK_DOWN : ↓ | VK_SELECT | VK_PRINT | VK_EXECUTE | VK_SNAPSHOT : Print Screen | VK_INSERT : Ins | VK_DELETE : Del | VK_HELP |
+| 0x3X | VK_0 | VK_1 | VK_2 | VK_3 | VK_4 | VK_5 | VK_6 | VK_7 |
+| VK_8 | VK_9 | VK_$3A | VK_$3B | VK_$3C | VK_$3D | VK_$3E | VK_$3F |
+| 0x4X | VK_$40 | VK_A | VK_B | VK_C | VK_D | VK_E | VK_F | VK_G |
+| VK_H | VK_I | VK_J | VK_K | VK_L | VK_M | VK_N | VK_O |
+| 0x5X | VK_P | VK_Q | VK_R | VK_S | VK_T | VK_U | VK_V | VK_W |
+| VK_X | VK_Y | VK_Z | VK_LWIN | VK_RWIN | VK_APPS | VK_$5E | VK_SLEEP |
+| 0x6X | VK_NUMPAD0 | VK_NUMPAD1 | VK_NUMPAD2 | VK_NUMPAD3 | VK_NUMPAD4 | VK_NUMPAD5 | VK_NUMPAD6 | VK_NUMPAD7 |
+| VK_NUMPAD8 | VK_NUMPAD9 | VK_MULTIPLY : numpad * | VK_ADD : numpad + | VK_SEPARATOR : numpad enter | VK_SUBTRACT : numpad - | VK_DECIMAL : numpad . | VK_DIVIDE : numpad / |
+| 0x7X | VK_F1 | VK_F2 | VK_F3 | VK_F4 | VK_F5 | VK_F6 | VK_F7 | VK_F8 |
+| VK_F9 | VK_F10 | VK_F11 | VK_F12 | VK_F13 | VK_F14 | VK_F15 | VK_F16 |
+| 0x8X | VK_F17 | VK_F18 | VK_F19 | VK_F20 | VK_F21 | VK_F22 | VK_F23 | VK_F24 |
+| VK_$88 | VK_$89 | VK_$8A | VK_$8B | VK_$8C | VK_$8D | VK_$8E | VK_$8F |
+| 0x9X | VK_NUMLOCK : Num Lock | VK_SCROLL : Scroll Lock | VK_$92 | VK_$93 | VK_$94 | VK_$95 | VK_$96 | VK_$97 |
+| VK_$98 | VK_$99 | VK_$9A | VK_$9B | VK_$9C | VK_$9D | VK_$9E | VK_$9F |
+| 0xAX | VK_LSHIFT | VK_RSHIFT | VK_LCONTROL | VK_RCONTROL | VK_LMENU | VK_RMENU | VK_BROWSER_BACK | VK_BROWSER_FORWARD |
+| VK_BROWSER_REFRESH | VK_BROWSER_STOP | VK_BROWSER_SERCH | VK_BROWSER_FAVORITES | VK_BROWSER_HOME | VK_VOLUME_MUTE | VK_VOLUME_DOWN | VK_VOLUME_UP |
+| 0xBX | VK_MEDIA_NEXT_TRACK | VK_MEDIA_PREV_TRACK | VK_MEDIA_STOP | VK_MEDIA_PLAY_PAUSE | VK_LAUNCH_MAIL | VK_LAUNCH_MEDIA_SELECT | VK_LAUNCH_APP1 | VK_LAUNCH_APP2 |
+| VK_$B8 | VK_$B9 | VK_OEM_1 : [;: ] | VK_OEM_PLUS : [+] | VK_OEM_COMMA : [,] | VK_OEM_MINUS : [-] | VK_OEM_PERIOD : [.] | VK_OEM_2 : [/?] |
+| 0xCX | VK_OEM_3 : [`~ ] | VK_$C1 | VK_$C2 | VK_$C3 | VK_$C4 | VK_$C5 | VK_$C6 | VK_$C7 |
+| VK_$C8 | VK_$C9 | VK_$CA | VK_$CB | VK_$CC | VK_$CD | VK_$CE | VK_$CF |
+| 0xDX | VK_$D0 | VK_$D1 | VK_$D2 | VK_$D3 | VK_$D4 | VK_$D5 | VK_$D6 | VK_$D7 |
+| VK_$D8 | VK_$D9 | VK_$DA | VK_OEM_4 : [[{] | VK_OEM_5 : [|] | VK_OEM_6 : []}] | VK_OEM_7 : ['] | VK_OEM_8 |
+| 0xEX | VK_$E0 | VK_OEM_AX | VK_OEM_102 : [_] | VK_ICO_HELP | VK_ICO_00 | VK_PROCESSKEY | VK_ICO_CLEAR | VK_PACKET |
+| VK_$E8 | VK_OEM_RESET | VK_OEM_JUMP | VK_OEM_PA1 | VK_OEM_PA2 | VK_OEM_PA3 | VK_OEM_WSCTRL | VK_OEM_CUSEL |
+| 0xFX | VK_OEM_ATTN | VK_OEM_FINISH | VK_OEM_COPY | VK_OEM_AUTO | VK_OEM_ENLW | VK_OEM_BACKTAB | VK_ATTN | VK_CRSEL |
+| VK_EXSEL | VK_EREOF | VK_PLAY | VK_ZOOM | VK_NONAME | VK_PA1 | VK_OEM_CLEAR | VK_$FF |
+  
+**Real ID, Alias ID Mappings**  
+This table lists common mappings between Real IDs and their Alias IDs.  
+  
+| VK_RETURN, VK_ENTER | VK_ESCAPE, VK_ESC | VK_OEM_MINUS, VK_- | VK_OEM_7, VK_^ | VK_NUMPAD1, VK_N1 | VK_NUMPAD2, VK_N2 | VK_NUMPAD3, VK_N3 | VK_NUMPAD4, VK_N4 |
+| VK_NUMPAD5, VK_N5 | VK_NUMPAD6, VK_N6 | VK_NUMPAD7, VK_N7 | VK_NUMPAD8, VK_N8 | VK_NUMPAD9, VK_N9 | VK_NUMPAD0, VK_N0 | VK_DECIMAL, VK_N. | VK_ADD, VK_N+ |
+| VK_SUBTRACT, VK_N- | VK_MULTIPLY, VK_N* | VK_DIVIDE, VK_N/ | VK_NUMLOCK, VK_NLK | VK_OEM_5, VK_| | VK_OEM_3, VK_@ | VK_OEM_4, VK_[ | VK_OEM_PLUS, VK_; |
+| VK_OEM_1, VK_: | VK_OEM_6, VK_] | VK_OEM_COMMA, VK_, | VK_OEM_PERIOD, VK_. | VK_OEM_2, VK_/ | VK_OEM_102, VK__ | VK_CONTROL, VK_CTRL | VK_MENU, VK_ALT |
+| VK_CONVERT, VK_CNVT | VK_NONCONVERT, VK_NONCNVT | VK_PRIOR, VK_PGUP | VK_NEXT, VK_PGDN | VK_LEFT, VK_<- | VK_UP, VK_↑ | VK_RIGHT, VK_-> | VK_DOWN, VK_ |↓
+| VK_INSERT, VK_INS | VK_DELETE, VK_DEL | VK_SCROLL, VK_SLK | VK_SNAPSHOT, VK_PRTSCRN | VK_OEM_ATTN, VK_CLK | VK_OEM_COPY, VK_KANA | VK_OEM_ENLW, VK_ZEN | VK_OEM_AUTO, VK_ZEN2 |
+| VK_PAUSE, VK_BRK | VK_CLEAR, VK_CLS | --- | --- | --- | --- | --- | --- |
+
+**Key Usage Examples:**
+**Checking Key Press State:**  
+You can check if a key is pressed using its Real ID or by converting an Alias ID to a Real ID first:  
+  
+```JavaScript
+
+if (KeyB.keystate[KeyB.indexof(KeyB.ToReal("VK_N1"))]) { // Check if numpad 1 key is down
+    // ... your code here
+}
+
+```
+  
+* **Managing Aliases:**  
+  * **Add an alias:**  
+  KeyB.addAlias(["VK_A", "MOVE_LEFT"]); // 'A' key can now be referred to as "MOVE_LEFT"  
+  * **Delete an alias:**  
+  KeyB.delAlias("MOVE_LEFT"); // Removes the "MOVE_LEFT" alias  
+* **Managing Unity Aliases:**  
+  * **Add a Unity Alias:**  
+  KeyB.addUnityAlias(["MOVE_FORWARD", "VK_W", "VK_UP"]); // Both 'W' key and Up arrow key contribute to "MOVE_FORWARD"  
+  * **Delete a Unity Alias:**  
+  KeyB.delUnityAlias("MOVE_FORWARD");  
+  * **Check Unity Alias press state:**  
+  if (KeyB.isPressUnityAlias("MOVE_FORWARD")) { /* ... */ } // Returns true if either 'W' or Up arrow is pressed.  
+  * **Get Unity Alias ID from an Alias ID:**  
+  var unityID = KeyB.UnityAlias("VK_W");  
+  
+These functions allow you to process multiple physical keys as a single logical input,  
+enhancing the flexibility and maintainability of your input handling.  
   
 ---  
   
