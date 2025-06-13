@@ -821,6 +821,58 @@ document.addEventListener('DOMContentLoaded', initializeN6L);
   
 ```  
   
+Example of code for calling the main thread 100 times and then automatically terminating it:  
+  
+JavaScript  
+```JavaScript  
+
+// You do not usually need to wait for DOMContentLoaded to instantiate N6LTimerMan, but
+// If there is processing that depends on other DOM elements, execute it in DOMContentLoaded.
+var TMan = new N6LTimerMan(); // Assumes it is defined in NAS6LIB/javascripts/nas6lib/timer.js
+var GLoopID = -1; //ID of Main Thread
+
+// add counter variable
+var loopCount = 0;
+const MAX_LOOP_COUNT = 100; // Define the number of ends
+
+//N6L initialization processing
+function initializeN6L() { 
+  // Write the main processing for N6L initialization here. 
+  // For example, initializing calculations using N6LMatrix, obtaining Canvas and preparing drawing context. 
+  console.log("DOM is fully loaded. Initializing N6L..."); 
+
+  GLoopID = TMan.add(); // Add a new timer to the timer manager
+  GLoop(GLoopID); // Start the main thread by running it for the first time
+}
+
+//Main thread
+function GLoop(id){
+  // Write the main thread processing here.
+  console.log("Loop count: " + loopCount); // Display the current count (for debugging)
+
+  // Increment the count
+  loopCount++;
+
+  // Check for exit condition
+  if (loopCount <= MAX_LOOP_COUNT) {
+    // Finally, reset the main thread to continue the thread, but if you don't reset it with an exit condition, the thread will stop.
+    TMan.timer[id].setalerm(function() { GLoop(id); }, 50); // Reset the main thread after 50 milliseconds.
+  } else {
+    console.log("Main loop finished after " + MAX_LOOP_COUNT + " iterations.");
+    //This is optional, but if you want strictness, please specify that it should be stopped.
+    //TMan.timer[id].stop(); // Stop the timer and end the loop
+  }
+}
+
+// Add a DOMContentLoaded event listener
+// It is standard to use window.document.addEventListener.
+document.addEventListener('DOMContentLoaded', initializeN6L);
+
+// Alternatively, you can use window.addEventListener('load', initializeN6L);
+// DOMContentLoaded is faster and more suitable for DOM manipulation.
+
+```
+  
 [N6LTimerMan Multi-threaded construction　Demo & Explanation (External Link)](https://nas6.net/test3jsexp.htm#mttest)  
   
 ---  
