@@ -72,6 +72,7 @@ Related files will be updated in due course.
       * [test3js.htm](Integration-with-3D-Rendering-Libraries#test3jshtm)  
       * [rottest3js.htm](Integration-with-3D-Rendering-Libraries#rottest3jshtm)  
   * [Input Handling (Keyboard)](Advanced-Topics#-input-handling-keyboard)  
+    * [Future Implementation Idea: A Unified N6LInput System](Advanced-Topics#future-implementation-idea-a-unified-n6linput-system)  
   * [Custom ThreeJS Shaders](Custom-ThreeJS-Shaders)  
     * [TransparentShader.js](Custom-ThreeJS-Shaders#transparentshaderjs)  
     * [WaterPlane.js](Custom-ThreeJS-Shaders#waterplanejs)  
