@@ -48,11 +48,11 @@ var ansM0 = mWK.RotAxis(ax, 30 * Math.PI / 180.0);//30 degree rotation around x-
 console.log(ansM0.x);
 var ansV0 = ansM0.Vector()//Rotation vector;
 console.log(ansV0.x);
-//This rotation vector is //30,20,10 in XYZ Euler angles
-var fr = 1000;
-// Calculate Euler angles from matrix ansM0 (1, 2, 3 are the order of x, y, z rotation axes)
+// The corresponding XYZ Euler angles for this rotation are 30, 20, 10 degrees.
+var fr = 1000; // Factor for rounding Euler angles to a certain decimal place
+// Extract Euler angles (XYZ order: 1=X, 2=Y, 3=Z) from matrix ansM0.
 var ea = ansM0.EulerAngle(1,2,3);
-// Convert Euler angles to degrees, round by fr, and convert to string
+// Format Euler angles as a comma-separated string, converted to degrees and rounded.
 var str = String(Math.floor(ea.x[1]*(180.0/Math.PI)*fr)/fr)+','+String(Math.floor(ea.x[2]*(180.0/Math.PI)*fr)/fr)+','+String(Math.floor(ea.x[3]*(180.0/Math.PI)*fr)/fr);
 console.log(str);
 
@@ -69,10 +69,10 @@ var ansM1 = m1.Mul(qWK.Matrix());//Apply rotation
 console.log(ansM1.x);
 var ansV1 = ansM1.Vector()//Rotation vector;
 console.log(ansV1.x);
-//This rotation vector is //30,20,10 in XYZ Euler angles
-// Calculate Euler angles from matrix ansM1 (1, 2, 3 are the order of x, y, z rotation axes)
+// The corresponding XYZ Euler angles for this rotation are 30, 20, 10 degrees.
+// Extract Euler angles (XYZ order: 1=X, 2=Y, 3=Z) from matrix ansM1.
 var ea1 = ansM1.EulerAngle(1,2,3);
-// Convert Euler angles to degrees, round by fr, and convert to string
+// Format Euler angles as a comma-separated string, converted to degrees and rounded.
 var str1 = String(Math.floor(ea1.x[1]*(180.0/Math.PI)*fr)/fr)+','+String(Math.floor(ea1.x[2]*(180.0/Math.PI)*fr)/fr)+','+String(Math.floor(ea1.x[3]*(180.0/Math.PI)*fr)/fr);
 console.log(str1);
 
