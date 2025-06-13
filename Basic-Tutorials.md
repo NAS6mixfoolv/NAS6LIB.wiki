@@ -1016,6 +1016,20 @@ function init() {
 
 ```
   
+```JavaScript
+
+var TMan = new N6LTimerMan(); //Timer manager
+var pos = [ new N6LVector(4, true), new N6LVector(4, true), new N6LVector(4, true), new N6LVector(4, true)];
+var th = [0, 0, 0, 0];
+var dt = [50, 100, 150, 500];
+var spd = 5.0;
+
+...
+
+var TManIDs = [];
+
+```
+  
 **Key variables (TMan, pos, th, dt, spd)**  
 Timer manager and ball position (pos), angle (th), speed (spd), multithread interval (dt)  
 Array for ID of each timer in the timer manager Declared  
