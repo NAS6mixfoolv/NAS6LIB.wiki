@@ -873,7 +873,268 @@ document.addEventListener('DOMContentLoaded', initializeN6L);
 
 ```
   
-[N6LTimerMan Multi-threaded construction　Demo & Explanation (External Link)](https://nas6.net/test3jsexp.htm#mttest)  
+---  
+  
+# N6LTimerMan makes it easy to implement multi-threading in Javascript  
+[Back to Table of contents](Home#table-of-contents)  
+[Javascript multi-thread test using N6LTimerMan.htm DEMO](https://nas6.net/mttest.htm)  
+[Javascript multi-thread test using N6LTimerMan.zip ZIP](https://nas6.net/mttest.zip)  
+  
+**./mttest.htm(Script part)**
+  
+```Javascript
+
+window.addEventListener("DOMContentLoaded", init);
+var TMan = new N6LTimerMan(); //Timer manager
+var pos = [ new N6LVector(4, true), new N6LVector(4, true), new N6LVector(4, true), new N6LVector(4, true)];
+var th = [0, 0, 0, 0];
+var dt = [50, 100, 150, 500];
+var spd = 5.0;
+var cnt = 0;
+var div = 72;
+var sph3;
+var TManIDs = [];
+
+function init() { 
+  const width = 500; 
+  const height = 250; 
+
+  const renderer = new THREE.WebGLRenderer({ 
+    canvas: document.querySelector("#cnv0") 
+  }); 
+  renderer.setPixelRatio(window.devicePixelRatio); 
+  renderer.setSize(width, height); 
+  const scene = new THREE.Scene(); 
+  const camera = new THREE.PerspectiveCamera(
+    45,
+    width / height,
+    1,
+    10000
+  );
+  camera.position.set(0, 0, 20);
+
+  // Create a sphere
+  const sph0geometry = new THREE.SphereGeometry(1, 128, 128);
+  // Set the color of the material
+  const sph0material = new THREE.MeshBasicMaterial({ color: '#ff0000'});
+  // Create a mesh
+  const sph0 = new THREE.Mesh(sph0geometry, sph0material);
+  sph0.position.set(0, 6, 0);
+  pos[0] = new N6LVector([1, 0, 6, 0], true);
+  // Create a sphere
+  const sph1geometry = new THREE.SphereGeometry(1, 128, 128);
+  // Set the color for the material
+  const sph1material = new THREE.MeshBasicMaterial({ color: '#00ff00'});
+  // Create a mesh
+  const sph1 = new THREE.Mesh(sph1geometry, sph1material);
+  sph1.position.set(0, 2, 0);
+  pos[1] = new N6LVector([1, 0, 2, 0], true);
+  // Create a sphere
+  const sph2geometry = new THREE.SphereGeometry(1, 128, 128);
+  // Set the color for the material
+  const sph2material = new THREE.MeshBasicMaterial({ color: '#0000ff'});
+  // Create a mesh
+  const sph2 = new THREE.Mesh(sph2geometry, sph2material);
+  sph2.position.set(0, -2, 0);
+  pos[2] = new N6LVector([1, 0, -2, 0], true);
+  // Create a sphere
+  const sph3geometry = new THREE.SphereGeometry(1, 128, 128);
+  // Set the color of the material
+  const sph3material = new THREE.MeshBasicMaterial({ color: '#808080'});
+  // Create a mesh
+  sph3 = new THREE.Mesh(sph3geometry, sph3material);
+  sph3.position.set(0, -6, 0);
+  pos[3] = new N6LVector([1, 0, -6, 0], true);
+  scene.add(sph0);
+  scene.add(sph1);
+  scene.add(sph2);
+  scene.add(sph3);
+  // Directional light source
+  const light = new THREE.DirectionalLight(0xffffff);
+  light.position.set(1, 1, 1);
+  // Add to scene
+  scene.add(light);
+
+  // Create timer
+  TManIDs = [TMan.add(), TMan.add(), TMan.add(), TMan.add(), TMan.add()];
+  // First execution
+  Loop0(TManIDs[0]);
+  Loop1(TManIDs[1]);
+  Loop2(TManIDs[2]);
+  Loop3(TManIDs[3]);
+  RDLoop(TManIDs[4]);
+
+  function RDLoop(id) { 
+
+    // rendering 
+    renderer.render(scene, camera); 
+    TMan.timer[id].setalerm(function() { RDLoop(id); }, 50); 
+  } 
+
+  function Loop0(id) { 
+
+    th[id] += spd * Math.PI / 180.0; 
+    sph0.position.set(5 * Math.sin(th[id]) + pos[id].x[1], 6, 0); 
+
+    TMan.timer[id].setalerm(function() { Loop0(id); }, dt[id]); 
+  } 
+
+  function Loop1(id) { 
+
+    th[id] += spd * Math.PI / 180.0; 
+    sph1.position.set(5 * Math.sin(th[id]) + pos[id].x[1], 2, 0); TMan.timer[id].setalerm(function() { Loop1(id); }, dt[id]); 
+  } 
+
+  function Loop2(id) { 
+
+    th[id] += spd * Math.PI / 180.0; 
+    sph2.position.set(5 * Math.sin(th[id]) + pos[id].x[1], -2, 0); 
+
+    TMan.timer[id].setalerm(function() { Loop2(id); }, dt[id]); 
+  } 
+
+  function Loop3(id) { 
+
+    th[id] += spd * Math.PI / 180.0; 
+
+    var col1 = new N6LHsv(0, [255, 255, 0, 0]); 
+    var col2 = new N6LHsv(0, [255, 255, 0, 0]); 
+    var col = col1.HsvGrd(div, cnt, col2.ahsv, 1); 
+    var str = col.Str(); 
+    cnt++; 
+
+    sph3.material.color.set(str); 
+    sph3.position.set(5 * Math.sin(th[id]) + pos[id].x[1], -6, 0); 
+
+    var c = (Math.cos(th[id]) + 1.0) / 2.0; 
+    dt[id] = 50 + c * 450; //Variable timer from 50 to 500[ms] 
+
+    TMan.timer[id].setalerm(function() { Loop3(id); }, dt[id]); 
+  }
+
+}
+
+```
+  
+**Key variables (TMan, pos, th, dt, spd)**  
+Timer manager and ball position (pos), angle (th), speed (spd), multithread interval (dt)  
+Array for ID of each timer in the timer manager Declared  
+  
+```JavaScript
+
+var cnt = 0;
+var div = 72;
+var sph3;
+
+```
+  
+Used to change the color of the ball  
+Create a 3D scene in init()  
+  
+```JavaScript
+
+//Create a timer
+TManIDs = [TMan.add(), TMan.add(), TMan.add(), TMan.add(), TMan.add()];
+
+```
+  
+Create five timers  
+  
+```JavaScript
+
+//First execution
+Loop0(TManIDs[0]);
+Loop1(TManIDs[1]);
+Loop2(TManIDs[2]);
+Loop3(TManIDs[3]);
+RDLoop(TManIDs[4]);
+
+```
+First execution of each  
+Previously, I was manually entering the ID magic number, but Gemini warned me to do it this way＞＜  
+  
+```JavaScript
+
+function RDLoop(id) {
+
+  // Rendering
+  renderer.render(scene, camera);
+  TMan.timer[id].setalerm(function() { RDLoop(id); }, 50);
+}
+
+```
+  
+This is the rendering thread.  
+Loop0(),Loop1(),Loop2(),Loop3() are the threads for the movement of each ball.  
+Let's look at Loop0().  
+  
+```JavaScript
+  
+function Loop0(id) {
+
+  th[id] += spd * Math.PI / 180.0;
+  sph0.position.set(5 * Math.sin(th[id]) + pos[id].x[1], 6, 0);
+
+  TMan.timer[id].setalerm(function() { Loop0(id); }, dt[id]);
+}
+
+```
+  
+th[id] += spd * Math.PI / 180.0;  
+th[id] is added by the angle spd degrees.  
+sph0.position.set(5 * Math.sin(th[id]) + pos[id].x[1], 6, 0);  
+The position calculated from the angle is applied to the sphere.  
+TMan.timer[id].setalerm(function() { Loop0(id); }, dt[id]);  
+Loop0(id) is called again at intervals of dt[id].  
+var dt = [50, 100, 150, 500];  
+is declared like this, so  
+Loop0 is called every 50ms, Loop1 every 100ms, and Loop2 every 150ms.  
+  
+```JavaScript
+
+function Loop3(id) {
+
+  th[id] += spd * Math.PI / 180.0;
+
+  var col1 = new N6LHsv(0, [255, 255, 0, 0]);
+  var col2 = new N6LHsv(0, [255, 255, 0, 0]);
+  var col = col1.HsvGrd(div, cnt, col2.ahsv, 1);
+  var str = col.Str();
+  cnt++;
+
+  sph3.material.color.set(str);
+  sph3.position.set(5 * Math.sin(th[id]) + pos[id].x[1], -6, 0);
+
+  var c = (Math.cos(th[id]) + 1.0) / 2.0;
+  dt[id] = 50 + c * 450; // Variable timer from 50 to 500[ms]
+
+  TMan.timer[id].setalerm(function() { Loop3(id); }, dt[id]);
+}
+
+```
+  
+Loop3  
+From col1(ARGB:FFFF0000,AHSV:100,0,100,100) to col2(ARGB:FFFF0000,AHSV:100,0,100,100)  
+Creates an HSV gradient divided into div(72) around RGB  
+The color is applied with sph3.material.color.set(str);  
+var c = (Math.cos(th[id]) + 1.0) / 2.0;  
+dt[id] = 50 + c * 450; //50 to 500[ms] variable timer  
+The code is added, so it is a variable timer of 50 to 500[ms]  
+And so, multithreading can be achieved very easily using N6LTimerMan  
+Note that only one software timer is executed on the N6LTimerMan core  
+The timers managed by N6LTimerMan are distributed among the cores  
+so that resources are not strained as much as possible  
+Therefore, calling N6LTimer.add() many times does not have much effect. There is no problem.  
+Well, of course, timers with short intervals will put a load on the system.  
+  
+The core operation of N6LTimerMan is to repeatedly run the core timer check thread  
+with one of the fastest software timers in N6LTimerMan.  
+measure the time, and when the time set by setalerm() for each timer has elapsed,  
+call the registered function for each timer.  
+That's all it does.  
+  
+N6LTimerMan.changeinterval(INT); //Change timer check interval  
+You can set the core timer check interval with  
   
 ---  
 
