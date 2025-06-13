@@ -49,6 +49,12 @@ console.log(ansM0.x);
 var ansV0 = ansM0.Vector()//Rotation vector;
 console.log(ansV0.x);
 //This rotation vector is //30,20,10 in XYZ Euler angles
+var fr = 1000;
+// Calculate Euler angles from matrix A (1, 2, 3 are the order of x, y, z rotation axes)
+var ea = ansM0.EulerAngle(1,2,3);
+// Convert Euler angles to degrees, round by fr, and convert to string
+var str = String(Math.floor(ea.x[1]*(180.0/Math.PI)*fr)/fr)+','+String(Math.floor(ea.x[2]*(180.0/Math.PI)*fr)/fr)+','+String(Math.floor(ea.x[3]*(180.0/Math.PI)*fr)/fr);
+console.log(str);
 
 //After optimization
 var m1 = new N6LMatrix(4).UnitMat();
@@ -64,6 +70,11 @@ console.log(ansM1.x);
 var ansV1 = ansM1.Vector()//Rotation vector;
 console.log(ansV1.x);
 //This rotation vector is //30,20,10 in XYZ Euler angles
+// Calculate Euler angles from matrix A (1, 2, 3 are the order of x, y, z rotation axes)
+var ea1 = ansM1.EulerAngle(1,2,3);
+// Convert Euler angles to degrees, round by fr, and convert to string
+var str1 = String(Math.floor(ea1.x[1]*(180.0/Math.PI)*fr)/fr)+','+String(Math.floor(ea1.x[2]*(180.0/Math.PI)*fr)/fr)+','+String(Math.floor(ea1.x[3]*(180.0/Math.PI)*fr)/fr);
+console.log(str1);
 
 //Equivalence check//result : "Success!"
 if(ansV0.EpsEqual(ansV1, 1e-6)) console.log("Success!");
