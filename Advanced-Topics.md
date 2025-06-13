@@ -323,7 +323,7 @@ if (KeyB.keystate[KeyB.indexof(KeyB.ToReal("VK_N1"))]) { // Check if numpad 1 ke
   * **Delete a Unity Alias:**  
   KeyB.delUnityAlias("MOVE_FORWARD");  
   * **Check Unity Alias press state:**  
-  if (KeyB.isPressUnityAlias("MOVE_FORWARD")) { /* ... */ } // Returns true if either 'W' or Up arrow is pressed.  
+  if (KeyB.isPressUnityAlias("MOVE_FORWARD")) { ... } // Returns true if either 'W' or Up arrow is pressed.  
   * **Get Unity Alias ID from an Alias ID:**  
   var unityID = KeyB.UnityAlias("VK_W");  
   
