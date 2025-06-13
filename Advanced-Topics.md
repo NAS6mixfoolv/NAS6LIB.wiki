@@ -330,6 +330,24 @@ if (KeyB.keystate[KeyB.indexof(KeyB.ToReal("VK_N1"))]) { // Check if numpad 1 ke
 These functions allow you to process multiple physical keys as a single logical input,  
 enhancing the flexibility and maintainability of your input handling.  
   
+**How keyboard monitoring works**  
+  
+In the N6LKeyBoard mechanism, the final method for detecting the space key press is to trap  
+the internal index number (0x20) corresponding to the real ID VK_SPACE.  
+  
+In other words, the following process is used to determine whether a key has been pressed:  
+  
+1. Physical key pressed: The user presses the space key.  
+2. Event issued by the system/browser: The OS or browser issues an event indicating that the space key has been pressed,  
+which contains key code information equivalent to VK_SPACE.  
+3. Event capture by N6LKeyBoard: N6LKeyBoard captures this event.  
+4. Mapping to real ID: The captured key code is internally mapped to a real ID called VK_SPACE.  
+5. Obtaining the index number: The index number 0x20 corresponding to VK_SPACE  
+is obtained via N6LKeyBoard.indexof("VK_SPACE") (or similar internal logic).  
+6. Update the state: Update the value of KeyB.keystate[0x20] to true (or a value indicating the pressed state).  
+7. Use in an application: In your application code, use this index number to check the pressed state of the space key:  
+if(KeyB.keystate[KeyB.indexof("VK_SPACE")]).  
+  
 ---  
   
 #  * FAQ  
