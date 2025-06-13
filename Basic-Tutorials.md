@@ -1115,7 +1115,7 @@ function Loop3(id) {
   
 Loop3  
 From col1(ARGB:FFFF0000,AHSV:100,0,100,100) to col2(ARGB:FFFF0000,AHSV:100,0,100,100)  
-Creates an HSV gradient divided into div(72) around RGB  
+Creates an HSV gradient around the RGB color wheel, divided into div(72) segments.
 The color is applied with sph3.material.color.set(str);  
 var c = (Math.cos(th[id]) + 1.0) / 2.0;  
 dt[id] = 50 + c * 450; //50 to 500[ms] variable timer  
