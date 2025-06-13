@@ -1,28 +1,28 @@
 # Study order  
   
 * **Beginner documentation** : Basic knowledge of 3DCG and NAS6LIB  
-  * [Minimal tutorial](Basic-Tutorials#minimal-tutorial)  
+  * [Project Template and Basic Tutorials](Basic-Tutorials#project-template-and-basic-tutorials) : Introducing the Simple Template  
   * [Building the main thread](Basic-Tutorials#building-the-main-thread)  
   * [Integration with 3D Rendering Libraries](Integration-with-3D-Rendering-Libraries)  
-  * **Related articles**  
-    * [README.md [Links outside the wiki]](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/README.md)
-    * [ClassMethod.md [Links outside the wiki]](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/ClassMethod.md)
+  * **Related articles** : Important things to dig deeper into after learning the basics  
+    * [README.md [Links outside the wiki]](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/README.md) : Introduction
+    * [ClassMethod.md [Links outside the wiki]](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/ClassMethod.md) : Class Method Reference
     * [Matrices and Vectors (Fundamental Operations)](Basic-Tutorials#matrices-and-vectors-fundamental-operations)  
     * [Quaternions (N6LQuaternion)](Basic-Tutorials#-quaternions-n6lquaternion)  
     * [Camera and Projection](Basic-Tutorials#-camera-and-projection)  
     * [Input Handling (Keyboard)](Advanced-Topics#-input-handling-keyboard)  
     * [FAQ](Advanced-Topics#-faq)  
-    * [Zip Files Links [Links outside the wiki]](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/README.md#zip-files-links)  
+    * [Zip Files Links [Links outside the wiki]](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/README.md#zip-files-links) : List of frequently updated Zip files  
   
 * **Intermediate documentation** : Relatively advanced knowledge, such as using the NAS6LIB physics engine  
   * [Physics Simulations (Kepler & Runge-Kutta)](Physics-Simulations-(Kepler-&-Runge‐Kutta))  
-  * **Related articles**  
-    * [AddvancedReadMe.md [Links outside the wiki]](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/AddvancedReadMe.md)
-    * [DeepRelativityDiscussion.md [Links outside the wiki]](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/DeepRelativityDiscussion.md)
+  * **Related articles** : Important things to dig deeper into after learning the basics  
+    * [AddvancedReadMe.md [Links outside the wiki]](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/AddvancedReadMe.md) : In-depth information  
+    * [DeepRelativityDiscussion.md [Links outside the wiki]](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/DeepRelativityDiscussion.md) : Deep Relativity Discussion  
   
 * **Advanced documentation** : Specialized knowledge such as using custom shaders  
   * [Custom ThreeJS Shaders](Custom-ThreeJS-Shaders)  
-  * **Related articles**  
+  * **Related articles** : Important things to dig deeper into after learning the basics  
     * [Advanced Topics](Advanced-Topics)  
   
 ---  
