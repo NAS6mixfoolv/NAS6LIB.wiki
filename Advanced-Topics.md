@@ -143,7 +143,92 @@ your numerical computations, preventing subtle yet critical bugs from manifestin
   
   
 #    * Customization  
+  
+---  
+  
 #  * Input Handling (Keyboard)  
+# N6LKeyBoard: Advanced Keyboard Input Management  
+[Back to Table of contents](Home#table-of-contents)  
+  
+The N6LKeyBoard class provides advanced features for managing keyboard input in JavaScript,  
+going beyond basic event handling. It's designed to support complex input patterns and user customization,  
+especially useful in games and intricate applications.  
+  
+**Core Concepts of N6LKeyBoard**  
+N6LKeyBoard handles keyboard input based on three main concepts:  
+  
+**1. Real ID:**  
+This is the **actual identifier assigned to a physical keyboard key.**  
+Examples include "VK_N1" (numpad 1) or "VK_A" (A key).  
+These are the most fundamental key IDs recognized by the system.  
+  
+**2. Alias ID:**  
+You can assign **multiple "aliases" or "meanings"** to a single Real ID or even another Alias ID.  
+For instance, if you want both the spacebar and the 'W' key to trigger a "JUMP" action, you can map  
+both their Real IDs to a "JUMP" Alias. This way, your program only needs to check if the "JUMP" Alias is active.  
+  
+**3. Unity Alias ID:**  
+This concept allows you to **group multiple Alias IDs into a single logical entity.**  
+For example, "Left Shift" and "Right Shift" are distinct physical keys,  
+but their respective aliases (e.g., both "SHIFT") can be unified under a single "SHIFT_MODIFIER" Unity Alias.  
+This simplifies checks like "is any Shift key pressed?".  
+It's also useful for confirming when all associated keys for a command have been released.  
+  
+**N6LKeyBoard Functionality Overview**  
+N6LKeyBoard offers a set of methods to interact with these concepts and efficiently retrieve keyboard states:  
+  
+* **Initialization and Callbacks:**  
+  
+  * **N6LKeyBoard Constructor (via initKeyBoard function):**  
+  Initializes the keyboard manager, linking it with N6LTimerMan and a keyboard state checking method (func).  
+  func is regularly called by the timer to monitor key states.  
+  * **N6LKeyBoard.setfunc(func):**  
+  Assigns or changes the keyboard state checking method after initialization.  
+  * **N6LKeyBoard.setenable(b):**  
+  Enables or disables keyboard input processing.  
+  
+* **ID Conversion and Information Retrieval:**  
+  
+  * **N6LKeyBoard.indexof(str):**  
+  Retrieves the internal numeric index (ID) for a given Real ID string,  
+  allowing efficient access to key states in KeyB.keystate.  
+  * **N6LKeyBoard.ToAlias(str, ret):**  
+  Converts a Real ID or Alias ID into a list of associated Alias IDs,  
+  returning the deepest Alias ID in the hierarchy.  
+  * **N6LKeyBoard.ToReal(str):**  
+  Converts an Alias ID back to its corresponding Real ID (physical key identifier).  
+  
+* **Alias and Unity Alias Management:**
+  
+  * **N6LKeyBoard.addAlias(ary):**  
+  Adds a new alias mapping. ary is typically [sourceID, newAliasID],  
+  assigning an alternate name to an existing ID.  
+  * **N6LKeyBoard.delAlias(str):**  
+  Removes alias definitions associated with a specified Real ID or Alias ID.  
+  * **N6LKeyBoard.addUnityAlias(ary):**  
+  Links multiple IDs (Real IDs, Alias IDs, etc.) to a single Unity Alias ID.  
+  ary is typically [associatedID, unityAliasID, ...]  
+  * **N6LKeyBoard.delUnityAlias(str):**  
+  Deletes the definition of a specified Unity Alias ID.  
+  
+* **State Retrieval:**  
+  
+  * **KeyB.keystate:**  
+  A property (array or object) holding the current pressed state of all keys.  
+  You can check KeyB.keystate[KeyB.indexof("VK_A")] to see if a specific key is pressed.  
+  * **N6LKeyBoard.UnityAlias(str):**  
+  Gets the Unity Alias ID that a given Alias ID belongs to.  
+  * **N6LKeyBoard.isPressUnityAlias(str):**  
+  Returns a boolean indicating whether a specific Unity Alias ID is currently active  
+  (i.e., if any key associated with that Unity Alias is pressed).  
+  This simplifies checking for complex key combinations or variations using a single logical name.  
+  
+The N6LKeyBoard class goes beyond simple key detection.  
+It provides a layer of abstraction and flexible management,  
+empowering application developers to build sophisticated input systems.  
+  
+---  
+  
 #  * FAQ  
   
 # FAQ Regarding Three.js Version Upgrades Beyond R148  
