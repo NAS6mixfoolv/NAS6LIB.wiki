@@ -56,7 +56,7 @@ Related files will be updated in due course.
         * [Setting Perspective Projection](Basic-Tutorials#-setting-perspective-projection)  
         * [Setting Orthographic Projection](Basic-Tutorials#-setting-orthographic-projection)  
     * [Time Management with N6LTimerMan](Basic-Tutorials#-time-management-with-n6ltimerman)  
-      * [Building the main thread](Basic-Tutorials#building-the-main-thread)  
+      * [Building the main thread](Basic-Tutorials#building-the-main-thread) : Mastering how to create the main thread is paramount.  
   * [Physics Simulations (Kepler & Runge-Kutta)](Physics-Simulations-(Kepler-&-Runge‐Kutta))  
     * [Kepler Equations](Physics-Simulations-(Kepler-&-Runge‐Kutta)#kepler-equations)  
     * [Runge-Kutta Method](Physics-Simulations-(Kepler-&-Runge‐Kutta)#runge-kutta-method)  
