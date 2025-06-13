@@ -378,8 +378,8 @@ to user actions regardless of whether they come from a keyboard, mouse, gamepad,
 A single, unified N6LInput layer would offer significant advantages:  
   
 * **True Device Agnosticism:**  
-Application logic wouldn't need to distinguish between input sources. An "ATTACK" action could be triggered by a keyboard key,  
-a mouse click, or a gamepad button, all handled through a consistent API.  
+Application logic wouldn't need to distinguish between input sources. An "ATTACK" action could be triggered  
+by a keyboard key, a mouse click, or a gamepad button, all handled through a consistent API.  
 * **Simplified Application Logic:**  
 Developers could query a single system for action states, like N6LInput.isActionActive("JUMP"), dramatically simplifying code.  
 * **Enhanced Customization:**  
