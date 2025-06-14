@@ -229,7 +229,7 @@ M_{0(i-1)} & M_{1(i-1)} & \cdots & M_{(i-1)(i-1)}
   
 ```math
 
-\aM = 
+aM = 
 \begin{pmatrix}
 aM_{00} & aM_{01} & \cdots & aM_{0(j-1)} \\
 aM_{10} & aM_{11} & \cdots & aM_{1(j-1)} \\
@@ -245,7 +245,7 @@ Also, for homogeneous matrices as described below, homogeneous coordinates are n
   
 ```math
 
-\aM = 
+aM = 
 \begin{pmatrix}
 M_{00} & M_{01} & \cdots & M_{0(j-1)} \\
 M_{10} & aM_{11} & \cdots & aM_{1(j-1)} \\
@@ -264,7 +264,7 @@ Assuming that.
   
 ```math
 
-\M \pm N = 
+M \pm N = 
 \begin{pmatrix}
 M_{00} \pm N_{00} & M_{01} \pm N_{01} & \cdots & M_{0(j-1)} \pm N_{0(j-1)} \\
 M_{10} \pm N_{10} & M_{11} \pm N_{11} & \cdots & M_{1(j-1)} \pm N_{1(j-1)} \\
