@@ -467,13 +467,13 @@ When rotating vector P around the axis of unit vector A,
 
 Since we want to rotate P.prep(A) by θ, we also need to consider  
 that the orthogonality of A and P is the cross product  
-  
-    $(P-(A・P)A)cosθ+(A×P)sinθ$
-
+    ```math
+    (P-(A・P)A)cosθ+(A×P)sinθ$
+    ```
 Add P.proj Add (A)
-
+    ```math
     $P'=Pcosθ+(A×P)sinθ+A(A・P)(1-cosθ)$
-
+    ```
 From the above, the rotation transformation around any axis is
 
   * 12-1.  
