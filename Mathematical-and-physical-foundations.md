@@ -451,7 +451,7 @@ if(tr < -1.0) {
 
 ```
 ```math
-\theta = a \cos{((tr - 1) / 2)}
+\theta = \arccos{((tr - 1) / 2)}
 ```  
 ```math
 R = 
@@ -520,7 +520,7 @@ if(tr < -1.0) {
 
 ```
 ```math
-\theta = a \cos{((tr - 1) / 2)}
+\theta = \arccos{((tr - 1) / 2)}
 ```  
 ```math
 R = 
