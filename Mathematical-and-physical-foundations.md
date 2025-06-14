@@ -641,10 +641,16 @@ This method offers advantages in terms of reduced memory usage and computational
   
     * **1-1. Component-wise Product:**  
         ```math  
-        q_1 q_2 = (w_1w_2 - x_1x_2 - y_1y_2 - z_1z_2) + \\
-        (w_1x_2 + x_1w_2 + y_1z_2 - z_1y_2)i + \\
-        (w_1y_2 - x_1z_2 + y_1w_2 + z_1x_2)j + \\
-        (w_1z_2 + x_1y_2 - y_1x_2 + z_1w_2)k
+        q_1 q_2 = (w_1w_2 - x_1x_2 - y_1y_2 - z_1z_2)
+        ```  
+        ```math  
+        + (w_1x_2 + x_1w_2 + y_1z_2 - z_1y_2)i
+        ```  
+        ```math  
+        + (w_1y_2 - x_1z_2 + y_1w_2 + z_1x_2)j
+        ```  
+        ```math  
+        + (w_1z_2 + x_1y_2 - y_1x_2 + z_1w_2)k
         ```
     Alternatively, representing $q_1 = [s_1, \mathbf{v}_1]$ and $q_2 = [s_2, \mathbf{v}_2]$:  
     * **1-2. Scalar-Vector Product:**  
