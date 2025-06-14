@@ -687,7 +687,7 @@ t =√((1-cosθ)/2)=sin(θ/2), and from s^2+t^2=1, s=cos(θ/2)
 4-5. In summary, the conversion of quaternions is  
   
 ```math
-P_{\text{rot(q)} = 
+P_{\text{rot(q)}} = 
 \begin{pmatrix}
 1-2y^2-2z^2 & 2xy-2wz & 2xz+2wy \\
 2yx+2wz & 1-2x^2-2z^2 & 2yz-2wx \\
@@ -854,7 +854,7 @@ What are quaternions and quaternions essentially?
   
 Orthogonal and imaginary axis relationships  
   
-First, look at [Axial orthogonality and imaginary axis relationship]()  
+First, look at [Axial orthogonality and imaginary axis relationship](axial-orthogonality-and-imaginary-axis-relationship)  
   
 The inversion axis is X^2=-I  
 The orthogonal axis is X=iI  
