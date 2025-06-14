@@ -98,15 +98,7 @@ The vertical component is (represented by prep)
   
   * 8-3. In summary, the three-dimensional transformation matrix for projection is  
 
-$
-\mathbf{P}_{\text{proj}(\mathbf{Q})} = \frac{1}{|\mathbf{Q}|^2}
-\begin{pmatrix}
-Q_0^2 & Q_0 Q_1 & Q_0 Q_2 \\
-Q_1 Q_0 & Q_1^2 & Q_1 Q_2 \\
-Q_2 Q_0 & Q_2 Q_1 & Q_2^2
-\end{pmatrix}
-\begin{pmatrix} P_0 \\ P_1 \\ P_2 \end{pmatrix}
-$
+$\mathbf{P}_{\text{proj}(\mathbf{Q})} = \frac{1}{|\mathbf{Q}|^2}\begin{pmatrix}Q_0^2 & Q_0 Q_1 & Q_0 Q_2 \\Q_1 Q_0 & Q_1^2 & Q_1 Q_2 \\Q_2 Q_0 & Q_2 Q_1 & Q_2^2\end{pmatrix}\begin{pmatrix} P_0 \\ P_1 \\ P_2 \end{pmatrix}$
   
 * **Basic properties 9:**  
   * Vector cross product, cross, vector product  
