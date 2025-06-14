@@ -61,9 +61,9 @@ and changing the norm of a vector to 1 is called normalizing it.
   * Vector dot product, dot, scalar product  
   
   *6.1
-$$
+```math
 \mathbf{P} \cdot \mathbf{Q} = \sum_{i=0}^{n-1} P_i Q_i = P_0 Q_0 + P_1 Q_1 + \dots + P_{n-1} Q_{n-1} = PQ
-$$  
+```  
   
   * 6-2.If the angle is θ, then P・Q=|P||Q|cosθ  
   
