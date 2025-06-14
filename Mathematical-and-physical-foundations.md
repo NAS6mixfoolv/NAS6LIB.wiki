@@ -40,8 +40,11 @@ the homogeneous coordinates are not multiplied by a, but are written as
   * Vector sum and difference The vector norm, length, absolute value,  
   direction cosine, direction cosine, normalized vector, are all almost the same  
   
-  * 4-1. $|V|=\sqrt{V0^2+V1^2+...+Vn-1^2}$  
-  
+  * 4-1.
+```math
+|\mathbf{V}| = \sqrt{V_0^2 + V_1^2 + \dots + V_{n-1}^2}
+```
+    
 The proof of this is that since length is the shortest distance between two points,  
 you can find the radius of a circle or sphere,  
 for example, in two dimensions it becomes the Pythagorean theorem.  
@@ -49,8 +52,11 @@ for example, in two dimensions it becomes the Pythagorean theorem.
 Also, a vector with a norm of 1 is called a unit vector,  
 and changing the norm of a vector to 1 is called normalizing it.  
 
-  * 4-2.V.Norm=V/|V|  
-
+  * 4-2.
+```math
+\mathbf{V}_{\text{norm}} = \frac{\mathbf{V}}{|\mathbf{V}|}
+```
+  
 * **Basic property 5:**  
   * 5-1.|P|≧0  
   * 5-2.|P|=0←→p=[0,0,...,0]  
@@ -65,7 +71,10 @@ and changing the norm of a vector to 1 is called normalizing it.
 \mathbf{P} \cdot \mathbf{Q} = \sum_{i=0}^{n-1} P_i Q_i = P_0 Q_0 + P_1 Q_1 + \dots + P_{n-1} Q_{n-1} = PQ
 ```  
   
-  * 6-2.If the angle is θ, then P・Q=|P||Q|cosθ  
+  * 6-2.If the angle is θ, then 
+```math
+\mathbf{P} \cdot \mathbf{Q} = |\mathbf{P}||\mathbf{Q}|\cos\theta
+```
   
 This can be found from the law of cosines.  
   
@@ -92,11 +101,17 @@ For a scalar a and three vectors P, Q, and R
 Projection  
 When projecting vector P onto axis Q, from the diagram  
   
-  * 8-1.P.proj(Q)=|P|cosθ=(P・Q)Q/|Q|^2  
+  * 8-1.
+```math
+\mathbf{P}_{\text{proj}(\mathbf{Q})} = |\mathbf{P}|\cos\theta = \frac{(\mathbf{P} \cdot \mathbf{Q})\mathbf{Q}}{|\mathbf{Q}|^2}
+```
   
 The vertical component is (represented by prep)  
   
-  * 8-2.P.prep(Q)=P-P.proj(Q)=P-(P・Q)Q/|Q| ^2  
+  * 8-2.
+```math
+\mathbf{P}_{\text{perp}(\mathbf{Q})} = \mathbf{P} - \mathbf{P}_{\text{proj}(\mathbf{Q})} = \mathbf{P} - \frac{(\mathbf{P} \cdot \mathbf{Q})\mathbf{Q}}{|\mathbf{Q}|^2}
+```
   
   * 8-3. In summary, the three-dimensional transformation matrix for projection is  
   
@@ -113,7 +128,10 @@ Q_2 Q_0 & Q_2 Q_1 & Q_2^2
 * **Basic properties 9:**  
   * Vector cross product, cross, vector product  
   
-  * 9-1. In the case of three dimensions, P×Q=[P1Q2-P2Q1,P2Q0-P0Q2,P0Q1-P1Q0]  
+  * 9-1. In the case of three dimensions, 
+```math
+\mathbf{P} \times \mathbf{Q} = [P_1 Q_2 - P_2 Q_1, P_2 Q_0 - P_0 Q_2, P_0 Q_1 - P_1 Q_0]
+```
   
 The cross product is a vector that is perpendicular to the two vectors being multiplied.  
   
@@ -136,7 +154,10 @@ P_2 & 0 & -P_0 \\
 This is because the cross product returns vectors that are perpendicular to each other,  
 and the perpendicular inner product is 0.  
   
-  * 9-4.|P×Q|=|P||Q|sinθ  
+  * 9-4.
+```math
+|\mathbf{P} \times \mathbf{Q}| = |\mathbf{P}||\mathbf{Q}|\sin\theta
+```
   
 This can be found from 6-2. by squaring |P×Q|.  
   
@@ -171,16 +192,25 @@ in their straightforward application and keep system-specific calculations prope
   * 11-1.P×Q=-(Q×P)  
   * 11-2.(aP)×Q=a(P×Q)  
   * 11-3.P×(Q+R)=P×Q+P×R  
-  * 11-4.P×P=0←→[ 0,0,0]  
+  * 11-4.
+```math
+\mathbf{P} \times \mathbf{P} = \mathbf{0} \leftrightarrow [0, 0, 0]
+```  
   * 11-5.(P×Q)・R=(R×P)・Q=(Q×R)・P  
-  * 11-6.P×(Q×P)=P×Q×P=P^2Q-(P・Q)P  
-  
+  * 11-6.
+```math
+\mathbf{P} \times (\mathbf{Q} \times \mathbf{P}) = (\mathbf{P} \cdot \mathbf{P})\mathbf{Q} - (\mathbf{P} \cdot \mathbf{Q})\mathbf{P} = |\mathbf{P}|^2 \mathbf{Q} - (\mathbf{P} \cdot \mathbf{Q})\mathbf{P}
+```
+    
 * **Basic property 12:**  
   * Direction cosine, direction cosine, normalized vector  
   
 When the angles between the x, y, and z unit vectors and vector P in three dimensions are αβγ, respectively  
   
-  * 12-1.P.dircos()=[|P|cosα,|P|cosβ,|P|cosγ]=[P0/|P|,P1/|P|,P2/|P|]  
+  * 12-1.
+```math
+\mathbf{P}_{\text{dircos}} = \left[ |\mathbf{P}|\cos\alpha, |\mathbf{P}|\cos\beta, |\mathbf{P}|\cos\gamma \right] = \left[ \frac{P_0}{|\mathbf{P}|}, \frac{P_1}{|\mathbf{P}|}, \frac{P_2}{|\mathbf{P}|} \right]
+```
   
 This holds the directional information of the vector,  
 and multiplying it by the length or size will restore the actual original vector.  
