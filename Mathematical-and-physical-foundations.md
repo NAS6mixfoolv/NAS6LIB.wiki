@@ -461,18 +461,18 @@ When rotating vector P around the axis of unit vector A,
   
   * 8-1, 8-2 and A on the vector page, part 1 are  
   
-    P.proj(A)=(A・P)A
+    $P.proj(A)=(A・P)A$
   
-    P.prep(A)=P-(A・P)A
+    $P.prep(A)=P-(A・P)A$
 
 Since we want to rotate P.prep(A) by θ, we also need to consider  
 that the orthogonality of A and P is the cross product  
   
-    (P-(A・P)A)cosθ+(A×P)sinθ
+    $(P-(A・P)A)cosθ+(A×P)sinθ$
 
 Add P.proj Add (A)
 
-    P'=Pcosθ+(A×P)sinθ+A(A・P)(1-cosθ)
+    $P'=Pcosθ+(A×P)sinθ+A(A・P)(1-cosθ)$
 
 From the above, the rotation transformation around any axis is
 
