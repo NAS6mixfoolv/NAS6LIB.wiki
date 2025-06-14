@@ -212,7 +212,7 @@ and a square matrix with all components except the diagonal component being 0 is
   
 ```math
 
-\M_{\text{trans()}} = 
+M_{\text{trans()}} = 
 \begin{pmatrix}
 M_{00} & M_{10} & \cdots & M_{(i-1)0} \\
 M_{01} & M_{11} & \cdots & M_{(i-1)1} \\
