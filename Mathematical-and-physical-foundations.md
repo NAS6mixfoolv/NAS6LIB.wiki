@@ -278,7 +278,10 @@ M_{(i-1)0} \pm N_{(i-1)0} & M_{(i-1)1} \pm N_{(i-1)1} & \cdots & M_{(i-1)(j-1)} 
   * Multiplication of matrices  
 When i of M and j of N are equal, MN can be multiplied together, and the calculation of the components is  
   
-  * 3-1.$MN_{ij} =sum_{k=0}^{m-1} M_{ik} N_{kj}$  
+  * 3-1.
+```math
+MN_{ij} =sum_{k=0}^{m-1} M_{ik} N_{kj}  
+```
   
   * 3-2. The identity matrix I is a square matrix for which MI=IM=M holds, and it is  
   
