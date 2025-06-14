@@ -60,6 +60,7 @@ Related files will be updated in due course.
       * [N6LTimerMan makes it easy to implement multi-threading in Javascript](Basic-Tutorials#n6ltimerman-makes-it-easy-to-implement-multi-threading-in-javascript)
   * [Mathematical and physical foundations](Mathematical-and-physical-foundations)  
     * [Vector](Mathematical-and-physical-foundations#vector)
+    * [Matrix](Mathematical-and-physical-foundations#matrix)
   * [Physics Simulations (Kepler & Runge-Kutta)](Physics-Simulations-(Kepler-&-Runge‐Kutta))  
     * [Kepler Equations](Physics-Simulations-(Kepler-&-Runge‐Kutta)#kepler-equations)  
     * [Runge-Kutta Method](Physics-Simulations-(Kepler-&-Runge‐Kutta)#runge-kutta-method)  
