@@ -624,9 +624,9 @@ This method offers advantages in terms of reduced memory usage and computational
 * **Basic Property 0: What is a Quaternion Q?**  
   
     * **0-1. Definition:** A quaternion Q can be written as:  
-        ```math  
-        Q = [w, x, y, z] = w + xi + yj + zk = s + \mathbf{v}
-        ```
+  
+        $Q = [w, x, y, z] = w + xi + yj + zk = s + \mathbf{v}$  
+          
         Here, $i, j, k$ are the imaginary units for each axis, $s$ represents the scalar component $w$, and $\mathbf{v}$ represents the vector component $[x, y, z]$.  
   
     The properties of the imaginary units are:  
