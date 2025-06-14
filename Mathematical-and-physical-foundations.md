@@ -640,16 +640,16 @@ This method offers advantages in terms of reduced memory usage and computational
     Given two quaternions $q_1 = [w_1, x_1, y_1, z_1]$ and $q_2 = [w_2, x_2, y_2, z_2]$:  
   
     * **1-1. Component-wise Product:**  
-        ```math  
+        ```math
         q_{1} q_{2} = (w_{1}w_{2} - x_{1}x_{2} - y_{1}y_{2} - z_{1}z_{2})
-        ```  
-        ```math  
+        ```
+        ```math
         + (w_{1}x_{2} + x_{1}w_{2} + y_{1}z_{2} - z_{1}y_{2})i
-        ```  
-        ```math  
+        ```
+        ```math
         + (w_{1}y_{2} - x_{1}z_{2} + y_{1}w_{2} + z_{1}x_{2})j
-        ```  
-        ```math  
+        ```
+        ```math
         + (w_{1}z_{2} + x_{1}y_{2} - y_{1}x_{2} + z_{1}w_{2})k
         ```
     Alternatively, representing $q_1 = [s_1, \mathbf{v}_1]$ and $q_2 = [s_2, \mathbf{v}_2]$:  
