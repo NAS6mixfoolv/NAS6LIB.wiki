@@ -492,7 +492,7 @@ This inverse transformation is done by Rodrigues' formula, where m is a 3x3 matr
   
 12-2.  
 
-```
+```JavaScript
 
 tr = m.trace()
 if(tr < -1.0) {
@@ -563,7 +563,7 @@ the inverse transformation of a rotation matrix is ??given by Rodrigues' formula
   
   * 12-2.  
   
-```
+```JavaScript
 
 tr = m.trace()
 if(tr < -1.0) {
@@ -701,7 +701,7 @@ This method offers advantages in terms of reduced memory usage and computational
     * **4-6. Conversion from Rotation Matrix to Quaternion:**  
         The inverse transformation, converting a 3x3 rotation matrix `m` back into a quaternion, can be done using the following algorithm.  
   
-        ```
+        ```JavaScript
         // Function to determine the sign based on a value
         function QSIGN(x) {
             if (x >= 0.0) return 1.0;
