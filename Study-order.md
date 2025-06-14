@@ -2,6 +2,7 @@
   
 * **Beginner documentation** : Basic knowledge of 3DCG and NAS6LIB  
   * [Project Template and Basic Tutorials](Basic-Tutorials#project-template-and-basic-tutorials) : Introducing the Simple Template  
+  * [Mathematical and physical foundations](Mathematical-and-physical-foundations)  
   * [Integration with 3D Rendering Libraries](Integration-with-3D-Rendering-Libraries)  
   * **Related articles** : Important things to dig deeper into after learning the basics  
     * [README.md [Links outside the wiki]](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/README.md) : Introduction
