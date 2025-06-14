@@ -2,8 +2,12 @@
   
 # Vector  
   
+note:  
 This is an explanation of homogeneous coordinates defined  
 in the order w, x, y, z, .... The order is different, but the function is the same...  
+NAS6LIB comes from the DirectX environment rather than OpenGL, and so employs a left-handed coordinate system,  
+but right- and left-handed transformations should not pose any major problems if you are careful  
+in their straightforward application and keep system-specific calculations properly isolated.  
   
 * **Basic property 0:** What is an n-dimensional vector V?  
   
@@ -184,6 +188,8 @@ When the unit vectors x, y, and z are i, j, and k in three dimensions
     * 10-12.i×k=j  
   
 note:  
+This is an explanation of homogeneous coordinates defined  
+in the order w, x, y, z, .... The order is different, but the function is the same...  
 NAS6LIB comes from the DirectX environment rather than OpenGL, and so employs a left-handed coordinate system,  
 but right- and left-handed transformations should not pose any major problems if you are careful  
 in their straightforward application and keep system-specific calculations properly isolated.  
@@ -220,8 +226,14 @@ and multiplying it by the length or size will restore the actual original vector
 # Matrix  
 [Back to Table of contents](Home#table-of-contents)  
   
+note:  
+NAS6LIB comes from the DirectX environment rather than OpenGL, and so employs a left-handed coordinate system,  
+but right- and left-handed transformations should not pose any major problems if you are careful  
+in their straightforward application and keep system-specific calculations properly isolated.  
+  
 * **Basic property 0:**  
-  * 0-1.i×j matrix M is the i-th row, j-th column component Mij  
+  * 0-1.An i x j matrix M is composed of elements denoted as M_ij,  
+    where i represents the row index and j represents the column index.  
   
 ```math
 
@@ -238,7 +250,9 @@ M_{(i-1)0} & M_{(i-1)1} & \cdots & M_{(i-1)(j-1)}
 The matrix i=j is called a square matrix, the component i=j is called the diagonal component,  
 and a square matrix with all components except the diagonal component being 0 is called a diagonal matrix.  
   
-  * 0-2. The transpose of M is the matrix M, which is i×j, turned into a matrix M.trans(), which is j×i.  
+  * 0-2. The transpose of an i x j matrix M, denoted as M.trans(), is a j x i matrix where the rows  
+and columns are swapped. Each element M_ij in the original matrix becomes M_ji in the transposed matrix.  
+The standard notation for A $M_{\text{trans()}}$ is M^T
   
 ```math
 
@@ -269,7 +283,8 @@ aM_{(i-1)0} & aM_{(i-1)1} & \cdots & aM_{(i-1)(j-1)}
 
 ```
   
-Also, for homogeneous matrices as described below, homogeneous coordinates are not multiplied by a.  
+For homogeneous matrices (as described later), the homogeneous coordinate (often M_00 or the last row/column)  
+is typically not scaled by 'a' during scalar multiplication, maintaining its value for proper homogeneous transformations.  
   
 1-2.  
   
@@ -306,7 +321,9 @@ M_{(i-1)0} \pm N_{(i-1)0} & M_{(i-1)1} \pm N_{(i-1)1} & \cdots & M_{(i-1)(j-1)} 
   
 * **Basic property 3:**  
   * Multiplication of matrices  
-When i of M and j of N are equal, MN can be multiplied together, and the calculation of the components is  
+For two matrices M (i x m) and N (m x j), their product MN is defined if the number of columns  
+in M (m) equals the number of rows in N (m).  
+The element at the i-th row and j-th column of the product MN is calculated as:  
   
   * 3-1.
 ```math
@@ -338,7 +355,7 @@ I =
     * 4-5.(a+b)M=aM+bM  
     * 4-6.(aM)N=a(MN)  
     * 4-7.(MN)O=M(NO)  
-    * 4-8.(MN).trans()=N.trans()M.trans()  
+    * 4-8.(MN).trans()=N.trans()*M.trans()  
   
 * **Basic property 5:**  
   * Simultaneous equations  
@@ -362,6 +379,7 @@ x-y+z=-5
 ```
   
 If you google **"matrix simultaneous equation solution"**, you can solve it as  
+Specific solutions include using the inverse matrix and Gaussian elimination.  
   
 ```math
 
@@ -382,6 +400,7 @@ Also, a matrix that does not have an inverse matrix is called an irregular matri
   * 6-3. If M and N are regular, the product MN is also regular, and (MN)^-1=N^-1M^-1 also holds  
   
 For how to find the components of an inverse matrix, google **"how to find inverse matrix"**.  
+Specific solution methods include using cofactor matrices, row elementary transformations, etc.  
   
 * **Basic property 7:**  
   * Determinant  
@@ -406,8 +425,11 @@ please Google **"How to find eigenvalues, eigenvectors, diagonalization"**.
   
 * **Basic property 10:**  
   * Trace of a matrix  
-  * 10-1. The trace is the sum of the diagonal components other  
-  than the homogeneous coordinate components  
+  * 10-1. 
+The trace of a square matrix is the sum of the elements on its main diagonal.  
+For homogeneous matrices, this typically excludes the homogeneous coordinate component  
+(e.g., the M_00 or M_{n-1,n-1} element depending on convention, if it's not part of  
+the primary 3x3 or other square sub-matrix for transformation).  
   
 * **Basic property 11:**  
   * Scaling transformation  
@@ -423,7 +445,7 @@ P' =
 a & 0 & \cdots & 0 \\
 0 & b & \cdots & 0 \\
 \vdots & \vdots & \ddots & \vdots \\ 
-0 & 0 & \cdots & n
+0 & 0 & \cdots & k
 \end{pmatrix}
 \begin{pmatrix} P_0 \\ P_1 \\ P_2 \end{pmatrix}
 
@@ -536,6 +558,8 @@ the rotation axis vector (3) and the rotation angle.
 The rotation vector is the result of this, based on basic property 12.  
   
 As mentioned in 12-2,  
+
+
 the inverse transformation of a rotation matrix is ??given by Rodrigues' formula, where m is a 3x3 matrix.  
   
   * 12-2.  
@@ -556,10 +580,10 @@ if(tr < -1.0) {
 R = 
 \begin{pmatrix} m_{21}-m_{12} \\ m_{02}-m_{20} \\ m_{10}-m_{01} \end{pmatrix}  
 ```
-  
-If R becomes a zero vector, the rotation vector cannot be found,  
-so in that case, convert the rotation matrix to a quanion  
-and find the rotation axis and rotation angle of the quanion  
+
+If R results in a zero vector (indicating a rotation angle of 0 or π radians, or multiple axes for 180-degree rotation),  
+the rotation vector alone may not uniquely determine the axis. In such cases, converting the rotation matrix to  
+a quaternion might provide a more robust method to find the rotation axis and angle.  
   
 The following is how to convert a rotation vector to a rotation matrix  
   
