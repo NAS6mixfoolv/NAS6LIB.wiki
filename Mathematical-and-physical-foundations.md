@@ -452,7 +452,7 @@ if(tr < -1.0) {
 ```
 ```math
 
-\theta = a \cos{((tr - 1) / 2)}  
+\theta = a \cos{((tr - 1) / 2)}  \\
 R = 
 \begin{pmatrix} m_{21}-m_{12} \\ m_{02}-m_{20} \\ m_{10}-m_{01} \end{pmatrix}  
 
@@ -521,7 +521,7 @@ if(tr < -1.0) {
 ```
 ```math
 
-\theta = a \cos{((tr - 1) / 2)}  
+\theta = a \cos{((tr - 1) / 2)}  \\
 R = 
 \begin{pmatrix} m_{21}-m_{12} \\ m_{02}-m_{20} \\ m_{10}-m_{01} \end{pmatrix}  
 
