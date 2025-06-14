@@ -492,7 +492,7 @@ This inverse transformation is done by Rodrigues' formula, where m is a 3x3 matr
   
 12-2.  
 
-```Javascript
+```
 
 tr = m.trace()
 if(tr < -1.0) {
@@ -563,7 +563,7 @@ the inverse transformation of a rotation matrix is ??given by Rodrigues' formula
   
   * 12-2.  
   
-```Javascript
+```
 
 tr = m.trace()
 if(tr < -1.0) {
@@ -641,7 +641,7 @@ This method offers advantages in terms of reduced memory usage and computational
         $+ (w_{1}y_{2} - x_{1}z_{2} + y_{1}w_{2} + z_{1}x_{2})j$  
         $+ (w_{1}z_{2} + x_{1}y_{2} - y_{1}x_{2} + z_{1}w_{2})k$  
     Alternatively, representing $q_1 = [s_1, \mathbf{v}_1]$ and $q_2 = [s_2, \mathbf{v}_2]$:  
-$```
+  
     * **1-2. Scalar-Vector Product:**  
         ```math
         q_1 q_2 = s_1 s_2 - \mathbf{v}_1 \cdot \mathbf{v}_2 + s_1 \mathbf{v}_2 + s_2 \mathbf{v}_1 + \mathbf{v}_1 \times \mathbf{v}_2
@@ -701,7 +701,7 @@ $```
     * **4-6. Conversion from Rotation Matrix to Quaternion:**  
         The inverse transformation, converting a 3x3 rotation matrix `m` back into a quaternion, can be done using the following algorithm.  
   
-        ```javascript
+        ```
         // Function to determine the sign based on a value
         function QSIGN(x) {
             if (x >= 0.0) return 1.0;
