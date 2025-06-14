@@ -97,7 +97,8 @@ The vertical component is (represented by prep)
   * 8-2.P.prep(Q)=P-P.proj(Q)=P-(P・Q)Q/|Q| ^2  
   
   * 8-3. In summary, the three-dimensional transformation matrix for projection is  
-
+  
+```math
 $\[
 \mathbf{P}_{\text{proj}(\mathbf{Q})} = \frac{1}{|\mathbf{Q}|^2}
 \begin{pmatrix}
@@ -107,7 +108,8 @@ Q_2 Q_0 & Q_2 Q_1 & Q_2^2
 \end{pmatrix}
 \begin{pmatrix} P_0 \\ P_1 \\ P_2 \end{pmatrix}
 \]$
-  
+```
+    
 * **Basic properties 9:**  
   * Vector cross product, cross, vector product  
   
@@ -118,7 +120,8 @@ The cross product is a vector that is perpendicular to the two vectors being mul
 Therefore, it is used to calculate normal vectors, etc.  
 
   * 9-2. In summary, the three-dimensional transformation matrix of the cross product is  
-
+  
+```math
 $\[
 \mathbf{P} \times \mathbf{Q} =
 \begin{pmatrix}
@@ -128,6 +131,7 @@ P_2 & 0 & -P_0 \\
 \end{pmatrix}
 \begin{pmatrix} Q_0 \\ Q_1 \\ Q_2 \end{pmatrix}
 \]$
+```
   
   * 9-3. For any three-dimensional vectors P and Q, (P×Q)・P=0 and (P×Q)・Q=0 hold.  
   
