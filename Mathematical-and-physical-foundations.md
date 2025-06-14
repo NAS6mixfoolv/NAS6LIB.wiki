@@ -642,7 +642,16 @@ When q1=[w1,x1,y1,z1],q2=[w2,x2,y2,z2]
   * 1-1.
   
 ```math
-q1q2 = (w1w2-x1x2-y1y2-z1z2)+(w1x2+x1w2+y1z2-z1y2)i+(w1y2-x1z2+y1w2+z1x2)j+(w1z2+x1y2-y1x2+z1w2)k
+q1q2 = (w1w2-x1x2-y1y2-z1z2)
+```
+```math
++(w1x2+x1w2+y1z2-z1y2)i
+```
+```math
++(w1y2-x1z2+y1w2+z1x2)j
+```
+```math
++(w1z2+x1y2-y1x2+z1w2)k
 ```
   
 When q1=[s1,v1],q2=[s2,v2]  
