@@ -607,7 +607,7 @@ A_{2}A_{0}c1-A_{1}s & A_{2}A_{1}c1+A_{0}s & c+A_{2}^2c1
   
 ---
   
-#Quaternion  
+# Quaternion  
 [Back to Table of contents](Home#table-of-contents)  
   
 note:  
