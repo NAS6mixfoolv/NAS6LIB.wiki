@@ -641,6 +641,7 @@ This method offers advantages in terms of reduced memory usage and computational
         $+ (w_{1}y_{2} - x_{1}z_{2} + y_{1}w_{2} + z_{1}x_{2})j$  
         $+ (w_{1}z_{2} + x_{1}y_{2} - y_{1}x_{2} + z_{1}w_{2})k$  
     Alternatively, representing $q_1 = [s_1, \mathbf{v}_1]$ and $q_2 = [s_2, \mathbf{v}_2]$:  
+$```
     * **1-2. Scalar-Vector Product:**  
         ```math
         q_1 q_2 = s_1 s_2 - \mathbf{v}_1 \cdot \mathbf{v}_2 + s_1 \mathbf{v}_2 + s_2 \mathbf{v}_1 + \mathbf{v}_1 \times \mathbf{v}_2
