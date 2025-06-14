@@ -227,6 +227,8 @@ and multiplying it by the length or size will restore the actual original vector
 [Back to Table of contents](Home#table-of-contents)  
   
 note:  
+This is an explanation of homogeneous coordinates defined  
+in the order w, x, y, z, .... The order is different, but the function is the same...  
 NAS6LIB comes from the DirectX environment rather than OpenGL, and so employs a left-handed coordinate system,  
 but right- and left-handed transformations should not pose any major problems if you are careful  
 in their straightforward application and keep system-specific calculations properly isolated.  
