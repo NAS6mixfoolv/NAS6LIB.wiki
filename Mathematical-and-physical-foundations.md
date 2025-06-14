@@ -69,6 +69,7 @@ $$
   
 This can be found from the law of cosines.  
   
+![image of dot](https://raw.githubusercontent.com/NAS6mixfoolv/NAS6LIB/main/img/dot.jpg)  
 Relationship between the angle θ and the dot product of each vector  
   
   * 6-3.If the dot product = 0, the vectors are orthogonal.  
@@ -87,6 +88,7 @@ For a scalar a and three vectors P, Q, and R
   * 7-5.|P・Q|≦|P||Q|  
   
 * **Basic property 8:**  
+![image of project](https://raw.githubusercontent.com/NAS6mixfoolv/NAS6LIB/main/img/project.jpg)  
 Projection  
 When projecting vector P onto axis Q, from the diagram  
   
@@ -185,4 +187,9 @@ and multiplying it by the length or size will restore the actual original vector
   
 ---  
   
+  
+---  
+  
+[Back to Table of contents](Home#table-of-contents)  
+[Back to NAS6LIB Repository [Links outside the wiki]](https://github.com/NAS6mixfoolv/NAS6LIB/)  
   
