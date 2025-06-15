@@ -878,9 +878,6 @@ It can be used for rotation transformations in the Euclidean system
 # Geometric Interpretation of Imaginary Units and Rotations  
 [Back to Table of contents](Home#table-of-contents)  
   
-**(Note: This section contains many conversational remarks and detailed explanations of basic trigonometric identities  
-and historical context. While interesting, for a technical wiki, these could be condensed or moved to an appendix.)**  
-  
 What are quaternions and quaternions essentially? The relationships between orthogonal and imaginary axes.  
   
 First, refer to the understanding of axial orthogonality and imaginary axis relationships.
@@ -955,7 +952,8 @@ In short, if you multiply the axis by an imaginary unit to make it an imaginary 
 in an orthogonal relationship. Also, since it is an imaginary axis, two $\pi/2$ rotations result  
 in a $\pi$ rotation, leading to $-I$.  
   
-(Note: The following paragraph seems unrelated to axis orthogonality and imaginary numbers.)  
+** * Digression**
+
 The definition of $\pi$ comes from Archimedes' principle, Pythagoras' Theorem,  
 Fourier Transform, and properties of trigonometric functions, circles, etc.  
 You can just calculate $\pi=3.1415926...$, $\pi/2=1.5707967...$, $2\pi=6.2831853...$  
