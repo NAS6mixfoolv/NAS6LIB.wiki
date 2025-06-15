@@ -19,7 +19,7 @@ Related files will be updated in due course.
 * [LICENCE [Links outside the wiki]](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/LICENCE.md) : GPLv3.0  
 * [README.md [Links outside the wiki]](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/README.md) : Introduction  
 * [ClassMethod.md [Links outside the wiki]](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/ClassMethod.md) : Class Method Reference  
-* [AddvancedReadMe.md [Links outside the wiki]](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/AddvancedReadMe.md) : In-depth information  
+* [AdvancedReadMe.md [Links outside the wiki]](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/AdvancedReadMe.md) : In-depth information  
 * [DeepRelativityDiscussion.md [Links outside the wiki]](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/DeepRelativityDiscussion.md) : Deep Relativity Discussion  
 * [Zip Files Links [Links outside the wiki]](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/README.md#zip-files-links) : List of frequently updated Zip files  
   
