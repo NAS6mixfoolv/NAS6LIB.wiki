@@ -871,11 +871,11 @@ It can be used for rotation transformations in the Euclidean system
   
 ----  
   
-###Mathematical Appendix  
+# Mathematical Appendix  
   
 ----
   
-### #Geometric Interpretation of Imaginary Units and Rotations  
+# Geometric Interpretation of Imaginary Units and Rotations  
 [Back to Table of contents](Home#table-of-contents)  
   
 **(Note: This section contains many conversational remarks and detailed explanations of basic trigonometric identities  
