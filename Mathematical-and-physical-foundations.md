@@ -529,7 +529,7 @@ it is difficult (or impossible) to preserve the translation component.
 So homogeneous coordinates are created by adding a dimension w for concise representation.  
   
 13-1. Given a matrix M, a vector P, and a translation vector T (which of course are not homogeneous),  
-the homogeneous coordinate transformation N is given as follows:  
+the homogeneous coordinate transformation F is given as follows:  
   
 Since we want to convert in the format P'=MP+T, and in the general mathematical conventions,  
   
