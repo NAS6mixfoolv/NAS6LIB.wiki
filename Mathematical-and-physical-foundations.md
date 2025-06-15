@@ -588,6 +588,9 @@ Row N1 is the row for the x-axis component of the rotation matrix (local coordin
 Row N2 is the row for the y-axis component of the rotation matrix (local coordinate system).  
 Row N3 is the row for the z-axis component of the rotation matrix (local coordinate system).  
   
+In addition, this row-major calculation design, where the homogeneous coordinate vector is multiplied  
+from the back of the homogeneous coordinate matrix, is advantageous when extracting local axes.  
+  
 13-2. Any homogeneous vector S or homogeneous matrix G can be standardized  
 by dividing the whole by (S0 = Sw) and (G00 = Gw), that is, **by dividing by the "w element"** (1 in 13-1).  
   
