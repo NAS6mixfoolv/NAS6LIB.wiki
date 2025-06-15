@@ -859,7 +859,7 @@ What are quaternions and quaternions essentially?
   
 Orthogonal and imaginary axis relationships  
   
-First, look at [Axial orthogonality and imaginary axis relationship](#-axial-orthogonality-and-imaginary-axis-relationship)  
+First, look at [Geometric Interpretation of Imaginary Units and Rotations](#geometric-interpretation-of-imaginary-units-and-rotations)  
   
 The inversion axis is X^2=-I  
 The orthogonal axis is X=iI  
