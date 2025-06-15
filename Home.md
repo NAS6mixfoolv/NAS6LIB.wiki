@@ -1,6 +1,9 @@
 # Welcome to the NAS6LIB wiki!  
   
-This wiki provides detailed information about NAS6LIB, including tutorials, architecture, advanced features, and detailed technical specifications.  
+This wiki provides detailed information about NAS6LIB, including tutorials,  
+architecture, advanced features, and detailed technical specifications.  
+**Its primary goal is to empower users to leverage NAS6LIB effectively  
+and resolve common queries independently, minimizing the need for direct support.**  
   
 **Operating environment (Optional)**  
   
