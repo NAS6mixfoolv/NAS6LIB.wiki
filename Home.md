@@ -25,15 +25,14 @@ Related files will be updated in due course.
   
 ---
   
-[Links inside the wiki]  
+# Wiki Internal Links  
+  
   
 * [Release Notes](Release-Notes#release-notes)  
   * [NAS6LIB_2_1_1](Release-Notes#nas6lib_2_1_1)  
   
----
-  
-[Links inside the wiki]  
-  
+
+    
 * [Study order](Study-order#study-order) : If you would like to see the table of contents for each learning order, please click here.  
   
   * [Project Template and Basic Tutorials](Basic-Tutorials#project-template-and-basic-tutorials) : Introducing the Simple Template  
