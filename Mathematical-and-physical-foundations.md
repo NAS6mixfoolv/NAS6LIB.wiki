@@ -884,7 +884,7 @@ First, refer to the understanding of axial orthogonality and imaginary axis rela
   
 The "inversion axis" ($X^2 = -I$) and the "orthogonal axis" ($X = iI$).  
 *(Note: These terms "inversion axis" and "orthogonal axis" as used here are non-standard in a typical mathematical context.  
-If they are specific to NAS6LIB's internal definitions, please clarify. Generally, $i^2 = -1$ defines the imaginary unit,  
+If they are specific to NAS6LIB's internal definitions, please clarify. Generally, i^2 = -1 defines the imaginary unit,  
 and its geometric interpretation in rotations is through complex numbers or quaternions.)*  
   
 If we consider quaternions with this understanding, it means that the parameters $w, x, y, z$ are mutually orthogonal.  
