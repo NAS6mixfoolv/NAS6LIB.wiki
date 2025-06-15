@@ -20,7 +20,7 @@
 * **Intermediate documentation** : Relatively advanced knowledge, such as using the NAS6LIB physics engine  
   * [Physics Simulations (Kepler & Runge-Kutta)](Physics-Simulations-(Kepler-&-Runge‐Kutta))  
   * **Related articles** : Important things to dig deeper into after learning the basics  
-    * [AddvancedReadMe.md [Links outside the wiki]](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/AddvancedReadMe.md) : In-depth information  
+    * [AdvancedReadMe.md [Links outside the wiki]](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/AdvancedReadMe.md) : In-depth information  
     * [DeepRelativityDiscussion.md [Links outside the wiki]](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/DeepRelativityDiscussion.md) : Deep Relativity Discussion  
   
 * **Advanced documentation** : Specialized knowledge such as using custom shaders  
