@@ -2,7 +2,7 @@
   
 This wiki provides detailed information about NAS6LIB, including tutorials, architecture, advanced features, and detailed technical specifications.  
   
-**Operating environment**  
+**Operating environment (Optional)**  
   
 NAS6LIB works in major browser environments.  
 Currently, it has been confirmed to work with  
