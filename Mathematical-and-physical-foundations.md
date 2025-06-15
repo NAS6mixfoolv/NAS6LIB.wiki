@@ -512,42 +512,84 @@ R =
 \begin{pmatrix} m_{21}-m_{12} \\ m_{02}-m_{20} \\ m_{10}-m_{01} \end{pmatrix}  
 ````
   
-* **Basic property 13:**  
-  * Homogeneous coordinates  
+* **Basic Properties 13:**  
   
-When treating a 3-dimensional vector as a 3x3 matrix,  
+* Homogeneous Coordinates  
+  
+Note:
+This is a description of homogeneous coordinates, defined in the order w, x, y, z, ….  
+The order is different, but the functionality is the same…  
+NAS6LIB comes from the DirectX environment, not OpenGL, so it employs a left-handed coordinate system.  
+But right-handed and left-handed transformations are not a big problem if you are careful  
+how you apply them and properly separate system-specific calculations.  
+  
+When treating a 3D vector as a 3x3 matrix,  
 it is difficult (or impossible) to preserve the translation component.  
   
-Therefore, homogeneous coordinates are created by adding an extra dimension w to express it concisely.  
+So homogeneous coordinates are created by adding a dimension w for concise representation.  
   
-13-1. Given a matrix M, a vector P, and a translation vector T (of course, these are not homogeneous),  
-the homogeneous coordinate transformation N is given by  
+13-1. Given a matrix M, a vector P, and a translation vector T (which of course are not homogeneous),  
+the homogeneous coordinate transformation N is given as follows:  
   
-Because we want to transform in the format P'=MP+T  
+Since we want to convert in the format P'=MP+T, and in the general mathematical conventions,  
   
 ````math
+
+F =
+\begin{pmatrix}
+M_{00} & M_{01} & M_{02} & T_0 \\
+M_{10} & M_{11} & M_{12} & T_1 \\
+M_{20} & M_{21} & M_{22} & T_2 \\
+0 & 0 & 0 & 1
+\end{pmatrix}
+
+````
+And if we multiply R=[Rx,Ry,Rz,1] from the back of F,  
   
-N = 
+$R'x = M_{00}Rx + M_{01}Ry + M_{02}Rz + T_0$  
+$R'y = M_{10}Rx + M_{11}Ry + M_{12}Rz + T_1$  
+$R'z = M_{20}Rx + M_{21}Ry + M_{22}Rz + T_2$  
+$R'w = 1$  
+  
+It is converted as follows.  
+The same thing can be said if you multiply F by a matrix similar to F, but we will not explain it here.  
+If R'w is not 1, that is, F33 is not 1,  
+you can normalize and get the correct result by dividing the whole by (F33 = Fw) or Rw.  
+  
+And here we will explain the implementation of NAS6LIB.  
+We want to convert in the format Q'=MQ+T, so  
+  
+````math
+
+G =
 \begin{pmatrix}
 1 & 0 & 0 & 0 \\
 T_0 & M_{00} & M_{01} & M_{02} \\
-T_1 & M_{10} & M_{11} & M_{12} \\ 
-T_2 & M_{20} & M_{21} & M_{22} 
+T_1 & M_{10} & M_{11} & M_{12} \\
+T_2 & M_{20} & M_{21} & M_{22}
 \end{pmatrix}
 
 ````
   
-Mij is the rotation transformation component  
-Tk is the translation component  
-Row N0 is the w component row  
-Row N1 is the x-axis component row of the rotation matrix (local coordinate system)  
-Row N2 is the y-axis component row of the rotation matrix (local coordinate system)  
-Row N3 is the z-axis component row of the rotation matrix (local coordinate system)  
+And if we multiply S=[1,Sx,Sy,Sz] from the back of G,  
   
-Become.  
+$S'w = 1$  
+$S'x = M_{00}Sx + M_{01}Sy + M_{02}Sz + T_0$  
+$S'y = M_{10}Sx + M_{11}Sy + M_{12}Sz + T_1$  
+$S'z = M_{20}Sx + M_{21}Sy + M_{22}Sz + T_2$  
   
-13-2.Also, any homogeneous vector V or homogeneous matrix M can be standardized  
-by dividing the whole by V0 and M00, that is, by w (1 in 13-1).  
+This format is the same as the general mathematical convention format mentioned earlier,  
+so it is converted correctly without any major problems.  
+  
+Mij is the rotational transformation component.  
+Tk is the translational component.  
+Row N0 is the w component row.  
+Row N1 is the row for the x-axis component of the rotation matrix (local coordinate system).  
+Row N2 is the row for the y-axis component of the rotation matrix (local coordinate system).  
+Row N3 is the row for the z-axis component of the rotation matrix (local coordinate system).  
+  
+13-2. Any homogeneous vector S or homogeneous matrix G can be standardized  
+by dividing the whole by (S0 = Sw) and (G00 = Gw), that is, **by dividing by the "w element"** (1 in 13-1).  
   
 * **Basic property 14:**  
   * Rotation vector  
@@ -562,7 +604,7 @@ The rotation vector is the result of this, based on basic property 12.
 As mentioned in 12-2,  
 
 
-the inverse transformation of a rotation matrix is ??given by Rodrigues' formula, where m is a 3x3 matrix.  
+the inverse transformation of a rotation matrix is given by Rodrigues' formula, where m is a 3x3 matrix.  
   
   * 12-2.  
   
