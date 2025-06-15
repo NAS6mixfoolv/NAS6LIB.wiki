@@ -18,7 +18,7 @@ Related files will be updated in due course.
   
 ---
 
-# Wiki External Links  
+### Wiki External Links  
   
 * [NAS6LIB Repository](https://github.com/NAS6mixfoolv/NAS6LIB)  
   
@@ -31,7 +31,7 @@ Related files will be updated in due course.
   
 ---
   
-# Wiki Internal Links  
+### Wiki Internal Links  
   
   
 * [Release Notes](Release-Notes#release-notes)  
