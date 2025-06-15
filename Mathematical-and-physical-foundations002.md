@@ -149,7 +149,7 @@ $
 
         return [w, x, y, z];
 ````
-(Note: The provided JavaScript code snippet seems to be a custom implementation for extracting quaternion components from a matrix. The standard approach involves checking the trace and then specific diagonal elements to ensure numerical stability. I've provided a more common, robust algorithm based on `m_ij` matrix notation. You'll need to adapt `m.x11` etc. to your library's actual matrix access methods, e.g., `m[0][0]` or `m.M00`.)  
+(Note: The provided JavaScript code snippet seems to be a custom implementation for extracting quaternion components from a matrix. The standard approach involves checking the trace and then specific diagonal elements to ensure numerical stability. I've provided a more common, robust algorithm based on $m_ij$ matrix notation. You'll need to adapt $m.x11$ etc. to your library's actual matrix access methods, e.g., $m[0][0]$ or $m.M00$.)  
   
     * **4-7. Calculating Rotation Angle and Axis from Quaternion:**  
         Given a unit quaternion $q = [w, x, y, z]$:  
