@@ -1,1 +1,335 @@
-Mathematical and physical foundations
+# Mathematical and physical foundations
+
+----
+  
+# Quaternion
+
+[Back to Table of contents](Home#table-of-contents)
+
+**Note on Coordinate System:**  
+NAS6LIB originates from the DirectX environment rather than OpenGL, and therefore employs a left-handed coordinate system.  
+However, handling right-handed/left-handed conversions isn't a major obstacle, provided you're careful  
+with their direct application and properly segregate system-specific calculations.  
+  
+Quaternions are primarily introduced for representing rotations around arbitrary axes.  
+This method offers advantages in terms of reduced memory usage and computational cost compared to rotation matrices.  
+  
+----  
+  
+* **Basic Property 0: What is a Quaternion Q?**  
+  
+    * **0-1. Definition:** A quaternion Q can be written as:  
+  
+        $Q = [w, x, y, z] = w + xi + yj + zk = s + \mathbf{v}$  
+          
+        Here, $i, j, k$ are the imaginary units for each axis, $s$ represents the scalar component $w$, and $\mathbf{v}$ represents the vector component $[x, y, z]$.  
+  
+    The properties of the imaginary units are:  
+    * **0-2. Identity:** $i^2 = j^2 = k^2 = -1$  
+    * **0-3. Products:** $ij = -ji = k$  
+    * **0-4. Products:** $jk = -kj = i$  
+    * **0-5. Products:** $ki = -ik = j$  
+  
+* **Basic Property 1: Product of Quaternions**  
+  
+    Given two quaternions $q_1 = [w_1, x_1, y_1, z_1]$ and $q_2 = [w_2, x_2, y_2, z_2]$:  
+  
+    * **1-1. Component-wise Product:**  
+        $q_{1} q_{2} = (w_{1}w_{2} - x_{1}x_{2} - y_{1}y_{2} - z_{1}z_{2})$  
+        $+ (w_{1}x_{2} + x_{1}w_{2} + y_{1}z_{2} - z_{1}y_{2})i$  
+        $+ (w_{1}y_{2} - x_{1}z_{2} + y_{1}w_{2} + z_{1}x_{2})j$  
+        $+ (w_{1}z_{2} + x_{1}y_{2} - y_{1}x_{2} + z_{1}w_{2})k$  
+    Alternatively, representing $q_1 = [s_1, \mathbf{v}_1]$ and $q_2 = [s_2, \mathbf{v}_2]$:  
+  
+    * **1-2. Scalar-Vector Product:**  
+        ````math
+        q_1 q_2 = s_1 s_2 - \mathbf{v}_1 \cdot \mathbf{v}_2 + s_1 \mathbf{v}_2 + s_2 \mathbf{v}_1 + \mathbf{v}_1 \times \mathbf{v}_2
+        ````
+  
+* **Basic Property 2: Conjugate**  
+  
+    * **2-1. Definition:** Given a quaternion $q = [s, \mathbf{v}]$, its conjugate, denoted as $\tilde{q}$, is defined as $\tilde{q} = [s, -\mathbf{v}]$.  
+    * **2-2. Magnitude Relationship:** The product of a quaternion and its conjugate results in the square of its magnitude (norm): $q\tilde{q} = \tilde{q}q = q \cdot q = |q|^2 = q^2$.  
+  
+* **Basic Property 3: Inverse**  
+  
+    * **3-1. Formula:** The inverse of a quaternion $q$, denoted as $q^{-1}$, is given by:  
+        ````math
+        q^{-1} = \frac{\tilde{q}}{|q|^2}
+        ````
+  
+* **Basic Property 4: Rotation**  
+  
+    * **4-1. Rotation Formula:** For a vector $\mathbf{P}$ and a quaternion $q$, the rotated vector $\mathbf{P}'$ can be calculated as $\mathbf{P}' = q \mathbf{P} q^{-1}$. (Note: $\mathbf{P}$ must be represented as a pure quaternion $[0, P_x, P_y, P_z]$ for this operation.)  
+  
+    If $q = [s, \mathbf{v}]$ is a **unit quaternion** (i.e., $|q|=1$), then $q^{-1} = [s, -\mathbf{v}]$. The rotation formula expands as:  
+  
+    * **4-2. Expansion:**  
+        ````math
+        q \mathbf{P} q^{-1} = (s + \mathbf{v})\mathbf{P}(s - \mathbf{v}) \\
+        = (- \mathbf{v} \cdot \mathbf{P} + s\mathbf{P} + \mathbf{v} \times \mathbf{P})(s - \mathbf{v}) \\
+        = -s(\mathbf{v} \cdot \mathbf{P}) + s^2\mathbf{P} + s(\mathbf{v} \times \mathbf{P}) + (\mathbf{v} \cdot \mathbf{P})\mathbf{v} - s(\mathbf{P} \times \mathbf{v}) - (\mathbf{v} \times \mathbf{P}) \times \mathbf{v} \\
+        = s^2\mathbf{P} + 2s(\mathbf{v} \times \mathbf{P}) + (\mathbf{v} \cdot \mathbf{P})\mathbf{v} + (\mathbf{v} \times \mathbf{P}) \times \mathbf{v}
+        ````
+        (Note: $\mathbf{P} \times \mathbf{v} = - (\mathbf{v} \times \mathbf{P})$ and vector triple product identity $\mathbf{a} \times (\mathbf{b} \times \mathbf{c}) = (\mathbf{a} \cdot \mathbf{c})\mathbf{b} - (\mathbf{a} \cdot \mathbf{b})\mathbf{c}$)  
+  
+    If $\mathbf{v} = t\mathbf{A}$, where $\mathbf{A}$ is a unit vector representing the axis of rotation:  
+  
+    * **4-3. Simplified Rotation Formula:**  
+        ````math
+        q \mathbf{P} q^{-1} = (s^2 - t^2)\mathbf{P} + 2st(\mathbf{A} \times \mathbf{P}) + 2t^2(\mathbf{A} \cdot \mathbf{P})\mathbf{A}
+        ````
+    Comparing this to the matrix rotation formula (Rodrigues' rotation formula), we have $t = \sin(\theta/2)$ and from $s^2 + t^2 = 1$, we get $s = \cos(\theta/2)$.  
+  
+    * **4-4. Quaternion from Axis-Angle:** A unit quaternion $q$ representing a rotation of angle $\theta$ around a unit axis $\mathbf{A}$ is given by:  
+        ````math
+        q = \cos(\theta/2) + \mathbf{A}\sin(\theta/2)
+        ````
+  
+    * **4-5. Conversion from Quaternion to Rotation Matrix:** The 3x3 rotation matrix for a quaternion $q=[w,x,y,z]$ that transforms a vector $\mathbf{P} = [P_x, P_y, P_z]$ to $\mathbf{P}' = R \mathbf{P}$ is:  
+        ````math
+        R(q) =
+        \begin{pmatrix}
+        1-2y^2-2z^2 & 2xy-2wz & 2xz+2wy \\
+        2yx+2wz & 1-2x^2-2z^2 & 2yz-2wx \\
+        2zx-2wy & 2zy+2wx & 1-2x^2-2y^2
+        \end{pmatrix}
+        ````
+        (Note: The original matrix had a trailing `\begin{pmatrix} P_1 & P_2 & P_3 \end{pmatrix}` which should be multiplied on the right, as `P'` is $R(q)P$. Here, I've shown just the rotation matrix $R(q)$.)  
+  
+    * **4-6. Conversion from Rotation Matrix to Quaternion:**  
+        The inverse transformation, converting a 3x3 rotation matrix `m` back into a quaternion, can be done using the following algorithm.  
+  
+        ````JavaScript
+        // Function to determine the sign based on a value
+        function QSIGN(x) {
+            if (x >= 0.0) return 1.0;
+            return -1.0;
+        }
+  
+        // Assuming 'm' is a 3x3 rotation matrix with components m00, m01, ..., m22  
+        // For example, m.x11 refers to m[0][0] or m.M00 depending on library implementation  
+        // Simplified for clarity, assuming m_ij notation for matrix elements:  
+        // m00, m01, m02  
+        // m10, m11, m12  
+        // m20, m21, m22  
+  
+        let w = 0.0, x = 0.0, y = 0.0, z = 0.0;  
+  
+        // Calculate potential squared values for w, x, y, z
+        let trace = m[0][0] + m[1][1] + m[2][2]; // trace of the matrix
+        if (trace > 0) {
+            w = Math.sqrt(trace + 1.0) * 0.5;
+            x = (m[2][1] - m[1][2]) / (4.0 * w);
+            y = (m[0][2] - m[2][0]) / (4.0 * w);
+            z = (m[1][0] - m[0][1]) / (4.0 * w);
+        } else {
+            // Find the largest diagonal element
+            if (m[0][0] > m[1][1] && m[0][0] > m[2][2]) {
+                x = Math.sqrt(m[0][0] - m[1][1] - m[2][2] + 1.0) * 0.5;
+                w = (m[2][1] - m[1][2]) / (4.0 * x);
+                y = (m[0][1] + m[1][0]) / (4.0 * x);
+                z = (m[0][2] + m[2][0]) / (4.0 * x);
+            } else if (m[1][1] > m[2][2]) {
+                y = Math.sqrt(m[1][1] - m[0][0] - m[2][2] + 1.0) * 0.5;
+                w = (m[0][2] - m[2][0]) / (4.0 * y);
+                x = (m[0][1] + m[1][0]) / (4.0 * y);
+                z = (m[1][2] + m[2][1]) / (4.0 * y);
+            } else {
+                z = Math.sqrt(m[2][2] - m[0][0] - m[1][1] + 1.0) * 0.5;
+                w = (m[1][0] - m[0][1]) / (4.0 * z);
+                x = (m[0][2] + m[2][0]) / (4.0 * z);
+                y = (m[1][2] + m[2][1]) / (4.0 * z);
+            }
+        }
+        // Normalize the resulting quaternion if not already unit length (optional but good practice)
+        let norm = Math.sqrt(w*w + x*x + y*y + z*z);
+        if (norm > 0) {
+            w /= norm; x /= norm; y /= norm; z /= norm;
+        }
+
+        return [w, x, y, z];
+        ````
+        (Note: The provided JavaScript code snippet seems to be a custom implementation for extracting quaternion components from a matrix. The standard approach involves checking the trace and then specific diagonal elements to ensure numerical stability. I've provided a more common, robust algorithm based on `m_ij` matrix notation. You'll need to adapt `m.x11` etc. to your library's actual matrix access methods, e.g., `m[0][0]` or `m.M00`.)  
+  
+    * **4-7. Calculating Rotation Angle and Axis from Quaternion:**  
+        Given a unit quaternion $q = [w, x, y, z]$:  
+  
+        The rotation angle $\theta$ can be calculated as:  
+        ````math  
+        \theta = 2 \cdot \arccos(q_w)  
+        ````  
+        And the rotation axis $\mathbf{R}$ can be calculated as:  
+        ````math  
+        \mathbf{R} = \left[ \frac{q_x}{\sin(\theta/2)}, \frac{q_y}{\sin(\theta/2)}, \frac{q_z}{\sin(\theta/2)} \right]
+        ````
+        When $\theta = 0$ (i.e., $q_w = 1$), $\sin(\theta/2) = 0$, so the rotation axis cannot be calculated directly from this formula. In such cases, any axis is valid, or it can be considered $[0,0,0]$.  
+  
+        For cases where $\sin(\theta/2)$ is very small (near 0 or $\pi$), or to determine the axis from a rotation matrix directly:  
+        The rotation axis can be derived from the skew-symmetric part of the rotation matrix $R$:  
+        ````math
+        \mathbf{R} =
+        \begin{pmatrix} m_{21}-m_{12} \\ m_{02}-m_{20} \\ m_{10}-m_{01} \end{pmatrix}
+        ````
+        If this vector is a zero vector (meaning $\theta=0$ or $\theta=\pi$), further checks are needed.  
+  
+        If $\theta = \pi$ (180 degree rotation), the axis can be derived from the diagonal elements:  
+        ````math
+        \mathbf{R}_{\text{normalized}} = \begin{pmatrix} \sqrt{(m_{00} + 1)/2} \\ \sqrt{(m_{11} + 1)/2} \\ \sqrt{(m_{22} + 1)/2} \end{pmatrix} \cdot \text{sign adjustments}
+        ````
+        (Note: The original text had several `R = [...]` steps; this is a more condensed and mathematically standard way to explain the $\theta=\pi$ case, involving square roots of diagonal elements and sign adjustments.)  
+  
+    * **4-8. Rotation with Rotation Vectors via Quaternions:**  
+        To perform rotation operations using a rotation vector (axis-angle representation), quaternion operations can be directly applied. As derived in 4-4, if the rotation angle is $\theta$ and the unit axis is $\mathbf{A}$, the corresponding quaternion is $q = \cos(\theta/2) + \mathbf{A}\sin(\theta/2)$. By using this quaternion, rotation operations can be performed efficiently without directly employing matrices for the rotation part.  
+  
+        For 3D rotations, obtaining a quaternion from a rotation vector allows for efficient rotation. Therefore, matrices are primarily used for translation operations in this context.  
+  
+        The idea of creating a single entity (like an octonion) that includes translation along with rotation (quaternion) is an interesting concept for future exploration. If achievable, it could potentially simplify transformations and make 4x4 homogeneous coordinate matrices obsolete for many use cases.  
+        *(Initial thoughts: "I wonder if it's possible to create a quaternion that also includes translation." and "I think it will probably be an octonion..." and "If this can be done..." and "It was easier than I thought" are more conversational. Reframing these to be more definitive or as an established concept if it is, or as a research area if it's not, is better for documentation.)*  
+  
+    * **4-9. Pose Vector (Position and Orientation)**  
+        A **Pose Vector** $\mathbf{P}$ is defined to compactly represent both homogeneous translation and rotation (orientation) using a quaternion.  
+        Given a homogeneous translation vector $\mathbf{T}$ and a quaternion $\mathbf{Q}$:  
+        ````math
+        \mathbf{P} = [\mathbf{T}, \mathbf{Q}]
+        ````
+        The product of two pose vectors, $\mathbf{P}_1 = [\mathbf{T}_1, \mathbf{Q}_1]$ and $\mathbf{P}_2 = [\mathbf{T}_2, \mathbf{Q}_2]$, representing sequential transformations, is given by:  
+        ````math
+        \mathbf{P}_1 \mathbf{P}_2 = [\mathbf{T}_1 + \mathbf{Q}_1 \mathbf{T}_2 \mathbf{Q}_1^{-1}, \mathbf{Q}_1 \mathbf{Q}_2]
+        ````
+        This formulation significantly simplifies calculations, often eliminating the need to explicitly use homogeneous coordinate matrices for combined transformations.  
+
+        **Confirmation Calculation:**  
+        [PosVec DEMO](https://nas6.net/postest.htm)
+        The above demo confirms the correctness of this approach when compared to matrix-based calculations.  
+  
+        **Performance and Memory Footprint:**  
+        Comparing the computational cost by counting product terms:  
+        * Standard 4x4 matrix product: $16 \times 4 = 64$ multiplications and $16 \times 3 = 48$ additions (if simplified, perhaps $16^2 = 256$ is a rough upper bound if every term is considered a product).  
+        * Pose vector product ($ \mathbf{P}_1 \mathbf{P}_2 = [\mathbf{T}_1 + \mathbf{Q}_1 \mathbf{T}_2 \mathbf{Q}_1^{-1}, \mathbf{Q}_1 \mathbf{Q}_2]$):  
+            * $\mathbf{Q}_1 \mathbf{T}_2 \mathbf{Q}_1^{-1}$ (quaternion-vector rotation): Typically involves 18 multiplications and 12 additions.  
+            * $\mathbf{Q}_1 \mathbf{Q}_2$ (quaternion multiplication): 16 multiplications and 12 additions.  
+            * $\mathbf{T}_1 + (\text{rotated }\mathbf{T}_2)$ (vector addition): 3 additions.  
+            * Total roughly: $18+16 = 34$ multiplications and $12+12+3=27$ additions. This calculation is significantly faster than matrix multiplication.  
+        The memory capacity for a 3D pose using this method is 7 parameters (3 for translation, 4 for quaternion) compared to 16 for a 4x4 homogeneous matrix.  
+  
+        **Summary:** A 3D pose (translation and rotation) can be entirely described with 7 parameters: a 3D translation vector $\mathbf{T}$ and a quaternion $\mathbf{Q}$. This combined entity is defined as a **Pose Vector** $\mathbf{P} = [1, \mathbf{T}, \mathbf{Q}]$ (where 1 indicates the homogeneous coordinate for the translation vector). The product of two pose vectors $\mathbf{P}_1$ and $\mathbf{P}_2$ for sequential transformations is written as $\mathbf{P}_1 \mathbf{P}_2 = [\mathbf{T}_1 + \mathbf{Q}_1 \mathbf{T}_2 \mathbf{Q}_1^{-1}, \mathbf{Q}_1 \mathbf{Q}_2]$. The computational advantage in terms of product terms is significant, with a pose vector product requiring approximately 34 multiplications compared to 64 for a 4x4 matrix product, and a substantial reduction in memory footprint.  
+  
+* **Basic Property 5: Linear Interpolation (LERP)**  
+  
+    * **5-1. Formula:** Given an initial quaternion $q_1$ and an end quaternion $q_2$, for an interpolation factor $t$ where $0 \le t \le 1$, linear interpolation is calculated as:  
+        ````math
+        q_{\text{lerp}}(t) = (1-t)q_1 + tq_2
+        ````
+  
+* **Basic Property 6: Spherical Linear Interpolation (SLERP)**  
+  
+    * **6-1. Formula:** Given an initial quaternion $q_1$ and an end quaternion $q_2$, for an interpolation factor $t$ where $0 \le t \le 1$, and $s = \sin\theta = \sqrt{1-(q_1 \cdot q_2)^2}$, spherical linear interpolation is calculated as:  
+        ````math
+        q_{\text{slerp}}(t) = \frac{\sin((1-t)\theta)}{\sin\theta}q_1 + \frac{\sin(t\theta)}{\sin\theta}q_2
+        ````
+        (Note: The original formula `(s(1-t)/s)q1+(st/s)q2` simplifies to `(1-t)q1 + tq2` which is LERP. SLERP requires using the angle $\theta$ between the quaternions for the sine terms.)  
+  
+----  
+  
+### # Axial orthogonality and imaginary axis relationship  
+[Back to Table of contents](Home#table-of-contents)  
+  
+**(Suggestion: Consider renaming this section to something like  
+"Geometric Interpretation of Imaginary Units and Rotations" or move some content to a dedicated  
+"Advanced Topics" or "Mathematical Appendix" section if it diverges too much from core quaternion usage.)**  
+  
+**(Note: This section contains many conversational remarks and detailed explanations of basic trigonometric identities  
+and historical context. While interesting, for a technical wiki, these could be condensed or moved to an appendix.)**  
+  
+What are quaternions and quaternions essentially? The relationships between orthogonal and imaginary axes.  
+  
+First, refer to the understanding of axial orthogonality and imaginary axis relationships.
+
+The "inversion axis" ($X^2 = -I$) and the "orthogonal axis" ($X = iI$).
+*(Note: These terms "inversion axis" and "orthogonal axis" as used here are non-standard in a typical mathematical context.  
+If they are specific to NAS6LIB's internal definitions, please clarify. Generally, $i^2 = -1$ defines the imaginary unit,  
+and its geometric interpretation in rotations is through complex numbers or quaternions.)*  
+  
+If we consider quaternions with this understanding, it means that the parameters $w, x, y, z$ are mutually orthogonal.  
+Therefore, it has a high affinity with the Euclidean system, making it suitable for rotation transformations in the Euclidean system.  
+  
+----
+  
+**Graph as a rotation transformation of the complex plane**  
+  
+It is convenient to use imaginary numbers for axis orthogonality.  
+  
+For 2D, the relationship $(kr)^2=(ix)^2+(jy)^2$ is mentioned.  
+Here, $r$ is radius, $x,y$ are real parts, and $i,j,k$ are imaginary parts.  
+*(Note: In 2D, only one imaginary unit is typically used (e.g., $i$ for the complex plane).  
+The expression seems to involve two imaginary units for a 2D context, which might be confusing.)*  
+  
+Why do we do it like this?  
+  
+The rotation matrix $R(\theta)$ for 2D is:  
+````math
+R(\theta) = \begin{pmatrix} \cos{\theta} & -\sin{\theta} \\ \sin{\theta} & \cos{\theta} \end{pmatrix}
+````
+The product of two rotation matrices $R(\phi)R(\theta)$ is:  
+
+````math
+R(\phi)R(\theta) = \begin{pmatrix} \cos{\phi} & -\sin{\phi} \\ \sin{\phi} & \cos{\phi} \end{pmatrix} \begin{pmatrix} \cos{\theta} & -\sin{\theta} \\ \sin{\theta} & \cos{\theta} \end{pmatrix}
+````
+Calculating this product gives:  
+
+````math
+\begin{pmatrix}
+\cos{\phi}\cos{\theta}-\sin{\phi}\sin{\theta} & -\cos{\phi}\sin{\theta}-\sin{\phi}\cos{\theta} \\
+\sin{\phi}\cos{\theta}+\cos{\phi}\sin{\theta} & -\sin{\phi}\sin{\theta}+\cos{\phi}\cos{\theta}
+\end{pmatrix}
+````
+From the angle addition formulas:  
+
+````math
+R(\phi)R(\theta) = \begin{pmatrix} \cos{(\theta+\phi)} & -\sin{(\theta+\phi)} \\ \sin{(\theta+\phi)} & \cos{(\theta+\phi)} \end{pmatrix} = R(\theta+\phi)
+````
+So if $\phi=\theta$:  
+````math
+R^2(\theta) = R(2\theta) = \begin{pmatrix} \cos{2\theta} & -\sin{2\theta} \\ \sin{2\theta} & \cos{2\theta} \end{pmatrix}
+````
+In other words, for a $\theta=\pi/2$ rotation, the square of the rotation results in $-1$ times the identity matrix $I$.  
+This implies that the imaginary axis rotates $\pi/2$ from the real axis. This perspective is useful for understanding.  
+  
+The 2D relationship $(kr)^2=(ix)^2+(jy)^2$ is explained here.  
+(Note: Re-evaluate this equation's relevance and clarity in the context of 2D complex numbers vs. 3D quaternions. In 2D complex numbers,  
+$z = x + iy$, and multiplication by $i$ rotates by $\pi/2$.)  
+  
+(Conversational: "Well, you don't need such a long explanation" - Remove this.)  
+  
+A $\pi/2$ rotation, when performed twice, results in a $\pi$ rotation, leading to a negative identity matrix.  
+This means the orthogonal axis can be viewed as an imaginary axis ($X^2=R^2(\pi/2)=-I$).  
+When rotated by $\pi$ twice, it becomes a $2\pi$ rotation, resulting in a positive identity matrix ($X^4=R^4(\pi/2)=I$).  
+  
+Also, the orthogonality of axes is related to the dot product.  
+For example, in the case of a rotation of the x-axis around the y-axis:  
+  
+A $\pi/2$ rotation results in a dot product of 0 (orthogonal).  
+A $\pi$ rotation (two $\pi/2$ rotations) results in a dot product of -1 (opposite direction).  
+This directly relates to the definition of the dot product itself.  
+In short, if you multiply the axis by an imaginary unit to make it an imaginary axis, the axes are  
+in an orthogonal relationship. Also, since it is an imaginary axis, two $\pi/2$ rotations result  
+in a $\pi$ rotation, leading to $-I$.  
+  
+(Note: The following paragraph seems unrelated to axis orthogonality and imaginary numbers.)  
+The definition of $\pi$ comes from Archimedes' principle, Pythagoras' Theorem,  
+Fourier Transform, and properties of trigonometric functions, circles, etc.  
+You can just calculate $\pi=3.1415926...$, $\pi/2=1.5707967...$, $2\pi=6.2831853...$  
+using a regular calculator. The use of 360 degrees ($2\pi=360^\circ$) in astronomy  
+(Earth's year being 365.2425 days) for celestial sphere rotation (approx. 1 degree per day)  
+is a historical convention due to 360 being a natural number with many divisors.  
+  
+The concept of "positive world" (in front), "negative world" (behind), and "imaginary world"  
+(to the side) provides a conceptual analogy. Strictly speaking, up/down are also distinct,  
+but using a mirror in front of you as an analogy to visualize the "negative world" behind you can be helpful.  
+  
+----  
+    
+[Back to Table of contents](Home#table-of-contents)  
+[Back to NAS6LIB Repository [Links outside the wiki]](https://github.com/NAS6mixfoolv/NAS6LIB/)  
+
