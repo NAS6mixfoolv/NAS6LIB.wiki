@@ -16,11 +16,21 @@ Related files will be updated in due course.
   
 ### Table of contents  
 
+* [LICENCE [Links outside the wiki]](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/LICENCE)  
 * [README.md [Links outside the wiki]](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/README.md) : Introduction  
 * [ClassMethod.md [Links outside the wiki]](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/ClassMethod.md) : Class Method Reference  
 * [AddvancedReadMe.md [Links outside the wiki]](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/AddvancedReadMe.md) : In-depth information  
 * [DeepRelativityDiscussion.md [Links outside the wiki]](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/DeepRelativityDiscussion.md) : Deep Relativity Discussion  
 * [Zip Files Links [Links outside the wiki]](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/README.md#zip-files-links) : List of frequently updated Zip files  
+  
+---
+  
+[Links inside the wiki]  
+  
+* [Release Notes](Release-Notes#release-notes)  
+  * [NAS6LIB_2_1_1](Release-Notes#nas6lib_2_1_1)  
+  
+---
   
 [Links inside the wiki]  
   
