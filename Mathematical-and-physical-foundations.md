@@ -588,6 +588,7 @@ Row N1 is the row for the x-axis component of the rotation matrix (local coordin
 Row N2 is the row for the y-axis component of the rotation matrix (local coordinate system).  
 Row N3 is the row for the z-axis component of the rotation matrix (local coordinate system).  
   
+note:  
 Vector × matrix calculations are column-major calculations  
 Matrix × vector calculations are row-major calculations  
 The advantage of the row-major calculation format used by NAS6LIB  
