@@ -46,9 +46,9 @@ the homogeneous coordinates are not multiplied by a, but are written as
   direction cosine, direction cosine, normalized vector, are all almost the same  
   
   * 4-1.
-```math
+````math
 |\mathbf{V}| = \sqrt{V_0^2 + V_1^2 + \dots + V_{n-1}^2}
-```
+````
     
 The proof of this is that since length is the shortest distance between two points,  
 you can find the radius of a circle or sphere,  
@@ -58,9 +58,9 @@ Also, a vector with a norm of 1 is called a unit vector,
 and changing the norm of a vector to 1 is called normalizing it.  
 
   * 4-2.
-```math
+````math
 \mathbf{V}_{\text{norm}} = \frac{\mathbf{V}}{|\mathbf{V}|}
-```
+````
   
 * **Basic property 5:**  
   * 5-1.|P|≧0  
@@ -72,14 +72,14 @@ and changing the norm of a vector to 1 is called normalizing it.
   * Vector dot product, dot, scalar product  
   
   *6.1
-```math
+````math
 \mathbf{P} \cdot \mathbf{Q} = \sum_{i=0}^{n-1} P_i Q_i = P_0 Q_0 + P_1 Q_1 + \dots + P_{n-1} Q_{n-1} = PQ
-```  
+````  
   
   * 6-2.If the angle is θ, then 
-```math
+````math
 \mathbf{P} \cdot \mathbf{Q} = |\mathbf{P}||\mathbf{Q}|\cos\theta
-```
+````
   
 This can be found from the law of cosines.  
   
@@ -107,20 +107,20 @@ Projection
 When projecting vector P onto axis Q, from the diagram  
   
   * 8-1.
-```math
+````math
 \mathbf{P}_{\text{proj}(\mathbf{Q})} = |\mathbf{P}|\cos\theta = \frac{(\mathbf{P} \cdot \mathbf{Q})\mathbf{Q}}{|\mathbf{Q}|^2}
-```
+````
   
 The vertical component is (represented by prep)  
   
   * 8-2.
-```math
+````math
 \mathbf{P}_{\text{perp}(\mathbf{Q})} = \mathbf{P} - \mathbf{P}_{\text{proj}(\mathbf{Q})} = \mathbf{P} - \frac{(\mathbf{P} \cdot \mathbf{Q})\mathbf{Q}}{|\mathbf{Q}|^2}
-```
+````
   
   * 8-3. In summary, the three-dimensional transformation matrix for projection is  
   
-```math
+````math
 \mathbf{P}_{\text{proj}(\mathbf{Q})} = \frac{1}{|\mathbf{Q}|^2}
 \begin{pmatrix}
 Q_0^2 & Q_0 Q_1 & Q_0 Q_2 \\
@@ -128,15 +128,15 @@ Q_1 Q_0 & Q_1^2 & Q_1 Q_2 \\
 Q_2 Q_0 & Q_2 Q_1 & Q_2^2
 \end{pmatrix}
 \begin{pmatrix} P_0 \\ P_1 \\ P_2 \end{pmatrix}
-```
+````
     
 * **Basic properties 9:**  
   * Vector cross product, cross, vector product  
   
   * 9-1. In the case of three dimensions, 
-```math
+````math
 \mathbf{P} \times \mathbf{Q} = [P_1 Q_2 - P_2 Q_1, P_2 Q_0 - P_0 Q_2, P_0 Q_1 - P_1 Q_0]
-```
+````
   
 The cross product is a vector that is perpendicular to the two vectors being multiplied.  
   
@@ -144,7 +144,7 @@ Therefore, it is used to calculate normal vectors, etc.
 
   * 9-2. In summary, the three-dimensional transformation matrix of the cross product is  
   
-```math
+````math
 \mathbf{P} \times \mathbf{Q} =
 \begin{pmatrix}
 0 & -P_2 & P_1 \\
@@ -152,7 +152,7 @@ P_2 & 0 & -P_0 \\
 -P_1 & P_0 & 0
 \end{pmatrix}
 \begin{pmatrix} Q_0 \\ Q_1 \\ Q_2 \end{pmatrix}
-```
+````
   
   * 9-3. For any three-dimensional vectors P and Q, (P×Q)・P=0 and (P×Q)・Q=0 hold.  
   
@@ -160,9 +160,9 @@ This is because the cross product returns vectors that are perpendicular to each
 and the perpendicular inner product is 0.  
   
   * 9-4.
-```math
+````math
 |\mathbf{P} \times \mathbf{Q}| = |\mathbf{P}||\mathbf{Q}|\sin\theta
-```
+````
   
 This can be found from 6-2. by squaring |P×Q|.  
   
@@ -200,14 +200,14 @@ in their straightforward application and keep system-specific calculations prope
   * 11-2.(aP)×Q=a(P×Q)  
   * 11-3.P×(Q+R)=P×Q+P×R  
   * 11-4.
-```math
+````math
 \mathbf{P} \times \mathbf{P} = \mathbf{0} \leftrightarrow [0, 0, 0]
-```  
+````  
   * 11-5.(P×Q)・R=(R×P)・Q=(Q×R)・P  
   * 11-6.
-```math
+````math
 \mathbf{P} \times (\mathbf{Q} \times \mathbf{P}) = (\mathbf{P} \cdot \mathbf{P})\mathbf{Q} - (\mathbf{P} \cdot \mathbf{Q})\mathbf{P} = |\mathbf{P}|^2 \mathbf{Q} - (\mathbf{P} \cdot \mathbf{Q})\mathbf{P}
-```
+````
     
 * **Basic property 12:**  
   * Direction cosine, direction cosine, normalized vector  
@@ -215,14 +215,14 @@ in their straightforward application and keep system-specific calculations prope
 When the angles between the x, y, and z unit vectors and vector P in three dimensions are αβγ, respectively  
   
   * 12-1.
-```math
+````math
 \mathbf{P}_{\text{dircos}} = \left[ |\mathbf{P}|\cos\alpha, |\mathbf{P}|\cos\beta, |\mathbf{P}|\cos\gamma \right] = \left[ \frac{P_0}{|\mathbf{P}|}, \frac{P_1}{|\mathbf{P}|}, \frac{P_2}{|\mathbf{P}|} \right]
-```
+````
   
 This holds the directional information of the vector,  
 and multiplying it by the length or size will restore the actual original vector.  
   
----  
+----  
   
 # Matrix  
 [Back to Table of contents](Home#table-of-contents)  
@@ -238,7 +238,7 @@ in their straightforward application and keep system-specific calculations prope
   * 0-1.An i x j matrix M is composed of elements denoted as M_ij,  
     where i represents the row index and j represents the column index.  
   
-```math
+````math
 
 M = 
 \begin{pmatrix}
@@ -249,7 +249,7 @@ M_{(i-1)0} & M_{(i-1)1} & \cdots & M_{(i-1)(j-1)}
 \end{pmatrix}
 
 
-```
+````
 The matrix i=j is called a square matrix, the component i=j is called the diagonal component,  
 and a square matrix with all components except the diagonal component being 0 is called a diagonal matrix.  
   
@@ -257,7 +257,7 @@ and a square matrix with all components except the diagonal component being 0 is
 and columns are swapped. Each element M_ij in the original matrix becomes M_ji in the transposed matrix.  
 The standard notation for A $M_{\text{trans()}}$ is M^T
   
-```math
+````math
 
 M_{\text{trans()}} = 
 \begin{pmatrix}
@@ -267,14 +267,14 @@ M_{01} & M_{11} & \cdots & M_{(i-1)1} \\
 M_{0(i-1)} & M_{1(i-1)} & \cdots & M_{(i-1)(i-1)}
 \end{pmatrix}
 
-```
+````
   
 * **Basic property 1:**  
   * Multiply a matrix by a scalar (real number)  
   
   * 1-1.  
   
-```math
+````math
 
 aM = 
 \begin{pmatrix}
@@ -284,14 +284,14 @@ aM_{10} & aM_{11} & \cdots & aM_{1(j-1)} \\
 aM_{(i-1)0} & aM_{(i-1)1} & \cdots & aM_{(i-1)(j-1)}
 \end{pmatrix}
 
-```
+````
   
 For homogeneous matrices (as described later), the homogeneous coordinate (often M_00 or the last row/column)  
 is typically not scaled by 'a' during scalar multiplication, maintaining its value for proper homogeneous transformations.  
   
 1-2.  
   
-```math
+````math
 
 aM = 
 \begin{pmatrix}
@@ -301,7 +301,7 @@ M_{10} & aM_{11} & \cdots & aM_{1(j-1)} \\
 M_{(i-1)0} & aM_{(i-1)1} & \cdots & aM_{(i-1)(j-1)}
 \end{pmatrix}
 
-```
+````
   
 Assuming that.  
   
@@ -310,7 +310,7 @@ Assuming that.
   
   * 2-1.  
   
-```math
+````math
 
 M \pm N = 
 \begin{pmatrix}
@@ -320,7 +320,7 @@ M_{10} \pm N_{10} & M_{11} \pm N_{11} & \cdots & M_{1(j-1)} \pm N_{1(j-1)} \\
 M_{(i-1)0} \pm N_{(i-1)0} & M_{(i-1)1} \pm N_{(i-1)1} & \cdots & M_{(i-1)(j-1)} \pm N_{(i-1)(j-1)}
 \end{pmatrix}
 
-```
+````
   
 * **Basic property 3:**  
   * Multiplication of matrices  
@@ -329,13 +329,13 @@ in M (m) equals the number of rows in N (m).
 The element at the i-th row and j-th column of the product MN is calculated as:  
   
   * 3-1.
-```math
+````math
 MN_{ij} = \sum_{k=0}^{m-1} M_{ik} N_{kj}  
-```
+````
   
   * 3-2. The identity matrix I is a square matrix for which MI=IM=M holds, and it is  
   
-```math
+````math
 
 I = 
 \begin{pmatrix}
@@ -346,7 +346,7 @@ I =
 \end{pmatrix}
 
 
-```
+````
   
 * **Basic property 4:**  
   * For any scalars a, b and any matrices M, N, O  
@@ -368,7 +368,7 @@ x-y+z=-5
 2x+y-3z=19  
 3x+2y-z=16  
 
-```math
+````math
 
 \begin{pmatrix}
 1 & -1 & 1 \\
@@ -379,18 +379,18 @@ x-y+z=-5
  = 
 \begin{pmatrix} -5 \\ 19 \\ 16 \end{pmatrix}
 
-```
+````
   
 If you google **"matrix simultaneous equation solution"**, you can solve it as  
 Specific solutions include using the inverse matrix and Gaussian elimination.  
   
-```math
+````math
 
 \begin{pmatrix} x \\ y \\ z \end{pmatrix}
  = 
 \begin{pmatrix} 2 \\ 3 \\ -4 \end{pmatrix}
 
-```
+````
   
 * **Basic property 6:**  
   * Inverse matrix  
@@ -441,7 +441,7 @@ It is as follows.
  
   * 11-1.  
   
-```math
+````math
   
 P' = 
 \begin{pmatrix}
@@ -452,7 +452,7 @@ a & 0 & \cdots & 0 \\
 \end{pmatrix}
 \begin{pmatrix} P_0 \\ P_1 \\ P_2 \end{pmatrix}
 
-```
+````
   
 * **Basic property 12:**  
   * Rotation transformation around an arbitrary axis  
@@ -475,7 +475,7 @@ From the above, the rotation transformation around any axis is
   * 12-1.  
 When s=sinθ, c=cosθ, c1=1-c,  
   
-```math
+````math
   
 P_{\text{rot}}(A, \theta) = 
 \begin{pmatrix}
@@ -485,14 +485,14 @@ A_{2}A_{0}c1-A_{1}s & A_{2}A_{1}c1+A_{0}s & c+A_{2}^2c1
 \end{pmatrix}
 \begin{pmatrix} P_0 \\ P_1 \\ P_2 \end{pmatrix}
 
-```
+````
   
 This is also the same as the transformation when the norm of |R| is 1 in the rotation vector RV[θ,R0,R1,R2].  
 This inverse transformation is done by Rodrigues' formula, where m is a 3x3 matrix.  
   
 12-2.  
 
-```JavaScript
+````JavaScript
 
 tr = m.trace()
 if(tr < -1.0) {
@@ -500,14 +500,14 @@ if(tr < -1.0) {
   tr = m.trace()
 }
 
-```
-```math
+````
+````math
 \theta = \arccos{((tr - 1) / 2)}
-```  
-```math
+````  
+````math
 R = 
 \begin{pmatrix} m_{21}-m_{12} \\ m_{02}-m_{20} \\ m_{10}-m_{01} \end{pmatrix}  
-```
+````
   
 * **Basic property 13:**  
   * Homogeneous coordinates  
@@ -522,7 +522,7 @@ the homogeneous coordinate transformation N is given by
   
 Because we want to transform in the format P'=MP+T  
   
-```math
+````math
   
 N = 
 \begin{pmatrix}
@@ -532,7 +532,7 @@ T_1 & M_{10} & M_{11} & M_{12} \\
 T_2 & M_{20} & M_{21} & M_{22} 
 \end{pmatrix}
 
-```
+````
   
 Mij is the rotation transformation component  
 Tk is the translation component  
@@ -563,7 +563,7 @@ the inverse transformation of a rotation matrix is ??given by Rodrigues' formula
   
   * 12-2.  
   
-```JavaScript
+````JavaScript
 
 tr = m.trace()
 if(tr < -1.0) {
@@ -571,14 +571,14 @@ if(tr < -1.0) {
   tr = m.trace()
 }
 
-```
-```math
+````
+````math
 \theta = \arccos{((tr - 1) / 2)}
-```  
-```math
+````  
+````math
 R = 
 \begin{pmatrix} m_{21}-m_{12} \\ m_{02}-m_{20} \\ m_{10}-m_{01} \end{pmatrix}  
-```
+````
 
 If R results in a zero vector (indicating a rotation angle of 0 or π radians, or multiple axes for 180-degree rotation),  
 the rotation vector alone may not uniquely determine the axis. In such cases, converting the rotation matrix to  
@@ -589,7 +589,7 @@ The following is how to convert a rotation vector to a rotation matrix
 12-1.  
 When s=sinθ,c=cosθ,c1=1-c  
 
-```math
+````math
   
 P_{\text{rot}}(A, \theta) = 
 \begin{pmatrix}
@@ -599,9 +599,9 @@ A_{2}A_{0}c1-A_{1}s & A_{2}A_{1}c1+A_{0}s & c+A_{2}^2c1
 \end{pmatrix}
 \begin{pmatrix} P_0 \\ P_1 \\ P_2 \end{pmatrix}
 
-```
+````
   
----
+----
 
 # Quaternion
 
@@ -615,7 +615,7 @@ with their direct application and properly segregate system-specific calculation
 Quaternions are primarily introduced for representing rotations around arbitrary axes.  
 This method offers advantages in terms of reduced memory usage and computational cost compared to rotation matrices.  
   
----  
+----  
   
 * **Basic Property 0: What is a Quaternion Q?**  
   
@@ -643,9 +643,9 @@ This method offers advantages in terms of reduced memory usage and computational
     Alternatively, representing $q_1 = [s_1, \mathbf{v}_1]$ and $q_2 = [s_2, \mathbf{v}_2]$:  
   
     * **1-2. Scalar-Vector Product:**  
-        ```math
+        ````math
         q_1 q_2 = s_1 s_2 - \mathbf{v}_1 \cdot \mathbf{v}_2 + s_1 \mathbf{v}_2 + s_2 \mathbf{v}_1 + \mathbf{v}_1 \times \mathbf{v}_2
-        ```
+        ````
   
 * **Basic Property 2: Conjugate**  
   
@@ -655,9 +655,9 @@ This method offers advantages in terms of reduced memory usage and computational
 * **Basic Property 3: Inverse**  
   
     * **3-1. Formula:** The inverse of a quaternion $q$, denoted as $q^{-1}$, is given by:  
-        ```math
+        ````math
         q^{-1} = \frac{\tilde{q}}{|q|^2}
-        ```
+        ````
   
 * **Basic Property 4: Rotation**  
   
@@ -666,42 +666,42 @@ This method offers advantages in terms of reduced memory usage and computational
     If $q = [s, \mathbf{v}]$ is a **unit quaternion** (i.e., $|q|=1$), then $q^{-1} = [s, -\mathbf{v}]$. The rotation formula expands as:  
   
     * **4-2. Expansion:**  
-        ```math
+        ````math
         q \mathbf{P} q^{-1} = (s + \mathbf{v})\mathbf{P}(s - \mathbf{v}) \\
         = (- \mathbf{v} \cdot \mathbf{P} + s\mathbf{P} + \mathbf{v} \times \mathbf{P})(s - \mathbf{v}) \\
         = -s(\mathbf{v} \cdot \mathbf{P}) + s^2\mathbf{P} + s(\mathbf{v} \times \mathbf{P}) + (\mathbf{v} \cdot \mathbf{P})\mathbf{v} - s(\mathbf{P} \times \mathbf{v}) - (\mathbf{v} \times \mathbf{P}) \times \mathbf{v} \\
         = s^2\mathbf{P} + 2s(\mathbf{v} \times \mathbf{P}) + (\mathbf{v} \cdot \mathbf{P})\mathbf{v} + (\mathbf{v} \times \mathbf{P}) \times \mathbf{v}
-        ```
+        ````
         (Note: $\mathbf{P} \times \mathbf{v} = - (\mathbf{v} \times \mathbf{P})$ and vector triple product identity $\mathbf{a} \times (\mathbf{b} \times \mathbf{c}) = (\mathbf{a} \cdot \mathbf{c})\mathbf{b} - (\mathbf{a} \cdot \mathbf{b})\mathbf{c}$)  
   
     If $\mathbf{v} = t\mathbf{A}$, where $\mathbf{A}$ is a unit vector representing the axis of rotation:  
   
     * **4-3. Simplified Rotation Formula:**  
-        ```math
+        ````math
         q \mathbf{P} q^{-1} = (s^2 - t^2)\mathbf{P} + 2st(\mathbf{A} \times \mathbf{P}) + 2t^2(\mathbf{A} \cdot \mathbf{P})\mathbf{A}
-        ```
+        ````
     Comparing this to the matrix rotation formula (Rodrigues' rotation formula), we have $t = \sin(\theta/2)$ and from $s^2 + t^2 = 1$, we get $s = \cos(\theta/2)$.  
   
     * **4-4. Quaternion from Axis-Angle:** A unit quaternion $q$ representing a rotation of angle $\theta$ around a unit axis $\mathbf{A}$ is given by:  
-        ```math
+        ````math
         q = \cos(\theta/2) + \mathbf{A}\sin(\theta/2)
-        ```
+        ````
   
     * **4-5. Conversion from Quaternion to Rotation Matrix:** The 3x3 rotation matrix for a quaternion $q=[w,x,y,z]$ that transforms a vector $\mathbf{P} = [P_x, P_y, P_z]$ to $\mathbf{P}' = R \mathbf{P}$ is:  
-        ```math
+        ````math
         R(q) =
         \begin{pmatrix}
         1-2y^2-2z^2 & 2xy-2wz & 2xz+2wy \\
         2yx+2wz & 1-2x^2-2z^2 & 2yz-2wx \\
         2zx-2wy & 2zy+2wx & 1-2x^2-2y^2
         \end{pmatrix}
-        ```
+        ````
         (Note: The original matrix had a trailing `\begin{pmatrix} P_1 & P_2 & P_3 \end{pmatrix}` which should be multiplied on the right, as `P'` is $R(q)P$. Here, I've shown just the rotation matrix $R(q)$.)  
   
     * **4-6. Conversion from Rotation Matrix to Quaternion:**  
         The inverse transformation, converting a 3x3 rotation matrix `m` back into a quaternion, can be done using the following algorithm.  
   
-        ```JavaScript
+        ````JavaScript
         // Function to determine the sign based on a value
         function QSIGN(x) {
             if (x >= 0.0) return 1.0;
@@ -750,34 +750,34 @@ This method offers advantages in terms of reduced memory usage and computational
         }
 
         return [w, x, y, z];
-        ```
+        ````
         (Note: The provided JavaScript code snippet seems to be a custom implementation for extracting quaternion components from a matrix. The standard approach involves checking the trace and then specific diagonal elements to ensure numerical stability. I've provided a more common, robust algorithm based on `m_ij` matrix notation. You'll need to adapt `m.x11` etc. to your library's actual matrix access methods, e.g., `m[0][0]` or `m.M00`.)  
   
     * **4-7. Calculating Rotation Angle and Axis from Quaternion:**  
         Given a unit quaternion $q = [w, x, y, z]$:  
   
         The rotation angle $\theta$ can be calculated as:  
-        ```math  
+        ````math  
         \theta = 2 \cdot \arccos(q_w)  
-        ```  
+        ````  
         And the rotation axis $\mathbf{R}$ can be calculated as:  
-        ```math  
+        ````math  
         \mathbf{R} = \left[ \frac{q_x}{\sin(\theta/2)}, \frac{q_y}{\sin(\theta/2)}, \frac{q_z}{\sin(\theta/2)} \right]
-        ```
+        ````
         When $\theta = 0$ (i.e., $q_w = 1$), $\sin(\theta/2) = 0$, so the rotation axis cannot be calculated directly from this formula. In such cases, any axis is valid, or it can be considered $[0,0,0]$.  
   
         For cases where $\sin(\theta/2)$ is very small (near 0 or $\pi$), or to determine the axis from a rotation matrix directly:  
         The rotation axis can be derived from the skew-symmetric part of the rotation matrix $R$:  
-        ```math
+        ````math
         \mathbf{R} =
         \begin{pmatrix} m_{21}-m_{12} \\ m_{02}-m_{20} \\ m_{10}-m_{01} \end{pmatrix}
-        ```
+        ````
         If this vector is a zero vector (meaning $\theta=0$ or $\theta=\pi$), further checks are needed.  
   
         If $\theta = \pi$ (180 degree rotation), the axis can be derived from the diagonal elements:  
-        ```math
+        ````math
         \mathbf{R}_{\text{normalized}} = \begin{pmatrix} \sqrt{(m_{00} + 1)/2} \\ \sqrt{(m_{11} + 1)/2} \\ \sqrt{(m_{22} + 1)/2} \end{pmatrix} \cdot \text{sign adjustments}
-        ```
+        ````
         (Note: The original text had several `R = [...]` steps; this is a more condensed and mathematically standard way to explain the $\theta=\pi$ case, involving square roots of diagonal elements and sign adjustments.)  
   
     * **4-8. Rotation with Rotation Vectors via Quaternions:**  
@@ -791,13 +791,13 @@ This method offers advantages in terms of reduced memory usage and computational
     * **4-9. Pose Vector (Position and Orientation)**  
         A **Pose Vector** $\mathbf{P}$ is defined to compactly represent both homogeneous translation and rotation (orientation) using a quaternion.  
         Given a homogeneous translation vector $\mathbf{T}$ and a quaternion $\mathbf{Q}$:  
-        ```math
+        ````math
         \mathbf{P} = [\mathbf{T}, \mathbf{Q}]
-        ```
+        ````
         The product of two pose vectors, $\mathbf{P}_1 = [\mathbf{T}_1, \mathbf{Q}_1]$ and $\mathbf{P}_2 = [\mathbf{T}_2, \mathbf{Q}_2]$, representing sequential transformations, is given by:  
-        ```math
+        ````math
         \mathbf{P}_1 \mathbf{P}_2 = [\mathbf{T}_1 + \mathbf{Q}_1 \mathbf{T}_2 \mathbf{Q}_1^{-1}, \mathbf{Q}_1 \mathbf{Q}_2]
-        ```
+        ````
         This formulation significantly simplifies calculations, often eliminating the need to explicitly use homogeneous coordinate matrices for combined transformations.  
 
         **Confirmation Calculation:**  
@@ -819,19 +819,19 @@ This method offers advantages in terms of reduced memory usage and computational
 * **Basic Property 5: Linear Interpolation (LERP)**  
   
     * **5-1. Formula:** Given an initial quaternion $q_1$ and an end quaternion $q_2$, for an interpolation factor $t$ where $0 \le t \le 1$, linear interpolation is calculated as:  
-        ```math
+        ````math
         q_{\text{lerp}}(t) = (1-t)q_1 + tq_2
-        ```
+        ````
   
 * **Basic Property 6: Spherical Linear Interpolation (SLERP)**  
   
     * **6-1. Formula:** Given an initial quaternion $q_1$ and an end quaternion $q_2$, for an interpolation factor $t$ where $0 \le t \le 1$, and $s = \sin\theta = \sqrt{1-(q_1 \cdot q_2)^2}$, spherical linear interpolation is calculated as:  
-        ```math
+        ````math
         q_{\text{slerp}}(t) = \frac{\sin((1-t)\theta)}{\sin\theta}q_1 + \frac{\sin(t\theta)}{\sin\theta}q_2
-        ```
+        ````
         (Note: The original formula `(s(1-t)/s)q1+(st/s)q2` simplifies to `(1-t)q1 + tq2` which is LERP. SLERP requires using the angle $\theta$ between the quaternions for the sine terms.)  
   
----  
+----  
   
 ### # Axial orthogonality and imaginary axis relationship  
 [Back to Table of contents](Home#table-of-contents)  
@@ -855,7 +855,7 @@ and its geometric interpretation in rotations is through complex numbers or quat
 If we consider quaternions with this understanding, it means that the parameters $w, x, y, z$ are mutually orthogonal.  
 Therefore, it has a high affinity with the Euclidean system, making it suitable for rotation transformations in the Euclidean system.  
   
----
+----
   
 **Graph as a rotation transformation of the complex plane**  
   
@@ -869,31 +869,31 @@ The expression seems to involve two imaginary units for a 2D context, which migh
 Why do we do it like this?  
   
 The rotation matrix $R(\theta)$ for 2D is:  
-```math
+````math
 R(\theta) = \begin{pmatrix} \cos{\theta} & -\sin{\theta} \\ \sin{\theta} & \cos{\theta} \end{pmatrix}
-```
+````
 The product of two rotation matrices $R(\phi)R(\theta)$ is:  
 
-```math
+````math
 R(\phi)R(\theta) = \begin{pmatrix} \cos{\phi} & -\sin{\phi} \\ \sin{\phi} & \cos{\phi} \end{pmatrix} \begin{pmatrix} \cos{\theta} & -\sin{\theta} \\ \sin{\theta} & \cos{\theta} \end{pmatrix}
-```
+````
 Calculating this product gives:  
 
-```math
+````math
 \begin{pmatrix}
 \cos{\phi}\cos{\theta}-\sin{\phi}\sin{\theta} & -\cos{\phi}\sin{\theta}-\sin{\phi}\cos{\theta} \\
 \sin{\phi}\cos{\theta}+\cos{\phi}\sin{\theta} & -\sin{\phi}\sin{\theta}+\cos{\phi}\cos{\theta}
 \end{pmatrix}
-```
+````
 From the angle addition formulas:  
 
-```math
+````math
 R(\phi)R(\theta) = \begin{pmatrix} \cos{(\theta+\phi)} & -\sin{(\theta+\phi)} \\ \sin{(\theta+\phi)} & \cos{(\theta+\phi)} \end{pmatrix} = R(\theta+\phi)
-```
+````
 So if $\phi=\theta$:  
-```math
+````math
 R^2(\theta) = R(2\theta) = \begin{pmatrix} \cos{2\theta} & -\sin{2\theta} \\ \sin{2\theta} & \cos{2\theta} \end{pmatrix}
-```
+````
 In other words, for a $\theta=\pi/2$ rotation, the square of the rotation results in $-1$ times the identity matrix $I$.  
 This implies that the imaginary axis rotates $\pi/2$ from the real axis. This perspective is useful for understanding.  
   
@@ -929,7 +929,8 @@ The concept of "positive world" (in front), "negative world" (behind), and "imag
 (to the side) provides a conceptual analogy. Strictly speaking, up/down are also distinct,  
 but using a mirror in front of you as an analogy to visualize the "negative world" behind you can be helpful.  
   
----  
+----  
     
 [Back to Table of contents](Home#table-of-contents)  
 [Back to NAS6LIB Repository [Links outside the wiki]](https://github.com/NAS6mixfoolv/NAS6LIB/)  
+
