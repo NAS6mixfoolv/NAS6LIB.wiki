@@ -880,9 +880,9 @@ It can be used for rotation transformations in the Euclidean system
   
 What are quaternions and quaternions essentially? The relationships between orthogonal and imaginary axes.  
   
-First, refer to the understanding of axial orthogonality and imaginary axis relationships.
-
-The "inversion axis" ($X^2 = -I$) and the "orthogonal axis" ($X = iI$).
+First, refer to the understanding of axial orthogonality and imaginary axis relationships.  
+  
+The "inversion axis" ($X^2 = -I$) and the "orthogonal axis" ($X = iI$).  
 *(Note: These terms "inversion axis" and "orthogonal axis" as used here are non-standard in a typical mathematical context.  
 If they are specific to NAS6LIB's internal definitions, please clarify. Generally, $i^2 = -1$ defines the imaginary unit,  
 and its geometric interpretation in rotations is through complex numbers or quaternions.)*  
@@ -908,12 +908,12 @@ The rotation matrix $R(\theta)$ for 2D is:
 R(\theta) = \begin{pmatrix} \cos{\theta} & -\sin{\theta} \\ \sin{\theta} & \cos{\theta} \end{pmatrix}
 ````
 The product of two rotation matrices $R(\phi)R(\theta)$ is:  
-
+  
 ````math
 R(\phi)R(\theta) = \begin{pmatrix} \cos{\phi} & -\sin{\phi} \\ \sin{\phi} & \cos{\phi} \end{pmatrix} \begin{pmatrix} \cos{\theta} & -\sin{\theta} \\ \sin{\theta} & \cos{\theta} \end{pmatrix}
 ````
 Calculating this product gives:  
-
+  
 ````math
 \begin{pmatrix}
 \cos{\phi}\cos{\theta}-\sin{\phi}\sin{\theta} & -\cos{\phi}\sin{\theta}-\sin{\phi}\cos{\theta} \\
@@ -921,11 +921,12 @@ Calculating this product gives:
 \end{pmatrix}
 ````
 From the angle addition formulas:  
-
+  
 ````math
 R(\phi)R(\theta) = \begin{pmatrix} \cos{(\theta+\phi)} & -\sin{(\theta+\phi)} \\ \sin{(\theta+\phi)} & \cos{(\theta+\phi)} \end{pmatrix} = R(\theta+\phi)
 ````
 So if $\phi=\theta$:  
+  
 ````math
 R^2(\theta) = R(2\theta) = \begin{pmatrix} \cos{2\theta} & -\sin{2\theta} \\ \sin{2\theta} & \cos{2\theta} \end{pmatrix}
 ````
@@ -950,8 +951,8 @@ In short, if you multiply the axis by an imaginary unit to make it an imaginary 
 in an orthogonal relationship. Also, since it is an imaginary axis, two $\pi/2$ rotations result  
 in a $\pi$ rotation, leading to $-I$.  
   
-** * Digression**
-
+** * Digression**  
+  
 The definition of $\pi$ comes from Archimedes' principle, Pythagoras' Theorem,  
 Fourier Transform, and properties of trigonometric functions, circles, etc.  
 You can just calculate $\pi=3.1415926...$, $\pi/2=1.5707967...$, $2\pi=6.2831853...$  
