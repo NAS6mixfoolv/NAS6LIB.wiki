@@ -1013,7 +1013,7 @@ Therefore
 ````
 and the magnitude of the cross product is  
 ````math
-\| \mathbf{P} \times \mathbf{Q} \| = \| \mathbf{P} \| \| \mathbf{q} \| \sin{\alpha}
+\| \mathbf{P} \times \mathbf{Q} \| = \| \mathbf{P} \| \| \mathbf{Q} \| \sin{\alpha}
 ````
 Therefore, the cross product of a vector returns the normal of the plane in the left-handed or right-handed system.  
   
