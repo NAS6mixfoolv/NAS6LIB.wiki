@@ -595,6 +595,9 @@ is that each axis of the local rotation transformation can be extracted straight
 The translation components in this case are arranged in columns  
 But by multiplying them with a homogeneous zero vector, 　
 they can also be extracted straightforwardly  
+In this case, the row-major notation for the formula is mainly N6LMatrix.Mul(N6LVector),  
+but it is also possible to write it as column-major notation  
+N6LVector.Mul(N6LMatrix) depending on the situation.  
   
 13-2. Any homogeneous vector S or homogeneous matrix G can be standardized  
 by dividing the whole by (S0 = Sw) and (G00 = Gw), that is, **by dividing by the "w element"** (1 in 13-1).  
