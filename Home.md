@@ -58,7 +58,7 @@ Related files will be updated in due course.
     * [Time Management with N6LTimerMan](Basic-Tutorials#-time-management-with-n6ltimerman)  
       * [Building the main thread](Basic-Tutorials#building-the-main-thread) : Mastering how to create the main thread is paramount.  
       * [N6LTimerMan makes it easy to implement multi-threading in Javascript](Basic-Tutorials#n6ltimerman-makes-it-easy-to-implement-multi-threading-in-javascript)
-  * [Mathematical and physical foundations](Mathematical-and-physical-foundations)  
+  * [Mathematical and physical foundations](Mathematical-and-physical-foundations000)  
     * [Vector](Mathematical-and-physical-foundations000#vector)  
     * [Matrix](Mathematical-and-physical-foundations001#matrix)  
     * [Quaternion](Mathematical-and-physical-foundations002#quaternion)  
