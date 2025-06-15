@@ -73,7 +73,7 @@ and changing the norm of a vector to 1 is called normalizing it.
   
   *6.1
 ````math
-\mathbf{P} \cdot \mathbf{Q} = \sum_{i=0}^{n-1} P_i Q_i = P_0 Q_0 + P_1 Q_1 + \dots + P_{n-1} Q_{n-1} = PQ
+\mathbf{P} \cdot \mathbf{Q} = \sum_{i=0}^{n-1} P_i Q_i = P_0 Q_0 + P_1 Q_1 + \dots + P_{n-1} Q_{n-1}
 ````  
   
   * 6-2.If the angle is θ, then 
@@ -963,6 +963,59 @@ is a historical convention due to 360 being a natural number with many divisors.
 The concept of "positive world" (in front), "negative world" (behind), and "imaginary world"  
 (to the side) provides a conceptual analogy. Strictly speaking, up/down are also distinct,  
 but using a mirror in front of you as an analogy to visualize the "negative world" behind you can be helpful.  
+  
+----  
+  
+# Relationship between vector dot product, cross product and orthogonal axes  
+[Back to Table of contents](Home#table-of-contents)  
+  
+In this section, we expand on the concepts introduced in the previous section,  
+"The Geometric Interpretation of Imaginary Units and Rotations,"  
+by providing a detailed description of the main operations on vectors in 3D space:  
+dot and cross products, and how they relate to orthogonality and rotation axes.  
+  
+* **Dot product**  
+  
+The dot product (also called scalar product) of two vectors is important and often used in 3D graphics  
+  
+This shows the difference in the direction of the vectors,  
+and also the extent to which one vector "aligns" (projects) with respect to the other.
+  
+* Vector dot product, dot, scalar product  
+  
+*6.1  
+````math
+\mathbf{P} \cdot \mathbf{Q} = \sum_{i=0}^{n-1} P_i Q_i = P_0 Q_0 + P_1 Q_1 + \dots + P_{n-1} Q_{n-1}
+````
+This further becomes when $\alpha$ is the angle between the vectors  
+````math
+\mathbf{P} \cdot \mathbf{Q} = \| \mathbf{P} \| \| \mathbf{q} \| \cos{\alpha}
+````
+  
+It satisfies and can be written as the product of $\cos{\alpha}$, so if the dot product is equal to 0, the angle $\alpha$ is 90°  
+  
+* **Cross product**  
+  
+The cross product (also called vector product) of two three-dimensional vectors returns  
+the normal vector of the plane in which the two vectors exist  
+  
+Therefore, the direction has a front and a back, and this determines whether it is a left-handed or right-handed system  
+  
+* Vector cross product, cross, vector product  
+  
+* 9-1. In the case of three dimensions,  
+````math
+\mathbf{P} \times \mathbf{Q} = [P_1 Q_2 - P_2 Q_1, P_2 Q_0 - P_0 Q_2, P_0 Q_1 - P_1 Q_0]
+````
+Therefore  
+````math
+(\mathbf{P} \times \mathbf{Q}) \cdot \mathbf{P} = (\mathbf{P} \times \mathbf{Q}) \cdot \mathbf{Q} = 0
+````
+and the magnitude of the cross product is  
+````math
+\| \mathbf{P} \times \mathbf{Q} \| = \| \mathbf{P} \| \| \mathbf{q} \| \sin{\alpha}
+````
+Therefore, the cross product of a vector returns the normal of the plane in the left-handed or right-handed system.  
   
 ----  
     
