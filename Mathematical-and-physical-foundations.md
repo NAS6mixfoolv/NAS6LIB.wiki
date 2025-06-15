@@ -898,7 +898,7 @@ It is convenient to use imaginary numbers for axis orthogonality.
   
 For 2D, the relationship $(kr)^2=(ix)^2+(jy)^2$ is mentioned.  
 Here, $r$ is radius, $x,y$ are real parts, and $i,j,k$ are imaginary parts.  
-*(Note: In 2D, only one imaginary unit is typically used (e.g., $i$ for the complex plane).  
+*(Note: In 2D, only one imaginary unit is typically used (e.g., i for the complex plane).  
 The expression seems to involve two imaginary units for a 2D context, which might be confusing.)*  
   
 Why do we do it like this?  
