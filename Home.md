@@ -77,6 +77,7 @@ Related files will be updated in due course.
     * [Vector](Mathematical-and-physical-foundations#vector)  
     * [Matrix](Mathematical-and-physical-foundations#matrix)  
     * [Quaternion](Mathematical-and-physical-foundations#quaternion)  
+      * [Axial orthogonality and imaginary axis relationship](Mathematical-and-physical-foundations#-axial-orthogonality-and-imaginary-axis-relationship)  
   * [Physics Simulations (Kepler & Runge-Kutta)](Physics-Simulations-(Kepler-&-Runge‐Kutta))  
     * [Kepler Equations](Physics-Simulations-(Kepler-&-Runge‐Kutta)#kepler-equations)  
     * [Runge-Kutta Method](Physics-Simulations-(Kepler-&-Runge‐Kutta)#runge-kutta-method)  
