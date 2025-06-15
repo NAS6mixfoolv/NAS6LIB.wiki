@@ -16,7 +16,7 @@ Related files will be updated in due course.
   
 ### Table of contents  
 
-* [LICENCE [Links outside the wiki]](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/LICENCE.md)  
+* [LICENCE [Links outside the wiki]](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/LICENCE.md) : GPLv3.0  
 * [README.md [Links outside the wiki]](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/README.md) : Introduction  
 * [ClassMethod.md [Links outside the wiki]](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/ClassMethod.md) : Class Method Reference  
 * [AddvancedReadMe.md [Links outside the wiki]](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/AddvancedReadMe.md) : In-depth information  
