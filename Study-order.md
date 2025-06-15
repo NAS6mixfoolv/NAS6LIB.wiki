@@ -5,6 +5,8 @@
   * [Mathematical and physical foundations](Mathematical-and-physical-foundations)  
   * [Integration with 3D Rendering Libraries](Integration-with-3D-Rendering-Libraries)  
   * **Related articles** : Important things to dig deeper into after learning the basics  
+    * [LICENCE [Links outside the wiki]](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/LICENCE.md) : GPLv3.0  
+    * [Release Notes](Release-Notes#release-notes)  
     * [README.md [Links outside the wiki]](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/README.md) : Introduction
     * [ClassMethod.md [Links outside the wiki]](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/ClassMethod.md) : Class Method Reference
     * [Building the main thread](Basic-Tutorials#building-the-main-thread) : Mastering how to create the main thread is paramount.  
