@@ -173,9 +173,8 @@ $\mathbf{R} =
         If this vector is a zero vector (meaning $\theta=0$ or $\theta=\pi$), further checks are needed.  
   
         If $\theta = \pi$ (180 degree rotation), the axis can be derived from the diagonal elements:  
-$
-\mathbf{R}_{\text{normalized}} = \begin{pmatrix} \sqrt{(m_{00} + 1)/2} \\ \sqrt{(m_{11} + 1)/2} \\ \sqrt{(m_{22} + 1)/2} \end{pmatrix} \cdot \text{sign adjustments}
-$
+
+$\mathbf{R}_{\text{normalized}} = \begin{pmatrix} \sqrt{(m_{00} + 1)/2} \\ \sqrt{(m_{11} + 1)/2} \\ \sqrt{(m_{22} + 1)/2} \end{pmatrix} \cdot \text{sign adjustments}$
         (Note: The original text had several `R = [...]` steps; this is a more condensed and mathematically standard way to explain the $\theta=\pi$ case, involving square roots of diagonal elements and sign adjustments.)  
   
     * **4-8. Rotation with Rotation Vectors via Quaternions:**  
@@ -189,13 +188,13 @@ $
     * **4-9. Pose Vector (Position and Orientation)**  
         A **Pose Vector** $\mathbf{P}$ is defined to compactly represent both homogeneous translation and rotation (orientation) using a quaternion.  
         Given a homogeneous translation vector $\mathbf{T}$ and a quaternion $\mathbf{Q}$:  
-$
-\mathbf{P} = [\mathbf{T}, \mathbf{Q}]
-$
+
+$\mathbf{P} = [\mathbf{T}, \mathbf{Q}]$
+
         The product of two pose vectors, $\mathbf{P}_1 = [\mathbf{T}_1, \mathbf{Q}_1]$ and $\mathbf{P}_2 = [\mathbf{T}_2, \mathbf{Q}_2]$, representing sequential transformations, is given by:  
-$
-\mathbf{P}_1 \mathbf{P}_2 = [\mathbf{T}_1 + \mathbf{Q}_1 \mathbf{T}_2 \mathbf{Q}_1^{-1}, \mathbf{Q}_1 \mathbf{Q}_2]
-$
+
+$\mathbf{P}_1 \mathbf{P}_2 = [\mathbf{T}_1 + \mathbf{Q}_1 \mathbf{T}_2 \mathbf{Q}_1^{-1}, \mathbf{Q}_1 \mathbf{Q}_2]$
+
         This formulation significantly simplifies calculations, often eliminating the need to explicitly use homogeneous coordinate matrices for combined transformations.  
 
         **Confirmation Calculation:**  
