@@ -588,8 +588,13 @@ Row N1 is the row for the x-axis component of the rotation matrix (local coordin
 Row N2 is the row for the y-axis component of the rotation matrix (local coordinate system).  
 Row N3 is the row for the z-axis component of the rotation matrix (local coordinate system).  
   
-In addition, this row-major calculation design, where the homogeneous coordinate vector is multiplied  
-from the back of the homogeneous coordinate matrix, is advantageous when extracting local axes.  
+Vector × matrix calculations are column-major calculations  
+Matrix × vector calculations are row-major calculations  
+The advantage of the row-major calculation format used by NAS6LIB  
+is that each axis of the local rotation transformation can be extracted straightforwardly as a row  
+The translation components in this case are arranged in columns  
+But by multiplying them with a homogeneous zero vector, 　
+they can also be extracted straightforwardly  
   
 13-2. Any homogeneous vector S or homogeneous matrix G can be standardized  
 by dividing the whole by (S0 = Sw) and (G00 = Gw), that is, **by dividing by the "w element"** (1 in 13-1).  
