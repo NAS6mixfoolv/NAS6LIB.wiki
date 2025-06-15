@@ -994,6 +994,9 @@ This further becomes when $\alpha$ is the angle between the vectors
   
 It satisfies and can be written as the product of $\cos{\alpha}$, so if the dot product is equal to 0, the angle $\alpha$ is 90°  
   
+![image of dot](https://raw.githubusercontent.com/NAS6mixfoolv/NAS6LIB/main/img/dot.jpg)  
+Relationship between the angle θ and the dot product of each vector  
+  
 * **Cross product**  
   
 The cross product (also called vector product) of two three-dimensional vectors returns  
