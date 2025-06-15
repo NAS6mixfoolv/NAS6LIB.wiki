@@ -166,7 +166,10 @@ and the perpendicular inner product is 0.
   
 This can be found from 6-2. by squaring |P×Q|.  
   
-Therefore, it is equal to the area of ??the parallelogram created by them.  
+Therefore, it is equal to the area of the parallelogram created by them.  
+  
+![image of cross](https://raw.githubusercontent.com/NAS6mixfoolv/NAS6LIB/main/img/cross.jpg)  
+Cross product  
   
 * **Basic property 10:**  
   
@@ -187,9 +190,6 @@ When the unit vectors x, y, and z are i, j, and k in three dimensions
     * 10-10.j×i=k  
     * 10-11.k×j=i  
     * 10-12.i×k=j  
-  
-![image of cross](https://raw.githubusercontent.com/NAS6mixfoolv/NAS6LIB/main/img/cross.jpg)  
-Cross product  
   
 note:  
 This is an explanation of homogeneous coordinates defined  
