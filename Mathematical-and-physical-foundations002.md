@@ -43,9 +43,7 @@ This method offers advantages in terms of reduced memory usage and computational
   
     * **1-2. Scalar-Vector Product:**  
   
-````math
-q_1 q_2 = s_1 s_2 - \mathbf{v}_1 \cdot \mathbf{v}_2 + s_1 \mathbf{v}_2 + s_2 \mathbf{v}_1 + \mathbf{v}_1 \times \mathbf{v}_2
-````
+$q_1 q_2 = s_1 s_2 - \mathbf{v}_1 \cdot \mathbf{v}_2 + s_1 \mathbf{v}_2 + s_2 \mathbf{v}_1 + \mathbf{v}_1 \times \mathbf{v}_2$
   
 * **Basic Property 2: Conjugate**  
   
@@ -55,9 +53,9 @@ q_1 q_2 = s_1 s_2 - \mathbf{v}_1 \cdot \mathbf{v}_2 + s_1 \mathbf{v}_2 + s_2 \ma
 * **Basic Property 3: Inverse**  
   
     * **3-1. Formula:** The inverse of a quaternion $q$, denoted as $q^{-1}$, is given by:  
-````math
-q^{-1} = \frac{\tilde{q}}{|q|^2}
-````
+
+$q^{-1} = \frac{\tilde{q}}{|q|^2}$
+
   
 * **Basic Property 4: Rotation**  
   
@@ -66,36 +64,36 @@ q^{-1} = \frac{\tilde{q}}{|q|^2}
     If $q = [s, \mathbf{v}]$ is a **unit quaternion** (i.e., $|q|=1$), then $q^{-1} = [s, -\mathbf{v}]$. The rotation formula expands as:  
   
     * **4-2. Expansion:**  
-````math
-q \mathbf{P} q^{-1} = (s + \mathbf{v})\mathbf{P}(s - \mathbf{v}) \\
+
+$q \mathbf{P} q^{-1} = (s + \mathbf{v})\mathbf{P}(s - \mathbf{v}) \\
 = (- \mathbf{v} \cdot \mathbf{P} + s\mathbf{P} + \mathbf{v} \times \mathbf{P})(s - \mathbf{v}) \\
 = -s(\mathbf{v} \cdot \mathbf{P}) + s^2\mathbf{P} + s(\mathbf{v} \times \mathbf{P}) + (\mathbf{v} \cdot \mathbf{P})\mathbf{v} - s(\mathbf{P} \times \mathbf{v}) - (\mathbf{v} \times \mathbf{P}) \times \mathbf{v} \\
-= s^2\mathbf{P} + 2s(\mathbf{v} \times \mathbf{P}) + (\mathbf{v} \cdot \mathbf{P})\mathbf{v} + (\mathbf{v} \times \mathbf{P}) \times \mathbf{v}
-````
+= s^2\mathbf{P} + 2s(\mathbf{v} \times \mathbf{P}) + (\mathbf{v} \cdot \mathbf{P})\mathbf{v} + (\mathbf{v} \times \mathbf{P}) \times \mathbf{v}$
+
 (Note: $\mathbf{P} \times \mathbf{v} = - (\mathbf{v} \times \mathbf{P})$ and vector triple product identity $\mathbf{a} \times (\mathbf{b} \times \mathbf{c}) = (\mathbf{a} \cdot \mathbf{c})\mathbf{b} - (\mathbf{a} \cdot \mathbf{b})\mathbf{c}$)  
   
     If $\mathbf{v} = t\mathbf{A}$, where $\mathbf{A}$ is a unit vector representing the axis of rotation:  
   
     * **4-3. Simplified Rotation Formula:**  
-````math
-q \mathbf{P} q^{-1} = (s^2 - t^2)\mathbf{P} + 2st(\mathbf{A} \times \mathbf{P}) + 2t^2(\mathbf{A} \cdot \mathbf{P})\mathbf{A}
-````
+
+$q \mathbf{P} q^{-1} = (s^2 - t^2)\mathbf{P} + 2st(\mathbf{A} \times \mathbf{P}) + 2t^2(\mathbf{A} \cdot \mathbf{P})\mathbf{A}$
+
     Comparing this to the matrix rotation formula (Rodrigues' rotation formula), we have $t = \sin(\theta/2)$ and from $s^2 + t^2 = 1$, we get $s = \cos(\theta/2)$.  
   
     * **4-4. Quaternion from Axis-Angle:** A unit quaternion $q$ representing a rotation of angle $\theta$ around a unit axis $\mathbf{A}$ is given by:  
-````math
-q = \cos(\theta/2) + \mathbf{A}\sin(\theta/2)
-````
+
+$q = \cos(\theta/2) + \mathbf{A}\sin(\theta/2)$
+
   
     * **4-5. Conversion from Quaternion to Rotation Matrix:** The 3x3 rotation matrix for a quaternion $q=[w,x,y,z]$ that transforms a vector $\mathbf{P} = [P_x, P_y, P_z]$ to $\mathbf{P}' = R \mathbf{P}$ is:  
-````math
+$
 R(q) =
 \begin{pmatrix}
 1-2y^2-2z^2 & 2xy-2wz & 2xz+2wy \\
 2yx+2wz & 1-2x^2-2z^2 & 2yz-2wx \\
 2zx-2wy & 2zy+2wx & 1-2x^2-2y^2
 \end{pmatrix}
-````
+$
         (Note: The original matrix had a trailing `\begin{pmatrix} P_1 & P_2 & P_3 \end{pmatrix}` which should be multiplied on the right, as `P'` is $R(q)P$. Here, I've shown just the rotation matrix $R(q)$.)  
   
     * **4-6. Conversion from Rotation Matrix to Quaternion:**  
@@ -157,27 +155,27 @@ R(q) =
         Given a unit quaternion $q = [w, x, y, z]$:  
   
         The rotation angle $\theta$ can be calculated as:  
-````math  
-\theta = 2 \cdot \arccos(q_w)  
-````  
+  
+$\theta = 2 \cdot \arccos(q_w)$  
+  
         And the rotation axis $\mathbf{R}$ can be calculated as:  
-````math  
-\mathbf{R} = \left[ \frac{q_x}{\sin(\theta/2)}, \frac{q_y}{\sin(\theta/2)}, \frac{q_z}{\sin(\theta/2)} \right]
-````
+  
+$\mathbf{R} = \left[ \frac{q_x}{\sin(\theta/2)}, \frac{q_y}{\sin(\theta/2)}, \frac{q_z}{\sin(\theta/2)} \right]$
+
         When $\theta = 0$ (i.e., $q_w = 1$), $\sin(\theta/2) = 0$, so the rotation axis cannot be calculated directly from this formula. In such cases, any axis is valid, or it can be considered $[0,0,0]$.  
   
         For cases where $\sin(\theta/2)$ is very small (near 0 or $\pi$), or to determine the axis from a rotation matrix directly:  
         The rotation axis can be derived from the skew-symmetric part of the rotation matrix $R$:  
-````math
-\mathbf{R} =
-\begin{pmatrix} m_{21}-m_{12} \\ m_{02}-m_{20} \\ m_{10}-m_{01} \end{pmatrix}
-````
+
+$\mathbf{R} =
+\begin{pmatrix} m_{21}-m_{12} \\ m_{02}-m_{20} \\ m_{10}-m_{01} \end{pmatrix}$
+
         If this vector is a zero vector (meaning $\theta=0$ or $\theta=\pi$), further checks are needed.  
   
         If $\theta = \pi$ (180 degree rotation), the axis can be derived from the diagonal elements:  
-````math
+$
 \mathbf{R}_{\text{normalized}} = \begin{pmatrix} \sqrt{(m_{00} + 1)/2} \\ \sqrt{(m_{11} + 1)/2} \\ \sqrt{(m_{22} + 1)/2} \end{pmatrix} \cdot \text{sign adjustments}
-````
+$
         (Note: The original text had several `R = [...]` steps; this is a more condensed and mathematically standard way to explain the $\theta=\pi$ case, involving square roots of diagonal elements and sign adjustments.)  
   
     * **4-8. Rotation with Rotation Vectors via Quaternions:**  
@@ -191,13 +189,13 @@ R(q) =
     * **4-9. Pose Vector (Position and Orientation)**  
         A **Pose Vector** $\mathbf{P}$ is defined to compactly represent both homogeneous translation and rotation (orientation) using a quaternion.  
         Given a homogeneous translation vector $\mathbf{T}$ and a quaternion $\mathbf{Q}$:  
-````math
+$
 \mathbf{P} = [\mathbf{T}, \mathbf{Q}]
-````
+$
         The product of two pose vectors, $\mathbf{P}_1 = [\mathbf{T}_1, \mathbf{Q}_1]$ and $\mathbf{P}_2 = [\mathbf{T}_2, \mathbf{Q}_2]$, representing sequential transformations, is given by:  
-````math
+$
 \mathbf{P}_1 \mathbf{P}_2 = [\mathbf{T}_1 + \mathbf{Q}_1 \mathbf{T}_2 \mathbf{Q}_1^{-1}, \mathbf{Q}_1 \mathbf{Q}_2]
-````
+$
         This formulation significantly simplifies calculations, often eliminating the need to explicitly use homogeneous coordinate matrices for combined transformations.  
 
         **Confirmation Calculation:**  
@@ -219,16 +217,16 @@ R(q) =
 * **Basic Property 5: Linear Interpolation (LERP)**  
   
     * **5-1. Formula:** Given an initial quaternion $q_1$ and an end quaternion $q_2$, for an interpolation factor $t$ where $0 \le t \le 1$, linear interpolation is calculated as:  
-````math
-q_{\text{lerp}}(t) = (1-t)q_1 + tq_2
-````
+
+$q_{\text{lerp}}(t) = (1-t)q_1 + tq_2$
+
   
 * **Basic Property 6: Spherical Linear Interpolation (SLERP)**  
   
     * **6-1. Formula:** Given an initial quaternion $q_1$ and an end quaternion $q_2$, for an interpolation factor $t$ where $0 \le t \le 1$, and $s = \sin\theta = \sqrt{1-(q_1 \cdot q_2)^2}$, spherical linear interpolation is calculated as:  
-````math
-q_{\text{slerp}}(t) = \frac{\sin((1-t)\theta)}{\sin\theta}q_1 + \frac{\sin(t\theta)}{\sin\theta}q_2
-````
+
+$q_{\text{slerp}}(t) = \frac{\sin((1-t)\theta)}{\sin\theta}q_1 + \frac{\sin(t\theta)}{\sin\theta}q_2$
+
         (Note: The original formula `(s(1-t)/s)q1+(st/s)q2` simplifies to `(1-t)q1 + tq2` which is LERP. SLERP requires using the angle $\theta$ between the quaternions for the sine terms.)  
   
 ----  
