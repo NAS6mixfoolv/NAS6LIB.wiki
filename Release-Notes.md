@@ -9,5 +9,5 @@
 ---
   
 # NAS6LIB_2_1_1  
-Stable operation started on Github  
+Stable operation started on Github(2015/06/15)  
 Thank you for your support  
