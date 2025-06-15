@@ -593,7 +593,7 @@ Matrix × vector calculations are row-major calculations
 The advantage of the row-major calculation format used by NAS6LIB  
 is that each axis of the local rotation transformation can be extracted straightforwardly as a row  
 The translation components in this case are arranged in columns  
-But by multiplying them with a homogeneous zero vector, 　
+But by multiplying them with a homogeneous zero vector,  
 they can also be extracted straightforwardly  
 In this case, the row-major notation for the formula is mainly N6LMatrix.Mul(N6LVector),  
 but it is also possible to write it as column-major notation  
