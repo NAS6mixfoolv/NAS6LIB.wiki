@@ -936,8 +936,6 @@ The 2D relationship $(kr)^2=(ix)^2+(jy)^2$ is explained here.
 (Note: Re-evaluate this equation's relevance and clarity in the context of 2D complex numbers vs. 3D quaternions. In 2D complex numbers,  
 $z = x + iy$, and multiplication by $i$ rotates by $\pi/2$.)  
   
-(Conversational: "Well, you don't need such a long explanation" - Remove this.)  
-  
 A $\pi/2$ rotation, when performed twice, results in a $\pi$ rotation, leading to a negative identity matrix.  
 This means the orthogonal axis can be viewed as an imaginary axis ($X^2=R^2(\pi/2)=-I$).  
 When rotated by $\pi$ twice, it becomes a $2\pi$ rotation, resulting in a positive identity matrix ($X^4=R^4(\pi/2)=I$).  
