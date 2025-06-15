@@ -871,12 +871,12 @@ It can be used for rotation transformations in the Euclidean system
   
 ----  
   
-### # Axial orthogonality and imaginary axis relationship  
-[Back to Table of contents](Home#table-of-contents)  
+###Mathematical Appendix  
   
-**(Suggestion: Consider renaming this section to something like  
-"Geometric Interpretation of Imaginary Units and Rotations" or move some content to a dedicated  
-"Advanced Topics" or "Mathematical Appendix" section if it diverges too much from core quaternion usage.)**  
+----
+  
+### #Geometric Interpretation of Imaginary Units and Rotations  
+[Back to Table of contents](Home#table-of-contents)  
   
 **(Note: This section contains many conversational remarks and detailed explanations of basic trigonometric identities  
 and historical context. While interesting, for a technical wiki, these could be condensed or moved to an appendix.)**  
