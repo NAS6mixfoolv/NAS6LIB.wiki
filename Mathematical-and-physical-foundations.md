@@ -141,7 +141,10 @@ Q_2 Q_0 & Q_2 Q_1 & Q_2^2
 The cross product is a vector that is perpendicular to the two vectors being multiplied.  
   
 Therefore, it is used to calculate normal vectors, etc.  
-
+  
+![image of cross](https://raw.githubusercontent.com/NAS6mixfoolv/NAS6LIB/main/img/cross.jpg)  
+Cross product  
+  
   * 9-2. In summary, the three-dimensional transformation matrix of the cross product is  
   
 ````math
@@ -1019,6 +1022,9 @@ and the magnitude of the cross product is
 \| \mathbf{P} \times \mathbf{Q} \| = \| \mathbf{P} \| \| \mathbf{Q} \| \sin{\alpha}
 ````
 Therefore, the cross product of a vector returns the normal of the plane in the left-handed or right-handed system.  
+  
+![image of cross](https://raw.githubusercontent.com/NAS6mixfoolv/NAS6LIB/main/img/cross.jpg)  
+Cross product  
   
 ----  
     
