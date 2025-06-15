@@ -951,7 +951,7 @@ In short, if you multiply the axis by an imaginary unit to make it an imaginary 
 in an orthogonal relationship. Also, since it is an imaginary axis, two $\pi/2$ rotations result  
 in a $\pi$ rotation, leading to $-I$.  
   
-** * Digression**  
+* **Digression**  
   
 The definition of $\pi$ comes from Archimedes' principle, Pythagoras' Theorem,  
 Fourier Transform, and properties of trigonometric functions, circles, etc.  
