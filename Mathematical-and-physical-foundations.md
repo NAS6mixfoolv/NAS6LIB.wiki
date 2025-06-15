@@ -817,7 +817,7 @@ This should make it easier to calculate without expressing it as a homogeneous c
   
   * Confirmation calculation  
   
-[PosVec DEMO](https://nas6.net/postest.htm)
+[PosVec DEMO (External Link)](https://nas6.net/postest.htm)
   
 The above works fine when compared to the matrix, so it should be correct  
   
