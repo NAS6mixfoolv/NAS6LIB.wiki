@@ -65,10 +65,10 @@ $q^{-1} = \frac{\tilde{q}}{|q|^2}$
   
     * **4-2. Expansion:**  
 
-$q \mathbf{P} q^{-1} = (s + \mathbf{v})\mathbf{P}(s - \mathbf{v}) \\
-= (- \mathbf{v} \cdot \mathbf{P} + s\mathbf{P} + \mathbf{v} \times \mathbf{P})(s - \mathbf{v}) \\
-= -s(\mathbf{v} \cdot \mathbf{P}) + s^2\mathbf{P} + s(\mathbf{v} \times \mathbf{P}) + (\mathbf{v} \cdot \mathbf{P})\mathbf{v} - s(\mathbf{P} \times \mathbf{v}) - (\mathbf{v} \times \mathbf{P}) \times \mathbf{v} \\
-= s^2\mathbf{P} + 2s(\mathbf{v} \times \mathbf{P}) + (\mathbf{v} \cdot \mathbf{P})\mathbf{v} + (\mathbf{v} \times \mathbf{P}) \times \mathbf{v}$
+$q \mathbf{P} q^{-1} = (s + \mathbf{v})\mathbf{P}(s - \mathbf{v})$  
+$= (- \mathbf{v} \cdot \mathbf{P} + s\mathbf{P} + \mathbf{v} \times \mathbf{P})(s - \mathbf{v})$  
+$= -s(\mathbf{v} \cdot \mathbf{P}) + s^2\mathbf{P} + s(\mathbf{v} \times \mathbf{P}) + (\mathbf{v} \cdot \mathbf{P})\mathbf{v} - s(\mathbf{P} \times \mathbf{v}) - (\mathbf{v} \times \mathbf{P}) \times \mathbf{v}$  
+$= s^2\mathbf{P} + 2s(\mathbf{v} \times \mathbf{P}) + (\mathbf{v} \cdot \mathbf{P})\mathbf{v} + (\mathbf{v} \times \mathbf{P}) \times \mathbf{v}$  
 
 (Note: $\mathbf{P} \times \mathbf{v} = - (\mathbf{v} \times \mathbf{P})$ and vector triple product identity $\mathbf{a} \times (\mathbf{b} \times \mathbf{c}) = (\mathbf{a} \cdot \mathbf{c})\mathbf{b} - (\mathbf{a} \cdot \mathbf{b})\mathbf{c}$)  
   
