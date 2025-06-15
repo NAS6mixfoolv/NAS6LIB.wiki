@@ -989,7 +989,7 @@ and also the extent to which one vector "aligns" (projects) with respect to the 
 ````
 This further becomes when $\alpha$ is the angle between the vectors  
 ````math
-\mathbf{P} \cdot \mathbf{Q} = \| \mathbf{P} \| \| \mathbf{q} \| \cos{\alpha}
+\mathbf{P} \cdot \mathbf{Q} = \| \mathbf{P} \| \| \mathbf{Q} \| \cos{\alpha}
 ````
   
 It satisfies and can be written as the product of $\cos{\alpha}$, so if the dot product is equal to 0, the angle $\alpha$ is 90°  
