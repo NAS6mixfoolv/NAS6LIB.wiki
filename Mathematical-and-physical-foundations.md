@@ -142,9 +142,6 @@ The cross product is a vector that is perpendicular to the two vectors being mul
   
 Therefore, it is used to calculate normal vectors, etc.  
   
-![image of cross](https://raw.githubusercontent.com/NAS6mixfoolv/NAS6LIB/main/img/cross.jpg)  
-Cross product  
-  
   * 9-2. In summary, the three-dimensional transformation matrix of the cross product is  
   
 ````math
@@ -190,6 +187,9 @@ When the unit vectors x, y, and z are i, j, and k in three dimensions
     * 10-10.j×i=k  
     * 10-11.k×j=i  
     * 10-12.i×k=j  
+  
+![image of cross](https://raw.githubusercontent.com/NAS6mixfoolv/NAS6LIB/main/img/cross.jpg)  
+Cross product  
   
 note:  
 This is an explanation of homogeneous coordinates defined  
