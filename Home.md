@@ -56,6 +56,7 @@ Related files will be updated in due course.
         * [Coordinate transformation basics](Basic-Tutorials#-coordinate-transformation-basics)  
           * [Creating and applying rotation, translation, and scale matrices](Basic-Tutorials#-creating-and-applying-rotation-translation-and-scale-matrices)  
           * [Conversion between local and world coordinates](Basic-Tutorials#-conversion-between-local-and-world-coordinates)  
+          * [Abstraction by type identification in N6L](Basic-Tutorials#abstraction-by-type-identification-in-n6l)  
           * [Homogeneous Coordinates & the bHomo Flag](Basic-Tutorials#-homogeneous-coordinates--the-bhomo-flag)  
     * [Quaternions (N6LQuaternion)](Basic-Tutorials#-quaternions-n6lquaternion)  
       * [Quaternion basics](Basic-Tutorials#-quaternion-basics)  
