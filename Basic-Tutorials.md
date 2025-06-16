@@ -351,8 +351,99 @@ console.log(lm4.x); // Result: World[[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [
 
 ```
   
----  
+---
+  
+# Abstraction by type identification in N6L  
+[Back to Table of contents](Home#table-of-contents)  
+  
+Based on experience with managed code in C#, N6L regards the calling class as lh (left hand side)  
+and the two items as rh (right hand side) for binary operators, and automatically determines  
+the behavior of the same Mul [multiplication] from the type identification of lh, rh, etc.,  
+and gives it multiple meanings depending on the type.  
+  
+The implementation method for type identification is very simple: N6LXXX.typename = "N6LXXX"  
+The type name string is directly stored in the typename property in the constructor.  
+This allows type identification to be achieved simply by checking  
+the existence of the typename property and then comparing the strings.  
+  
+With the type identification obtained in this way, for example,  
+N6LVector.NormalVec() [normalization] can be achieved as follows.  
+```JavaScript
+//convenience//For convenience
+Div(rh) {
+  var ret = 0.0;
+  if(rh && rh.typename == "N6LVector"){
+    //Processing when rh is N6LVector//Omitted
+  }
+  else if(rh && rh.typename == "N6LMatrix"){
+    // Processing when rh is N6LMatrix // omitted
+  }
+  else if(typeof(rh) == "number") {
+    // Processing when rh is a real number
+    ret = new N6LVector(this);
+    var i = 0;
+    var l = new N6LVector(this);
+    var r = rh;
+    if(l.bHomo) {
+      i = 1;
+      l = l.Homogeneous();
+    }
+    if(rh == 0.0) return l;
+    for(; i < l.x.length; i++) {
+      ret.x[i] = l.x[i] / r;
+    }
+    return ret;
+  }
+  return ret;
+};
 
+//square absolute//Absolute value squared
+SquareAbs() {
+  var sum = 0.0;
+  var i = 0;
+  var l = new N6LVector(this);
+  if(l.bHomo) {
+    i = 1;
+    l = l.Homogeneous();
+  }
+  for(; i < l.x.length; i++) sum += l.x[i] * l.x[i];
+  return sum;
+};
+
+//absolute//Absolute value
+Abs() {
+  return Math.sqrt(this.SquareAbs());
+};
+```
+After implementing it as above, normalization can be written mathematically as follows:  
+```JavaScript
+
+//normalize//Normalize
+NormalVec(a) {
+  if(a != undefined) {
+    var ab = a.Sub(this);
+    return ab.NormalVec();
+  }
+  if(!this.Abs()) return new N6LVector(this);
+  return this.Div(this.Abs());
+};
+```
+When a vector argument is given to the normalization call, we will return  
+the normalization of the vector lh - rh.  
+When there are no arguments, the normalization is finally resolved and written  
+as a clear formula, i.e. v / v.abs. Vector division is mathematically undefined,  
+but we are not so concerned with such strictness and have adopted it  
+for its convenience as a description.SquareAbs was originally implemented as Abs only,  
+but as physics calculations were performed, there were more opportunities to directly obtain  
+the square of the absolute value, which allows us to omit the extra time-consuming Math.sqrt.  
+Also, Abs' behavior branches with the bHomo flag, and if it is a homogeneous vector,  
+the w element is skipped and not included in the sum, which also helps with intuitive notation.  
+In this way, the more intuitive the notation to be expressed, the more effective  
+the abstraction of behavior with type identification and flags becomes,  
+and the more readable the code becomes.  
+  
+---
+  
 #      * Homogeneous Coordinates & the bHomo Flag  
 [Back to Table of contents](Home#table-of-contents)  
   
