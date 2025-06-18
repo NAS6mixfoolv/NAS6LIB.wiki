@@ -21,7 +21,57 @@ Confirm if the real-world numerical behavior aligns with the mathematical theory
 By deliberately pushing your simulation to its numerical boundaries, you gain deeper insights into its robustness  
 and the intricate interplay of its components, which is invaluable for refining complex algorithms.  
   
----  
+---
+
+# Programing tips  
+
+# * Synchronization solutions for asynchronous processing
+[Back to Table of contents](Home#table-of-contents)  
+
+As a simple synchronization solution,
+run the main loop while returning control to the system
+in the loop,
+check the validity of the instance in question
+if it is not valid, skip and wait
+if it is valid, execute the process
+
+Actual implementation example
+
+```JabvaScript
+// --- Global Variables ---
+// Timer manager for controlling animation loops
+var TMan = new N6LTimerMan(); 
+// ID for the main animation timer
+var TimerID = -1; 
+var intvl = 50; 
+// X3DOM runtime object for scene manipulation
+var x3domRuntime;
+
+// --- Initialization on Document Ready ---
+// Executed when the entire HTML document has been loaded and parsed.
+jQuery(document).ready(function(){
+  //ToDo : Write Your Initialize
+
+  TimerID = TMan.add(); // Add a new timer instance to the N6LTimerMan
+  GLoop(TimerID); // Start the main loop by scheduling its first run
+});
+
+// --- Main Loop ---
+// The core loop that process and renders the X3D scene.
+function GLoop(id){
+  // Initialize x3domRuntime if not already obtained
+  if(x3domRuntime == undefined) x3domRuntime = document.getElementById('x3dabs').runtime;
+  else {
+     //ToDo : Write Your process and renders the X3D scene, After x3domRuntime availability
+
+  }
+
+  // Reschedule the main loop to run again after 'intvl' milliseconds using the timer manager
+  TMan.timer[id].setalerm(function() { GLoop(id); }, intvl);
+}
+
+```
+---
     
 #    * Optimization Tips  
 [Back to Table of contents](Home#table-of-contents)  
