@@ -533,6 +533,14 @@ The solution to such cases is to explicitly call SetHomo(true or false) after ac
 # Proof that the special arrangement of homogeneous coordinates in NAS6LIB is computationally problem-free  
 [Back to Table of contents](Home#table-of-contents)  
   
+It is difficult and nearly impossible to take into account translation components  
+by just storing a 3x3 rotation matrix, so as a solution to this we introduce homogeneous coordinates  
+that contain extra dimensions. This allows us to separate the rotation and translation components,  
+making them easier to handle. In general mathematical conventions,  
+the homogeneous coordinate component (w element) is added at the end, but in NAS6LIB we add it at the beginning.  
+This makes it easy to perform calculations that skip the w element depending on  
+whether the coordinates are homogeneous or not.  
+  
 P = [Px, Py, Pz, (Pw = 1)]  
   
 P' = MP + T  
