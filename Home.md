@@ -82,6 +82,7 @@ Expressing the water surface using Fresnel reflection
           * [Creating and applying rotation, translation, and scale matrices](Basic-Tutorials#-creating-and-applying-rotation-translation-and-scale-matrices)  
           * [Conversion between local and world coordinates](Basic-Tutorials#-conversion-between-local-and-world-coordinates)  
           * [Homogeneous Coordinates & the bHomo Flag](Basic-Tutorials#-homogeneous-coordinates--the-bhomo-flag)  
+          * [Proof that the special arrangement of homogeneous coordinates in NAS6LIB is computationally problem-free](Basic-Tutorials#proof-that-the-special-arrangement-of-homogeneous-coordinates-in-nas6lib-is-computationally-problem-free)  
         * [Abstraction by type identification in N6L](Basic-Tutorials#abstraction-by-type-identification-in-n6l)  
     * [Quaternions (N6LQuaternion)](Basic-Tutorials#-quaternions-n6lquaternion)  
       * [Quaternion basics](Basic-Tutorials#-quaternion-basics)  
