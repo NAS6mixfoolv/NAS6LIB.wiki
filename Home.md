@@ -135,7 +135,7 @@ Expressing the water surface using Fresnel reflection
       * [Quaternion Normalization and Debugging Pitfalls](Advanced-Topics#quaternion-normalization-and-debugging-pitfalls)  
       * [Effective solutions to floating-point rounding errors](Advanced-Topics#effective-solutions-to-floating-point-rounding-errors)  
     * [Customization](Advanced-Topics#-customization)  
-  * [FAQ](Advanced-Topics#-faq)  
+  * ■■■ **[FAQ](Advanced-Topics#-faq)** ■■■  
     * [Q: After upgrading Three.js beyond R148](Advanced-Topics#q-after-upgrading-threejs-beyond-r148)  
   
 ---  
