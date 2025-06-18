@@ -65,6 +65,7 @@ function GLoop(id){
   }
 
   // Reschedule the main loop to run again after 'intvl' milliseconds using the timer manager
+  // By adjusting the intvl value, you can control the smoothness of the animation and the CPU load.
   TMan.timer[id].setalerm(function() { GLoop(id); }, intvl);
 }
 
