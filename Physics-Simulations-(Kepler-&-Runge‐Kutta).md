@@ -1,9 +1,9 @@
 # Physics Simulations (Kepler & Runge-Kutta)  
 [Back to Table of contents](Home#table-of-contents)  
-[solarsystem.htm　Demo (External Link)](https://nas6.net/solarsystem.htm)  
-[solarsystem.zip　ZipFile (External Link)](https://nas6.net/solarsystem.zip)  
 [satellite.htm　Demo (External Link)](https://nas6.net/satellite.htm)  
 [satellite.zip　ZipFile (External Link)](https://nas6.net/satellite.zip)  
+[solarsystem.htm　Demo (External Link)](https://nas6.net/solarsystem.htm)  
+[solarsystem.zip　ZipFile (External Link)](https://nas6.net/solarsystem.zip)  
 [DeepRelativityDiscussion.md [Links outside the wiki]](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/DeepRelativityDiscussion.md)  
   
 This page provides an overview of the solar system simulation project,  
