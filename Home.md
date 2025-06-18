@@ -131,6 +131,8 @@ Expressing the water surface using Fresnel reflection
     * [WaterPlane.js](Custom-ThreeJS-Shaders#waterplanejs)  
   * [Advanced Topics](Advanced-Topics)  
     * [Debugging Techniques for Advanced Topics](Advanced-Topics#debugging-techniques-for-advanced-topics)  
+    * [Programing tips](Advanced-Topics#programing-tips)  
+      * [Synchronization solutions for asynchronous processing](Advanced-Topics#-synchronization-solutions-for-asynchronous-processing)  
     * [Optimization Tips](Advanced-Topics#-optimization-tips)  
       * [Use Quaternions for Faster Rotation](Advanced-Topics#use-quaternions-for-faster-rotation)  
     * [Debugging Numerical Issues](Advanced-Topics#-debugging-numerical-issues)  
