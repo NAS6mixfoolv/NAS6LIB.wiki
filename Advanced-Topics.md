@@ -24,19 +24,17 @@ and the intricate interplay of its components, which is invaluable for refining 
 ---
 
 # Programing tips  
-
-# * Synchronization solutions for asynchronous processing
+  
+# * Synchronization solutions for asynchronous processing  
 [Back to Table of contents](Home#table-of-contents)  
-
-As a simple synchronization solution,
-run the main loop while returning control to the system
-in the loop,
-check the validity of the instance in question
-if it is not valid, skip and wait
-if it is valid, execute the process
-
-Actual implementation example
-
+  
+As a simple synchronization solution,  
+run the main loop while returning control to the system  
+in the loop, check the validity of the instance in question  
+if it is not valid, skip and wait if it is valid, execute the process  
+  
+Actual implementation example  
+  
 ```JabvaScript
 // --- Global Variables ---
 // Timer manager for controlling animation loops
