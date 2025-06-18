@@ -576,9 +576,10 @@ N =
 
 ```
   
-The correspondence of the rotation component 3x3 is  
+The correspondence of the rotation component 3x3 and translation component is  
   
 Nab = M(i+1)(j+1)  
+Ul = T(k+1)  
   
 In that case, Q' is  
   
