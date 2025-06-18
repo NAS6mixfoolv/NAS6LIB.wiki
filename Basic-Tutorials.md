@@ -540,6 +540,9 @@ making them easier to handle. In general mathematical conventions,
 the homogeneous coordinate component (w element) is added at the end, but in NAS6LIB we add it at the beginning.  
 This makes it easy to perform calculations that skip the w element depending on  
 whether the coordinates are homogeneous or not.  
+It is also possible to always add a dummy w element and fix the index of the xyz coordinates,  
+but NAS6LIB did not adopt this because, for example, even in 2D vector and matrix calculations,  
+the presence of a dummy w element would cause confusion, so we decided to use the bHomo flag to control skipping.  
   
 P = [Px, Py, Pz, (Pw = 1)]  
   
