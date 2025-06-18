@@ -2,13 +2,23 @@
 [Back to Table of contents](Home#table-of-contents)  
 [solarsystem.htm　Demo (External Link)](https://nas6.net/solarsystem.htm)  
 [solarsystem.zip　ZipFile (External Link)](https://nas6.net/solarsystem.zip)  
+[satellite.htm　Demo (External Link)](https://nas6.net/satellite.htm)  
+[satellite.zip　ZipFile (External Link)](https://nas6.net/satellite.zip)  
 [DeepRelativityDiscussion.md [Links outside the wiki]](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/DeepRelativityDiscussion.md)  
   
 This page provides an overview of the solar system simulation project,  
 which leverages X3DOM for 3D rendering and custom JavaScript libraries (NAS6LIB) for physics calculations.  
 You can explore the solar system dynamics using two distinct orbital calculation methods: the faster,  
 approximate Keplerian Equations and the more accurate, computationally intensive N-body Runge-Kutta Method.  
-
+  
+* **the satellite overview**  
+  
+This demo can create one gravity source and 10 satellites.  
+If you enter inappropriate values ​​when inputting the satellite's orbital information,  
+the satellite may fly away and the orbital information may become inconsistent.  
+The orbital information is automatically corrected to avoid inconsistencies  
+by setting the input information and which items within it to be emphasized.  
+  
 * **A look at the solarsystem overview**  
   
 This section outlines the core processes that drive the solar system simulation,  
