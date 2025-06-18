@@ -17,6 +17,30 @@ Related files will be updated in due course.
   
 ---  
   
+* **Purpose and use cases of NAS6LIB**  
+  
+NAS6LIB specializes in precise numerical calculations, and many of them encapsulate calculations  
+in the fields of 3DCG and physics calculations, making it relatively easy to write them.  
+Also, NAS6LIB provides timer control to realize pseudo multi-threading in JavaScript  
+in a single-threaded environment, and also provides a method for flexible keyboard input detection.  
+  
+* **Use cases**  
+  
+Realization of pseudo multi-threading  
+* [N6LTimerMan makes it easy to implement multi-threading in Javascript](Basic-Tutorials#n6ltimerman-makes-it-easy-to-implement-multi-threading-in-javascript)  
+  
+Customizing keyboard input  
+* [Input Handling (Keyboard)](Advanced-Topics#-input-handling-keyboard)  
+  
+Solar system planetary orbit simulator  
+Relativity satellite orbit simulator  
+* [Physics Simulations (Kepler & Runge-Kutta)](Physics-Simulations-(Kepler-&-Runge-Kutta))  
+  
+Expressing the water surface using Fresnel reflection  
+* [Custom ThreeJS Shaders](Custom-ThreeJS-Shaders)  
+  
+---  
+  
 # Table of contents  
   
 ---
