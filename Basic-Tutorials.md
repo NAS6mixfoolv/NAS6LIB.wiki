@@ -6,6 +6,18 @@ A simple page and file set that allows you to test the basic operations of NAS6L
 Please enable comments and add test code to make use of it.  
 [TestPage　ZipFile (External Link)](https://nas6.net/TestPage.zip)  
     
+---  
+  
+# Installation and Setup Guide  
+  
+NAS6LIB has no dependencies on other existing libraries.  
+  
+NAS6LIB is designed to be used almost standalone, but it can be used more conveniently  
+when used in conjunction with JQuery property access, X3DOM, and ThreeJS's advanced rendering functions.  
+  
+As shown in [Minimal tutorial](minimal-tutorial)  
+*.js files for each module of NAS6LIB can be used by loading external files using script tags.  
+  
 ---
   
 # Minimal tutorial  
