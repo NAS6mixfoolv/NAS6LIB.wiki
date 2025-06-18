@@ -14,7 +14,7 @@
     * [Quaternions (N6LQuaternion)](Basic-Tutorials#-quaternions-n6lquaternion)  
     * [Camera and Projection](Basic-Tutorials#-camera-and-projection)  
     * [Input Handling (Keyboard)](Advanced-Topics#-input-handling-keyboard)  
-    * [FAQ](Advanced-Topics#-faq)  
+    * **[FAQ](Advanced-Topics#-faq)**  
     * [Zip Files Links [Links outside the wiki]](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/README.md#zip-files-links) : List of frequently updated Zip files  
   
 * **Intermediate documentation** : Relatively advanced knowledge, such as using the NAS6LIB physics engine  
