@@ -582,10 +582,10 @@ Nij = M(i+1)(j+1)
   
 In that case, Q' is  
   
-$Q'w = + U_0Qw N_{01}Qx + N_{02}Qy + N_{03}Qz = 1$  
-$Q'x = + U_1Qw N_{11}Qx + N_{12}Qy + N_{13}Qz$  
-$Q'y = + U_2Qw N_{21}Qx + N_{22}Qy + N_{23}Qz$  
-$Q'z = + U_3Qw N_{31}Qx + N_{32}Qy + N_{33}Qz$  
+$Q'w = U_0Qw + N_{01}Qx + N_{02}Qy + N_{03}Qz = 1$  
+$Q'x = U_1Qw + N_{11}Qx + N_{12}Qy + N_{13}Qz$  
+$Q'y = U_2Qw + N_{21}Qx + N_{22}Qy + N_{23}Qz$  
+$Q'z = U_3Qw + N_{31}Qx + N_{32}Qy + N_{33}Qz$  
   
 So P' and Q' have the same meaning after all,  
 so there is no big problem in the calculation  
