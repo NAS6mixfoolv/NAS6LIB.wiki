@@ -578,7 +578,7 @@ N =
   
 The correspondence of the rotation component 3x3 is  
   
-Nij = M(i+1)(j+1)  
+Nab = M(i+1)(j+1)  
   
 In that case, Q' is  
   
