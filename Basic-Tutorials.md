@@ -528,7 +528,75 @@ In my experience, I have a habit of taking m.x[1] directly,
 and there have been cases where bHomo=false unintentionally caused malfunctions.  
 The solution to such cases is to explicitly call SetHomo(true or false) after acquiring the vector from the matrix.  
   
----
+---  
+  
+# Proof that the special arrangement of homogeneous coordinates in NAS6LIB is computationally problem-free  
+[Back to Table of contents](Home#table-of-contents)  
+  
+P = [Px, Py, Pz, (Pw = 1)]  
+  
+P' = MP + T  
+  
+In general mathematical notation, we want to express it as  
+  
+```math
+
+M =
+\begin{pmatrix}
+M_{00} & M_{01} & M_{02} & (M_{03} = T_0) \\
+M_{10} & M_{11} & M_{12} & (M_{13} = T_1) \\
+M_{20} & M_{21} & M_{22} & (M_{23} = T_2) \\
+0 & 0 & 0 & 1
+\end{pmatrix}
+
+```  
+  
+In the case of P',  
+  
+$P'x = M_{00}Px + M_{01}Py + M_{02}Pz + T_0Pw$  
+$P'y = M_{10}Px + M_{11}Py + M_{12}Pz + T_1Pw$  
+$P'z = M_{20}Px + M_{21}Py + M_{22}Pz + T_2Pw$  
+$P'w = M_{30}Px + M_{31}Py + M_{32}Pz + T_3Pw = 1$  
+  
+I was able to calculate  
+  
+Q = [(Qw = 1), Qx, Qy, Qz]  
+  
+Q' = NQ + U  
+  
+```math
+
+N =
+\begin{pmatrix}
+1 & 0 & 0 & 0 \\
+(N_{10} = U_1) & N_{11} & N_{12} & N_{13} \\
+(N_{20} = U_2) & N_{21} & N_{22} & N_{23} \\
+(N_{30} = U_3) & N_{31} & N_{32} & N_{33}
+\end{pmatrix}
+
+```
+  
+The correspondence of the rotation component 3x3 is  
+  
+Nij = M(i+1)(j+1)  
+  
+In that case, Q' is  
+  
+$Q'w = + U_0Qw N_{01}Qx + N_{02}Qy + N_{03}Qz = 1$  
+$Q'x = + U_1Qw N_{11}Qx + N_{12}Qy + N_{13}Qz$  
+$Q'y = + U_2Qw N_{21}Qx + N_{22}Qy + N_{23}Qz$  
+$Q'z = + U_3Qw N_{31}Qx + N_{32}Qy + N_{33}Qz$  
+  
+So P' and Q' have the same meaning after all,  
+so there is no big problem in the calculation  
+even if we put the w component at the beginning  
+  
+Also, in homogeneous coordinates,  
+the Pw and Mw components are the scale of the whole,  
+and dividing the whole is called  
+normalization of homogeneous coordinates.  
+  
+---  
   
 # Abstraction by type identification in N6L  
 [Back to Table of contents](Home#table-of-contents)  
