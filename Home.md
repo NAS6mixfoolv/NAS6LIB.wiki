@@ -63,6 +63,7 @@ Expressing the water surface using Fresnel reflection
   
 * [Release Notes](Release-Notes#release-notes)  
   * [NAS6LIB_2_1_1](Release-Notes#nas6lib_2_1_1)  
+  * [NAS6LIB_2_1_2](Release-Notes#nas6lib_2_1_2)  
   
 
     
