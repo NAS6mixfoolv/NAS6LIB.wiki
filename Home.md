@@ -69,6 +69,7 @@ Expressing the water surface using Fresnel reflection
 * [Study order](Study-order#study-order) : If you would like to see the table of contents for each learning order, please click here.  
   
   * [Project Template and Basic Tutorials](Basic-Tutorials#project-template-and-basic-tutorials) : Introducing the Simple Template  
+    * [Installation and Setup Guide](Basic-Tutorials#installation-and-setup-guide)  
     * [Minimal tutorial](Basic-Tutorials#minimal-tutorial)  
     * [Matrices and Vectors (Fundamental Operations)](Basic-Tutorials#matrices-and-vectors-fundamental-operations)  
       * [N6LMatrix & N6LVector basics](Basic-Tutorials#-n6lmatrix--n6lvector-basics)  
