@@ -443,7 +443,9 @@ If we simplify this concept,
   
 1.  
 Forward transform: $v'(out) = ROTA \\{ M * v(in) \\}$  
+↑ Explanations from the perspective of the developer library user are mainly focused on world matrices  
 Inverse transform: $v(in) = ROTA^{-1} \\{ M^\top * v'(out) \\}$  
+↑ Explanations from the perspective of the renderer are mainly focused on view matrices  
   
 2.  
 Forward transform: $v'(out) = ROTB \\{ v(in) * M^\top \\}$  
