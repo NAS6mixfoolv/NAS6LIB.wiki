@@ -483,8 +483,9 @@ and a right-handed system is one in which the direction of the z-axis is from ba
 and a left-handed system is one in which the direction of the z-axis is from front to back.  
   
 Note:  
-In 3DCG, you must first check whether you or the other person is referring to  
-the world matrix or the view matrix, otherwise you will encounter the first conflict of perception.  
+In 3DCG, you must first check whether you or someone else is talking  
+about the world matrix or the viewpoint matrix, otherwise you may end up  
+with a contradiction in perception, i.e. the opposite meaning.  
   
 ---
   
