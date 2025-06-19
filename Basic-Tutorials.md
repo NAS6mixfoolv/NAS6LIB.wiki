@@ -461,6 +461,8 @@ and other operations are still often provided primarily for the view, not the wo
 so it's more efficient to calculate the inverse matrix, i.e. the transpose,  
 and then transpose when necessary. This understanding is extremely useful  
 when creating programmable shaders.  
+Furthermore, if we delve deeper into this discussion, we will end up asking  
+why the direction of the inner product was determined to be left-handed or right-handed.  
   
 ---
   
