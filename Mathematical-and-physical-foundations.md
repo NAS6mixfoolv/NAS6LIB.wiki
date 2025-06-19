@@ -6,9 +6,10 @@
 note:  
 This is an explanation of homogeneous coordinates defined  
 in the order w, x, y, z, .... The order is different, but the function is the same...  
-NAS6LIB comes from the DirectX environment rather than OpenGL, and so employs a left-handed coordinate system,  
-but right- and left-handed transformations should not pose any major problems if you are careful  
-in their straightforward application and keep system-specific calculations properly isolated.  
+Since NAS6LIB is not a renderer, there is no right-handed or left-handed system,  
+and it mainly follows the coordinate system of the renderer.  
+However, the cross product of vectors is defined in the right-handed system,  
+and as long as it follows the coordinate system of the renderer, no major problems will occur.  
   
 * **Basic property 0:** What is an n-dimensional vector V?  
   
@@ -194,9 +195,10 @@ When the unit vectors x, y, and z are i, j, and k in three dimensions
 note:  
 This is an explanation of homogeneous coordinates defined  
 in the order w, x, y, z, .... The order is different, but the function is the same...  
-NAS6LIB comes from the DirectX environment rather than OpenGL, and so employs a left-handed coordinate system,  
-but right- and left-handed transformations should not pose any major problems if you are careful  
-in their straightforward application and keep system-specific calculations properly isolated.  
+Since NAS6LIB is not a renderer, there is no right-handed or left-handed system,  
+and it mainly follows the coordinate system of the renderer.  
+However, the cross product of vectors is defined in the right-handed system,  
+and as long as it follows the coordinate system of the renderer, no major problems will occur.  
   
 * **Basic properties 11:**  
   * 11-1.P×Q=-(Q×P)  
@@ -233,9 +235,10 @@ and multiplying it by the length or size will restore the actual original vector
 note:  
 This is an explanation of homogeneous coordinates defined  
 in the order w, x, y, z, .... The order is different, but the function is the same...  
-NAS6LIB comes from the DirectX environment rather than OpenGL, and so employs a left-handed coordinate system,  
-but right- and left-handed transformations should not pose any major problems if you are careful  
-in their straightforward application and keep system-specific calculations properly isolated.  
+Since NAS6LIB is not a renderer, there is no right-handed or left-handed system,  
+and it mainly follows the coordinate system of the renderer.  
+However, the cross product of vectors is defined in the right-handed system,  
+and as long as it follows the coordinate system of the renderer, no major problems will occur.  
   
 * **Basic property 0:**  
   * 0-1.An i x j matrix M is composed of elements denoted as M_ij,  
@@ -516,12 +519,13 @@ R =
   
 * Homogeneous Coordinates  
   
-Note:
-This is a description of homogeneous coordinates, defined in the order w, x, y, z, ….  
-The order is different, but the functionality is the same…  
-NAS6LIB comes from the DirectX environment, not OpenGL, so it employs a left-handed coordinate system.  
-But right-handed and left-handed transformations are not a big problem if you are careful  
-how you apply them and properly separate system-specific calculations.  
+note:  
+This is an explanation of homogeneous coordinates defined  
+in the order w, x, y, z, .... The order is different, but the function is the same...  
+Since NAS6LIB is not a renderer, there is no right-handed or left-handed system,  
+and it mainly follows the coordinate system of the renderer.  
+However, the cross product of vectors is defined in the right-handed system,  
+and as long as it follows the coordinate system of the renderer, no major problems will occur.  
   
 When treating a 3D vector as a 3x3 matrix,  
 it is difficult (or impossible) to preserve the translation component.  
@@ -666,9 +670,10 @@ A_{2}A_{0}c1-A_{1}s & A_{2}A_{1}c1+A_{0}s & c+A_{2}^2c1
 note:  
 This is an explanation of homogeneous coordinates defined  
 in the order w, x, y, z, .... The order is different, but the function is the same...  
-NAS6LIB comes from the DirectX environment rather than OpenGL, and so employs a left-handed coordinate system,  
-but right- and left-handed transformations should not pose any major problems if you are careful  
-in their straightforward application and keep system-specific calculations properly isolated.  
+Since NAS6LIB is not a renderer, there is no right-handed or left-handed system,  
+and it mainly follows the coordinate system of the renderer.  
+However, the cross product of vectors is defined in the right-handed system,  
+and as long as it follows the coordinate system of the renderer, no major problems will occur.  
   
 Quaternion are introduced as rotations around arbitrary axes.  
 This is because it reduces memory capacity and the number of calculations.  
