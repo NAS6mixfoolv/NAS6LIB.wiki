@@ -454,8 +454,6 @@ That's it.
 The difference between ROTA and ROTB is whether the multiplication of the main matrix  
 is ​​done from the right or left, and the difference between forward and inverse transformations  
 is whether the output is calculated from the input or the input is estimated from the output.  
-This is a combination of the difference in the order of multiplication between  
-ROTA and ROTB and the difference between forward and inverse transformations.  
 Of these, the view matrix-based inverse transformation is convenient from the perspective of the renderer,  
 while the world matrix-based forward transformation is convenient from the perspective of the library user.  
 So, even though you can get the world matrix from the camera or the world matrix of an object  
