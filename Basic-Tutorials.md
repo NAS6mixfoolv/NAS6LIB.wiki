@@ -390,20 +390,20 @@ is the inverse matrix of the world system, that is, the optimized transpose matr
   
 When M is a regular matrix, $M^-1$ exists.  
   
-$M^\top (M^(-1))^\top = (M^(-1) M)^\top = I^\top = I$  
-$(M^(-1))^\top M^\top = (M M^(-1))^\top = I^\top = I$  
+$M^\top (M^{-1})^\top = (M^{-1} M)^\top = I^\top = I$  
+$(M^{-1})^\top M^\top = (M M^{-1})^\top = I^\top = I$  
   
 In other words,  
   
-$M ((M^\top)^(-1))^\top = ((M^\top)^(-1) M^\top)^\top = I^\top = I$  
-$((M^\top)^(-1))^\top M = (M^\top (M^\top)^(-1))^\top = I^\top = I$  
+$M ((M^\top)^{-1})^\top = ((M^\top)^{-1} M^\top)^\top = I^\top = I$  
+$((M^\top)^{-1})^\top M = (M^\top (M^\top)^{-1})^\top = I^\top = I$  
   
-Therefore, $M^(-1) = ((M^\top)^(-1))^\top$, which means  
-if $M^(-1) = M^\top$, then $M^(-1) = M^\top$  
+Therefore, $M^{-1} = ((M^\top)^{-1})^\top$, which means  
+if $M^{-1} = M^\top$, then $M^{-1} = M^\top$  
   
 In particular, for orthogonal matrices such as rotation matrices,  
 the inverse matrix is equal to the transpose matrix  
-$M^(-1) = M^\top$. This property is very important in reducing  
+$M^{-1} = M^\top$. This property is very important in reducing  
 the computational load of the transformation.  
   
 Here, the main calculations that the renderer performs are those  
@@ -422,7 +422,7 @@ Column-priority arrangement: vM
 This is the story from the perspective of the world.  
   
 With this as a premise,  
-$M^(-1) = M^\top$  
+$M^{-1} = M^\top$  
 $M^\top N^\top = (N M)^\top$  
   
 The reason that the renderer adopts column-priority instead of this is, as mentioned earlier,  
@@ -432,7 +432,7 @@ Column-priority arrangement: $v^\top M^\top = (M v)^\top = M' v'$
 This is a concept that is easily misunderstood, so please carefully consider the following.  
   
 The renderer performs calculations to display the final image,  
-so it is convenient for the renderer to **primarily handle** $M' = M^(-1) = M^\top$ **in column-major arrangement**.  
+so it is convenient for the renderer to **primarily handle** $M' = M^{-1} = M^\top$ **in column-major arrangement**.  
   
 To put this simply, the renderer's main function is to calculate the view matrix,  
 so when viewed from the perspective of the world matrix,  
