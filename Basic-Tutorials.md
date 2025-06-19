@@ -365,6 +365,77 @@ console.log(lm4.x); // Result: World[[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [
   
 ---
   
+# About row-major and column-major arrangement of rotation matrices 
+[Back to Table of contents](Home#table-of-contents)  
+  
+There are row-major and column-major arrangements for rotation matrices.  
+  
+To explain it simply,  
+row-major arrangement means that each local axis is arranged by row,  
+column-major arrangement means that each local axis is arranged by column.  
+  
+Also, mathematically, multiplication of vectors and matrices is called  
+inner product multiplication and is determined as follows.  
+  
+(each element of the row of a vector or matrix) x (each element of the column of a vector or matrix).  
+  
+This also involves the discussion of the world system and the view system.  
+  
+By mathematical definition, the world system is untransformed, and the view system  
+is the inverse matrix of the world system, that is, the optimized transpose matrix.  
+  
+When M is a regular matrix, $M^-1$ exists.  
+  
+$M^\top (M^-1)^\top = (M^-1 M)^\top = I^\top = I$  
+$(M^-1)^\top M^\top = (M M^-1)^\top = I^\top = I$  
+  
+In other words,  
+  
+$M ((M^\top)^-1)^\top = ((M^\top)^-1 M^\top)^\top = I^\top = I$  
+$((M^\top)^-1)^\top M = (M^\top (M^\top)^-1)^\top = I^\top = I$  
+  
+Therefore, $M^-1 = ((M^\top)^-1)^\top$, which means  
+if $M^-1 = M^\top$, then $M^-1 = M^\top$  
+  
+In particular, for orthogonal matrices such as rotation matrices,  
+the inverse matrix is equal to the transpose matrix  
+$M^-1 = M^\top$. This property is very important in reducing  
+the computational load of the transformation.  
+  
+Here, the main calculations that the renderer performs are those  
+that are displayed on the final screen, so it is convenient to handle the (transposed) view system.  
+  
+Going back to the definition of  
+(each element of a row in a vector or matrix) and (each element of a column in a vector or matrix),  
+  
+if a matrix M is the left operand, that is, in the case of operations such as Mv and MN,  
+M is (each element of a row in a vector or matrix) and you multiply it by something,  
+so row-priority arrangement is convenient.  
+  
+In other words, if you focus on M and consider its arrangement,  
+Row-priority arrangement: Mv  
+Column-priority arrangement: vM  
+This is the story from the perspective of the world.  
+  
+With this as a premise,  
+$M^-1 = M^\top$  
+$M^\top N^\top = (N M)^\top$  
+  
+The reason that the renderer adopts column-priority instead of this is, as mentioned earlier,  
+because it is a calculation that is displayed on the final screen, it is a (transposed) view system.  
+Row-priority arrangement: $M^\top v^\top = (v M)^\top　= v' M'$  
+Column-priority arrangement: $v^\top M^\top = (M v)^\top = M' v'$  
+This is a concept that is easily misunderstood, so please carefully consider the following.  
+  
+The renderer performs calculations to display the final image,  
+so it is convenient for the renderer to **primarily handle** $M' = M^-1 = M^\top$ **in column-major arrangement**.  
+  
+To put this simply, the renderer's main function is to calculate the view matrix,  
+so when viewed from the perspective of the world matrix,  
+the renderer's calculations are the transposed inverse matrix.  
+  
+---
+  
 #      * Homogeneous Coordinates & the bHomo Flag  
 [Back to Table of contents](Home#table-of-contents)  
   
