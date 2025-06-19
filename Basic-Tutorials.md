@@ -443,12 +443,12 @@ the renderer's calculations are the transposed inverse matrix.
 If we simplify this concept,  
   
 1.  
-Forward transform: $v'(out) = ROT \\{ M * v(in) \\}$  
-Inverse transform: $v(in) = ROT^{-1} \\{ M^\top * v'(out) \\}$  
+Forward transform: $v'(out) = ROTA \\{ M * v(in) \\}$  
+Inverse transform: $v(in) = ROTA^{-1} \\{ M^\top * v'(out) \\}$  
   
 2.  
-Forward transform: $v'(out) = ROT2 \\{ v(in) * M^\top \\}$  
-Inverse transform: $v(in) = ROT2^{-1} \\{ v'(out) * M \\}$  
+Forward transform: $v'(out) = ROTB \\{ v(in) * M^\top \\}$  
+Inverse transform: $v(in) = ROTB^{-1} \\{ v'(out) * M \\}$  
   
 That's it.  
   
