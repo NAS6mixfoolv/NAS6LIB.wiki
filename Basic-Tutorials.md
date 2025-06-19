@@ -475,6 +475,10 @@ In other words, the direction of the axis is generally required by the change in
 for expressing it and the need for its direction.  
 In other words, in terms of spreadsheets, it is a right-handed system,  
 but in terms of text flow, the left-handed system can be conveniently expressed.  
+Also, an easy way to distinguish between right-handed and left-handed systems  
+is to fix the direction of the x-axis as left to right and the direction of the y-axis as bottom to top,  
+and a right-handed system is one in which the direction of the z-axis is from back to front,  
+and a left-handed system is one in which the direction of the z-axis is from front to back.  
   
 ---
   
