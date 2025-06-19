@@ -470,7 +470,7 @@ The horizontal axis of a spreadsheet is naturally left to right and the vertical
 is naturally bottom to top, so to make the z-axis jump out of the plane, it is a right-handed system.  
 However, the vertical axis of a display plane, or text flow, is naturally top to bottom,  
 so this is a left-handed system. Also, as the medium for expressing characters shifted  
-from carving to writing, the order of text flow changed from right to left to left to left to right.  
+from carving to writing, the order of text flow changed from right to left to left to right.  
 In other words, the direction of the axis is generally required by the change in the medium  
 for expressing it and the need for its direction.  
 In other words, in terms of spreadsheets, it is a right-handed system,  
