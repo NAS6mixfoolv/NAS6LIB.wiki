@@ -378,9 +378,8 @@ To explain it simply,
 row-major arrangement means that each local axis is arranged by row,  
 column-major arrangement means that each local axis is arranged by column.  
   
-Also, mathematically, multiplication of vectors and matrices is called  
-inner product multiplication and is determined as follows.  
-  
+And mathematically, vector multiplication by a matrix is ​​determined as follows:  
+    
 (each element of the row of a vector or matrix) x (each element of the column of a vector or matrix).  
   
 This also involves the discussion of the world system and the view system.  
