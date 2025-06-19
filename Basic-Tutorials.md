@@ -440,6 +440,18 @@ To put this simply, the renderer's main function is to calculate the view matrix
 so when viewed from the perspective of the world matrix,  
 the renderer's calculations are the transposed inverse matrix.  
   
+If we simplify this concept,  
+  
+1.  
+Forward transform: $v'(out) = ROT { M * v(in) }$  
+Inverse transform: $v(in) = ROT^{-1} { M^\top * v'(out) }$  
+  
+2.  
+Forward transform: $v'(out) = ROT2 { v(in) * M^\top }$  
+Inverse transform: $v(in) = ROT2^{-1} { v'(out) * M }$  
+  
+That's it.  
+  
 ---
   
 #      * Homogeneous Coordinates & the bHomo Flag  
