@@ -451,6 +451,8 @@ Forward transform: $v'(out) = ROTB \\{ v(in) * M^\top \\}$
 Inverse transform: $v(in) = ROTB^{-1} \\{ v'(out) * M \\}$  
   
 That's it.  
+This is a combination of the difference in the order of multiplication between  
+ROTA and ROTB and the difference between forward and inverse transformations.  
   
 ---
   
