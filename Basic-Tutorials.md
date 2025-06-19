@@ -426,6 +426,7 @@ $M^\top N^\top = (N M)^\top$
   
 The reason that the renderer adopts column-priority instead of this is, as mentioned earlier,  
 because it is a calculation that is displayed on the final screen, it is a (transposed) view system.  
+Here's the story told by the view matrix.  
 Row-priority arrangement: $M^\top v^\top = (v M)^\top　= v' M'$  
 Column-priority arrangement: $v M = (M v) = M'^\top v'^\top$  
 This is a concept that is easily misunderstood, so please carefully consider the following.  
