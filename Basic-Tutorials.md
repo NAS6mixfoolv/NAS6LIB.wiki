@@ -387,7 +387,7 @@ This also involves the discussion of the world system and the view system.
 By mathematical definition, the world system is untransformed, and the view system  
 is the inverse matrix of the world system, that is, the optimized transpose matrix.  
   
-When M is a regular matrix, $M^-1$ exists.  
+When M is a regular matrix, $M^{-1}$ exists.  
   
 $M^\top (M^{-1})^\top = (M^{-1} M)^\top = I^\top = I$  
 $(M^{-1})^\top M^\top = (M M^{-1})^\top = I^\top = I$  
