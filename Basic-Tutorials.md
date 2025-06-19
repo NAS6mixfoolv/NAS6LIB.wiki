@@ -453,6 +453,8 @@ Inverse transform: $v(in) = ROTB^{-1} \\{ v'(out) * M \\}$
 That's it.  
 This is a combination of the difference in the order of multiplication between  
 ROTA and ROTB and the difference between forward and inverse transformations.  
+Of these, the view matrix-based inverse transformation is convenient from the perspective of the renderer,  
+while the world matrix-based forward transformation is convenient from the perspective of the library user.  
   
 ---
   
