@@ -416,8 +416,8 @@ M is (each element of a row in a vector or matrix) and you multiply it by someth
 so row-priority arrangement is convenient.  
   
 In other words, if you focus on M and consider its arrangement,  
-Row-priority arrangement: Mv  
-Column-priority arrangement: vM  
+Row-priority arrangement: $Mv$  
+Column-priority arrangement: $vM^\top$  
 This is the story from the perspective of the world.  
   
 With this as a premise,  
@@ -427,7 +427,7 @@ $M^\top N^\top = (N M)^\top$
 The reason that the renderer adopts column-priority instead of this is, as mentioned earlier,  
 because it is a calculation that is displayed on the final screen, it is a (transposed) view system.  
 Row-priority arrangement: $M^\top v^\top = (v M)^\top　= v' M'$  
-Column-priority arrangement: $v^\top M^\top = (M v)^\top = M' v'$  
+Column-priority arrangement: $v M = (M v) = M'^\top v'^\top$  
 This is a concept that is easily misunderstood, so please carefully consider the following.  
   
 Since the renderer is the calculation that is ultimately displayed on the screen,  
