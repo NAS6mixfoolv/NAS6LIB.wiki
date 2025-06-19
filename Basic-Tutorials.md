@@ -368,6 +368,10 @@ console.log(lm4.x); // Result: World[[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [
 # About row-major and column-major arrangement of rotation matrices 
 [Back to Table of contents](Home#table-of-contents)  
   
+NAS6LIB uses row-major matrix arrangement,  
+but many renderers use column-major matrix arrangement.  
+I will explain the differences in their calculation applications.  
+  
 There are row-major and column-major arrangements for rotation matrices.  
   
 To explain it simply,  
