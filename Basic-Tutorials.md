@@ -482,6 +482,10 @@ is to fix the direction of the x-axis as left to right and the direction of the 
 and a right-handed system is one in which the direction of the z-axis is from back to front,  
 and a left-handed system is one in which the direction of the z-axis is from front to back.  
   
+Note:
+In 3DCG, you must first check whether you or the other person is referring to  
+the world matrix or the view matrix, otherwise you will encounter the first conflict of perception.  
+  
 ---
   
 #      * Homogeneous Coordinates & the bHomo Flag  
