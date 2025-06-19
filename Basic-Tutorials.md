@@ -431,8 +431,10 @@ Row-priority arrangement: $M^\top v^\top = (v M)^\top　= v' M'$
 Column-priority arrangement: $v^\top M^\top = (M v)^\top = M' v'$  
 This is a concept that is easily misunderstood, so please carefully consider the following.  
   
-The renderer performs calculations to display the final image,  
-so it is convenient for the renderer to **primarily handle** $M' = M^{-1} = M^\top$ **in column-major arrangement**.  
+Since the renderer is the calculation that is ultimately displayed on the screen,  
+**it is convenient for a renderer that mainly handles the view matrix to mainly handle**  
+$M' = M^-1 = M^\top$ **in the calculation**  
+but the reverse relationship is convenient when mainly handling the world matrix.  
   
 To put this simply, the renderer's main function is to calculate the view matrix,  
 so when viewed from the perspective of the world matrix,  
