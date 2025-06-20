@@ -374,6 +374,15 @@ Also noteworthy is that a vector or matrix acting as the left operand is multipl
 by a vector or matrix acting as the right operand. This comes from the experience of  
 operator overloading in C# managed code, and comes from the programming convention of  
 calling a member function from the class entity of the left operand.  
+  
+Note:  
+In NAS6LIB, in  
+N6LVector.Mul(N6LVector or N6LMatrix etc = rh)  
+N6LMatrix.Mul(N6LVector or N6LMatrix etc = rh),  
+lh uses the stored row vector as is,  
+but rh takes the column vector obtained after transposing  
+and implements the multiplication of those vectors.  
+  
 I will explain the differences in their calculation applications.  
   
 There are row-major and column-major arrangements for rotation matrices.  
