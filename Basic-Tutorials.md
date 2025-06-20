@@ -512,6 +512,14 @@ often designed primarily for the view, not the world. Therefore, it's frequently
 to calculate the inverse matrix (i.e., the transpose) and then transpose it again when necessary.  
 This understanding is extremely useful when creating programmable shaders.  
   
+The reason why the renderer adopts a column-major matrix arrangement is  
+  
+inverse transformation: v(in) = ROTA^-1{ M^T v'(out) }  
+  
+It is an inverse matrix, i.e. a transposed matrix, to be drawn on the screen as a view,  
+so if the arrangement is column-major, it will end up being row-major,  
+which is advantageous for two-dimensional arrays.  
+  
 Furthermore, if we delve deeper into this discussion, we will inevitably arrive at the question of  
 why the direction of the cross product was determined to be left-handed or right-handed.  
   
