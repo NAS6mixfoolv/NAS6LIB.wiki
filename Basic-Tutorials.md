@@ -370,6 +370,10 @@ console.log(lm4.x); // Result: World[[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [
   
 NAS6LIB uses row-major matrix arrangement,  
 but many renderers use column-major matrix arrangement.  
+Also noteworthy is that a vector or matrix acting as the left operand is multiplied  
+by a vector or matrix acting as the right operand. This comes from the experience of  
+operator overloading in C# managed code, and comes from the programming convention of  
+calling a member function from the class entity of the left operand.  
 I will explain the differences in their calculation applications.  
   
 There are row-major and column-major arrangements for rotation matrices.  
