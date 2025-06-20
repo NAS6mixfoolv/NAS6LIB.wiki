@@ -467,9 +467,11 @@ the renderer's calculations are the transposed inverse matrix.
     * **Meaning of 1.**: The view system and the world system are in an inverse, "face-to-face" relationship.  
     Imagine you place a figure on a desk facing you. If you are describing the scene from  
     the view system's perspective (your eye), the figure's coordinate system is the world coordinate system.  
-    Conversely, if you are defining the scene from the world system's perspective (the desk's inherent coordinate system),  
-    your eye's coordinate system becomes the view system. The signs of the local axes can appear reversed depending on  
-    which system you are currently considering. It's crucial to confirm which perspective (world or view) is being discussed first,  
+    Conversely, if you define a scene from a world-frame perspective (a coordinate system specific to your desk),  
+    then the world-frame perspective becomes the viewpoint frame, and your eye's coordinate system  
+    becomes the world frame.  The signs of the local axes can appear reversed depending on  
+    which system you are currently considering. It's crucial to confirm which  
+    perspective (world or view) is being discussed first,  
     otherwise, your understanding might be completely opposite.  
 2.  **Left-Handed vs. Right-Handed Coordinate Systems**: These systems have an inverse relationship,  
     particularly concerning the direction of the Z-axis.  
