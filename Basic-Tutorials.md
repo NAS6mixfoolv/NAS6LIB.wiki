@@ -386,6 +386,13 @@ This also involves the discussion of the world system and the view system.
   
 By mathematical definition, the world system is untransformed, and the view system  
 is the inverse matrix of the world system, that is, the optimized transpose matrix.  
+To put it more simply, the world system and the view system are in an inverse relationship,  
+facing each other directly. If you place a figure on a desk facing you, if you are  
+in the view system coordinate system, the figure's coordinate system is the world coordinate system,  
+and if you are in the world system coordinate system, the figure's coordinate system is the view system.  
+The relationship between the signs of the local axes can be reversed. If you don't confirm this first,  
+you'll just end up talking the other way around.  
+Here I will explain from the perspective of the world, which is the opposite of the general view perspective.　　
   
 When M is a regular matrix, $M^{-1}$ exists.  
   
