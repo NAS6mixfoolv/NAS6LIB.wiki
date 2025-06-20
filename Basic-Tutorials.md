@@ -460,31 +460,57 @@ To put this simply, the renderer's main function is to calculate the view matrix
 so when viewed from the perspective of the world matrix,  
 the renderer's calculations are the transposed inverse matrix.  
   
-If we simplify this concept,  
+**Here are the key "inverse relationships" in 3D graphics that often cause confusion:**  
+  
+1.  **View Matrix and World Matrix**: The view matrix is the inverse of the world matrix,  
+    which for orthogonal matrices (like rotation matrices) is equivalent to its transpose.  
+    * **Meaning of 1.**: The view system and the world system are in an inverse, "face-to-face" relationship.  
+    Imagine you place a figure on a desk facing you. If you are describing the scene from  
+    the view system's perspective (your eye), the figure's coordinate system is the world coordinate system.  
+    Conversely, if you are defining the scene from the world system's perspective (the desk's inherent coordinate system),  
+    your eye's coordinate system becomes the view system. The signs of the local axes can appear reversed depending on  
+    which system you are currently considering. It's crucial to confirm which perspective (world or view) is being discussed first,  
+    otherwise, your understanding might be completely opposite.  
+2.  **Left-Handed vs. Right-Handed Coordinate Systems**: These systems have an inverse relationship,  
+    particularly concerning the direction of the Z-axis.  
+3.  **Order of Multiplication and Transposition**: The order in which a vector or matrix is multiplied  
+    by another matrix often involves a transpose relationship depending on the convention  
+    (e.g., row-major vs. column-major, pre-multiplication vs. post-multiplication).  
+  
+**Note on NAS6LIB's Implementation:**  
+In NAS6LIB, for operations like  
+`N6LVector.Mul(N6LVector or N6LMatrix etc = rh)` and  
+`N6LMatrix.Mul(N6LVector or N6LMatrix etc = rh)`:  
+The left-hand operand (`lh`, the object calling the method) directly uses its stored row vectors.  
+The right-hand operand (`rh`) is internally transposed to obtain its column vectors before the multiplication.  
+The multiplication is then performed as a dot product between these vectors.  
+  
+Considering these points, here is a simplified concept:  
   
 1.  
 Forward transform: $v'(out) = ROTA \\{ M * v(in) \\}$  
-↑ Explanations from the perspective of the developer library user are mainly focused on world matrices  
+↑ Explanations from the perspective of the developer/library user are mainly focused on world matrices.  
 Inverse transform: $v(in) = ROTA^{-1} \\{ M^\top * v'(out) \\}$  
-↑ Explanations from the perspective of the renderer are mainly focused on view matrices  
+↑ Explanations from the perspective of the renderer are mainly focused on view matrices.  
   
-2.  
+2.
 Forward transform: $v'(out) = ROTB \\{ v(in) * M^\top \\}$  
 Inverse transform: $v(in) = ROTB^{-1} \\{ v'(out) * M \\}$  
   
-That's it.  
-The difference between ROTA and ROTB is whether the multiplication of the argument input against the main matrix  
-is ​​done from the right or from the left, and the difference between forward and inverse transforms is  
-whether the output is calculated from the input or the input is inferred from the output.  
-Of these, the view matrix-based inverse transformation is convenient from the perspective of the renderer,  
-while the world matrix-based forward transformation is convenient from the perspective of the library user.  
-So, even though you can get the world matrix from the camera or the world matrix of an object  
-in both ThreeJS and X3DOM, the APIs provided by the renderer for matrix multiplication  
-and other operations are still often provided primarily for the view, not the world,  
-so it's more efficient to calculate the inverse matrix, i.e. the transpose,  
-and then transpose when necessary. This understanding is extremely useful  
-when creating programmable shaders.  
-Furthermore, if we delve deeper into this discussion, we will end up asking  
+The difference between ROTA and ROTB lies in whether the multiplication of the argument  
+input against the main matrix is performed from the right (post-multiplication)  
+or from the left (pre-multiplication). The difference between forward and inverse transforms  
+is whether the output is calculated from the input (forward) or the input is inferred from the output (inverse).  
+
+Of these, the view matrix-based inverse transformation is convenient from the renderer's perspective,  
+while the world matrix-based forward transformation is convenient from the library user's perspective. T 
+hus, even though you can retrieve the world matrix for cameras or objects in both ThreeJS and X3DOM,  
+the APIs provided by renderers for matrix multiplication and other operations are still  
+often designed primarily for the view, not the world. Therefore, it's frequently more efficient  
+to calculate the inverse matrix (i.e., the transpose) and then transpose it again when necessary.  
+This understanding is extremely useful when creating programmable shaders.  
+  
+Furthermore, if we delve deeper into this discussion, we will inevitably arrive at the question of  
 why the direction of the cross product was determined to be left-handed or right-handed.  
   
 * **Why is there a left-handed system when physics is all right-handed?**  
