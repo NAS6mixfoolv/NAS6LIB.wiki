@@ -376,7 +376,7 @@ operator overloading in C# managed code, and comes from the programming conventi
 calling a member function from the class entity of the left operand.  
   
 Note:  
-In NAS6LIB, in  
+In NAS6LIB,  
 N6LVector.Mul(N6LVector or N6LMatrix etc = rh)  
 N6LMatrix.Mul(N6LVector or N6LMatrix etc = rh),  
 lh uses the stored row vector as is,  
