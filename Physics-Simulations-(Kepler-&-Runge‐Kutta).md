@@ -11,6 +11,15 @@ which leverages X3DOM for 3D rendering and custom JavaScript libraries (NAS6LIB)
 You can explore the solar system dynamics using two distinct orbital calculation methods: the faster,  
 approximate Keplerian Equations and the more accurate, computationally intensive N-body Runge-Kutta Method.  
   
+
+* **Requirements for realizing a relativistic gravitational multi-body simulator**  
+  
+1. Relativistic correction terms are taken into account  
+2. The integration method is realized using the Runge-Kutta method because it is accurate to the level of relativity  
+3. The velocity and acceleration composition laws are implemented based on relativity theory  
+  
+I believe that the above are necessary requirements, and NAS6LIB implements them.  
+  
 * **the satellite overview**  
   
 This demo can create one gravity source and 10 satellites.  
