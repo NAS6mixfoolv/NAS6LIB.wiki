@@ -11,7 +11,10 @@ which leverages X3DOM for 3D rendering and custom JavaScript libraries (NAS6LIB)
 You can explore the solar system dynamics using two distinct orbital calculation methods: the faster,  
 approximate Keplerian Equations and the more accurate, computationally intensive N-body Runge-Kutta Method.  
   
-
+NAS6LIB aims to go beyond existing frameworks and perform truly advanced simulations 　
+that take into account relativistic effects. To achieve this goal, 　
+we have summarized the following requirements:　　
+　　
 * **Requirements for realizing a relativistic gravitational multi-body simulator**  
   
 1. Relativistic correction terms are taken into account  
@@ -19,6 +22,22 @@ approximate Keplerian Equations and the more accurate, computationally intensive
 3. The velocity and acceleration composition laws are implemented based on relativity theory  
   
 I believe that the above are necessary requirements, and NAS6LIB implements them.  
+  
+* **About the N6LRngKt class**  
+  
+The N6LRngKt class encapsulates the integration method for the Runge-Kutta method,  
+I will avoid giving a detailed explanation at this stage, but to briefly explain  
+the velocity composition law The N6LRngKt.VelocityAdd3D(v0, v1) member function  
+is called to calculate it,  
+  
+v0 is the left operand that is added,  
+v1 is the right operand that is added,  
+  
+The relativistic velocity composition law is relatively simple in  
+that the composition law for X boost is v0 and v1 are rotated by $-\theta$  
+as the angle $\theta$ between v1 and the global X axis,  
+and the composition law is applied as the X boost of v1,  
+and then rotated by $\theta$ to return it to its original state.  
   
 * **the satellite overview**  
   
@@ -1249,6 +1268,9 @@ function UpdateFrameRelative() {
 }
 
 ```  
+  
+---
+
   
 ---
   
