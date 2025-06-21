@@ -30,8 +30,8 @@ I will avoid giving a detailed explanation at this stage, but to briefly explain
 the velocity composition law The N6LRngKt.VelocityAdd3D(v0, v1) member function  
 is called to calculate it,  
   
-v0 is the left operand that is added,  
-v1 is the right operand that is added,  
+v0 is the left operand being added.  
+v1 is the right operand performing the addition.  
   
 The relativistic velocity composition law is relatively simple in  
 that the composition law for X boost is v0 and v1 are rotated by $-\theta$  
