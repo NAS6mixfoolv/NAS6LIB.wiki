@@ -73,6 +73,7 @@ function GLoop(id){
 ---
   
 # Class design is based on the idea of ​​binary operators in managed classes  
+[Back to Table of contents](Home#table-of-contents)  
   
 ```JavaScript
 ret = lh.MyMethod(rh);
