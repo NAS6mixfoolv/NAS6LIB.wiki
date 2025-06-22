@@ -87,7 +87,7 @@ so the left hand operand is not just an entity for calling a method,
 but the fact that it is the initial setting for that method makes it very convenient to use.  
 JavaScript does not have multiple definitions (overloading) in the strict sense,  
 but by using the typename property,  
-you can simply implement polymorphic behavior** according to the argument type like this.  
+you can simply implement **polymorphic behavior** according to the argument type like this.  
   
 ```JavaScript
 
