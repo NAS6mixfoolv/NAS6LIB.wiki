@@ -71,7 +71,58 @@ function GLoop(id){
 
 ```
 ---
-    
+  
+# Class design is based on the idea of ​​binary operators in managed classes  
+  
+```JavaScript
+
+ret = lh.MyMethod(rh);
+
+```
+  
+Binary operators in managed classes have clearly defined left and right hand operands,  
+the left hand operand is the main part of the member function, this or me,  
+and there is a provision that the right hand operand acts on it,  
+so the left hand operand is not just an entity for calling a method,  
+but the fact that it is the initial setting for that method makes it very convenient to use.  
+JavaScript does not have multiple definitions (overloading) in the strict sense,  
+but by using the typename property,  
+you can simply implement polymorphic behavior** according to the argument type like this.  
+  
+```JavaScript
+
+class TypeA {
+...
+
+  MyAdd(rh) {
+    var ret = new TypeA();
+    if(rh && rh.typename == "TypeA"){
+      ret = new TypeA(this);
+      // Write the processing when rh is TypeA here
+      return ret;
+    }
+    else if(rh && rh.typename == "TypeB"){
+      ret = new TypeA(this);
+      // Write the processing when rh is TypeB here
+      return ret;
+    }
+    // else ...
+    return ret;
+  };
+
+...
+}
+
+//User uses
+ret = lh.MyAdd(rh);
+
+```
+  
+This way of writing allows you to automatically assign the behavior of MyAdd according  
+to the class of rh and also makes it simple to write.  
+  
+---
+  
 #    * Optimization Tips  
 [Back to Table of contents](Home#table-of-contents)  
   
