@@ -92,6 +92,38 @@ you can simply implement **polymorphic behavior** according to the argument type
 ```JavaScript
 
 class TypeA {
+
+  constructor(rh, ...) {
+
+    this.typename = "TypeA";
+
+...
+
+  }
+
+...
+
+  MyAdd(rh) {
+    var ret = new TypeA();
+    if(rh && rh.typename == "TypeA"){
+      ret = new TypeA(this);
+      // Write the processing when rh is TypeA here
+      return ret;
+    }
+    else if(rh && rh.typename == "TypeB"){
+      ret = new TypeA(this);
+      // Write the processing when rh is TypeB here
+      return ret;
+    }
+    // else ...
+    return ret;
+  };
+
+...
+
+}
+
+class TypeA {
 ...
 
   MyAdd(rh) {
