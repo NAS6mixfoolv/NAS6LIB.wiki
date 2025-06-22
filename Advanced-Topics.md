@@ -97,12 +97,12 @@ class TypeA {
   MyAdd(rh) {
     var ret = new TypeA();
     if(rh && rh.typename === "TypeA"){
-      ret = new TypeA(this);
+      ret = new TypeA(this); //Used as lh and return value
       // Write the processing when rh is TypeA here
       return ret;
     }
     else if(rh && rh.typename === "TypeB"){
-      ret = new TypeA(this);
+      ret = new TypeA(this); //Used as lh and return value
       // Write the processing when rh is TypeB here
       return ret;
     }
