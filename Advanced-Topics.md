@@ -78,12 +78,12 @@ function GLoop(id){
 ret = lh.MyMethod(rh);
 ```
 In managed class design, basing your approach on the concept of binary operators provides a powerful and intuitive framework.  
-This involves clearly defining left-hand operands (lh) and right-hand operands (rh).  
-The left-hand operand is considered the primary actor or "main part" of the member function,  
-typically represented by this (or me in some contexts). The right-hand operand is then defined  
+This involves clearly defining **left-hand operands (lh)** and **right-hand operands (rh)**.  
+The **left-hand operand** is considered the primary actor or "main part" of the member function,  
+typically represented by this (or me in some contexts). The **right-hand operand** is then defined  
 as the entity that acts upon, or is processed by, the left-hand operand.  
 This structure is incredibly convenient because the left-hand operand isn't just the object calling the method;  
-it also serves as the initial context or setting for that method's operation.  
+it also serves as the **initial context or setting** for that method's operation.  
   
 While JavaScript doesn't support traditional method overloading  
 (where function behavior automatically differs based on argument types),  
@@ -125,7 +125,7 @@ var ret = lh.MyAdd(rh);
 This approach allows you to automatically branch MyAdd's behavior based on the class of rh,  
 all while maintaining a simple and clear code structure.  
   
-Practical Application Example  
+**Practical Application Example**  
 Consider the following examples using N6LVector (Vector) and N6LMatrix (Matrix) classes:  
   
 ```JavaScript
@@ -141,12 +141,12 @@ var ret4 = m1.Mul(v1);
 ```
 In the examples above, the clear definition of left-hand and right-hand operands dictates the operation:  
   
-ret1 = v1.Mul(v2); means multiplication of two vectors  
+ret1 = v1.Mul(v2); means **multiplication of two vectors**  
 (e.g., dot product, cross product depending on implementation).  
-ret2 = v1.Mul(m1); means multiplication of a vector by a matrix from its right side  
+ret2 = v1.Mul(m1); means **multiplication of a vector by a matrix from its right side**  
 (vector-matrix multiplication).  
-ret3 = m1.Mul(m2); means multiplication of two matrices.  
-ret4 = m1.Mul(v1); means multiplication of a matrix by a vector from its right side  
+ret3 = m1.Mul(m2); means **multiplication of two matrices**.  
+ret4 = m1.Mul(v1); means **multiplication of a matrix by a vector from its right side**  
 (matrix-vector multiplication).  
 This demonstrates how adhering to the binary operator concept in your class design leads to  
 highly intuitive and readable code, especially in contexts like physics simulations  
