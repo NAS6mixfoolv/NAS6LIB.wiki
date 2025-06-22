@@ -130,6 +130,23 @@ ret = lh.MyAdd(rh);
   
 This way of writing allows you to automatically assign the behavior of MyAdd according  
 to the class of rh and also makes it simple to write.  
+
+```JavaScript
+var v1 = new N6LVector([1,2,3,4],true);
+var v2 = new N6LVector([1,5,6,7],true);
+var m1 = new N6LMatrix(4).UnitMat();
+var m2 = new N6LMatrix([[1,0,0,0],[0,0,0,1],[0,0,1,0],[0,-1,0,0]]);
+var ret1 = v1.Mul(v2);
+var ret2 = v1.Mul(m1);
+var ret3 = m1.Mul(m2);
+var ret4 = m1.Mul(v1);
+```
+  
+In this way, in the above example,  
+ret1 means multiplication of vectors,  
+ret2 means multiplication of a matrix from the right side of a vector,  
+ret3 means multiplication of matrices,  
+ret4 means multiplication of a vector from the right side of a matrix.  
   
 ---
   
