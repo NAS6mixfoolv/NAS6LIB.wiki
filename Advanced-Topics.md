@@ -75,78 +75,82 @@ function GLoop(id){
 # Class design is based on the idea of ​​binary operators in managed classes  
   
 ```JavaScript
-
 ret = lh.MyMethod(rh);
-
 ```
+In managed class design, basing your approach on the concept of binary operators provides a powerful and intuitive framework.  
+This involves clearly defining left-hand operands (lh) and right-hand operands (rh).  
+The left-hand operand is considered the primary actor or "main part" of the member function,  
+typically represented by this (or me in some contexts). The right-hand operand is then defined  
+as the entity that acts upon, or is processed by, the left-hand operand.  
+This structure is incredibly convenient because the left-hand operand isn't just the object calling the method;  
+it also serves as the initial context or setting for that method's operation.  
   
-Binary operators in managed classes have clearly defined left and right hand operands,  
-the left hand operand is the main part of the member function, this or me,  
-and there is a provision that the right hand operand acts on it,  
-so the left hand operand is not just an entity for calling a method,  
-but the fact that it is the initial setting for that method makes it very convenient to use.  
-JavaScript does not have multiple definitions (overloading) in the strict sense,  
-but by using the typename property,  
-you can simply implement **polymorphic behavior** according to the argument type like this.  
+While JavaScript doesn't support traditional method overloading  
+(where function behavior automatically differs based on argument types),  
+you can elegantly implement polymorphic behavior using a property like typename  
+for type identification, as shown in this example:  
   
 ```JavaScript
 
 class TypeA {
-
-  constructor(rh, ...) {
-
+  constructor(...) {
     this.typename = "TypeA";
-
-...
-
+    // ... constructor logic ...
   }
 
-...
-
   MyAdd(rh) {
-    var ret = new TypeA();
-    if(rh && rh.typename === "TypeA"){
-      ret = new TypeA(this); //Used as lh and return value
-      // Write the processing when rh is TypeA here
+    var ret; // Declare ret here
+
+    if (rh && rh.typename === "TypeA") {
+      ret = new TypeA(this); // Use 'this' (lh) as part of the new object's initialization
+      // Process when rh is TypeA
+      return ret;
+    } else if (rh && rh.typename === "TypeB") {
+      ret = new TypeA(this); // Use 'this' (lh) as part of the new object's initialization
+      // Process when rh is TypeB
       return ret;
     }
-    else if(rh && rh.typename === "TypeB"){
-      ret = new TypeA(this); //Used as lh and return value
-      // Write the processing when rh is TypeB here
-      return ret;
-    }
-    // else ...
-    return ret;
-  };
-
-...
-
+    // Handle other types or throw an error for unsupported types
+    // For example: throw new Error("Unsupported operand type");
+    return ret; // Or handle default/error case
+  }
 }
 
-//User uses
-ret = lh.MyAdd(rh);
-
+// User usage example
+var lh = new TypeA(...);
+var rh = new TypeA(...); // or new TypeB(...)
+var ret = lh.MyAdd(rh);
 ```
-  
-This way of writing allows you to automatically assign the behavior of MyAdd according  
-to the class of rh and also makes it simple to write.  
 
+This approach allows you to automatically branch MyAdd's behavior based on the class of rh,  
+all while maintaining a simple and clear code structure.  
+  
+Practical Application Example  
+Consider the following examples using N6LVector (Vector) and N6LMatrix (Matrix) classes:  
+  
 ```JavaScript
-var v1 = new N6LVector([1,2,3,4],true);
-var v2 = new N6LVector([1,5,6,7],true);
-var m1 = new N6LMatrix(4).UnitMat();
-var m2 = new N6LMatrix([[1,0,0,0],[0,0,0,1],[0,0,1,0],[0,-1,0,0]]);
+var v1 = new N6LVector([1,2,3,4],true); // Vector instance
+var v2 = new N6LVector([1,5,6,7],true); // Another Vector instance
+var m1 = new N6LMatrix(4).UnitMat(); // Matrix instance (e.g., a 4x4 Identity Matrix)
+var m2 = new N6LMatrix([[1,0,0,0],[0,0,0,1],[0,0,1,0],[0,-1,0,0]]); // Another Matrix instance
+
 var ret1 = v1.Mul(v2);
 var ret2 = v1.Mul(m1);
 var ret3 = m1.Mul(m2);
 var ret4 = m1.Mul(v1);
 ```
+In the examples above, the clear definition of left-hand and right-hand operands dictates the operation:  
   
-In this way, in the above example,  
-ret1 means multiplication of vectors,  
-ret2 means multiplication of a matrix from the right side of a vector,  
-ret3 means multiplication of matrices,  
-ret4 means multiplication of a vector from the right side of a matrix.  
+ret1 = v1.Mul(v2); means multiplication of two vectors  
+(e.g., dot product, cross product depending on implementation).  
+ret2 = v1.Mul(m1); means multiplication of a vector by a matrix from its right side  
+(vector-matrix multiplication).  
+ret3 = m1.Mul(m2); means multiplication of two matrices.  
+ret4 = m1.Mul(v1); means multiplication of a matrix by a vector from its right side  
+(matrix-vector multiplication).  
+This demonstrates how adhering to the binary operator concept in your class design leads to  
+highly intuitive and readable code, especially in contexts like physics simulations  
+where various types of mathematical operations are common.  
   
 ---
   
