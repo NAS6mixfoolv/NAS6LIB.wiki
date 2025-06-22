@@ -33,11 +33,9 @@ is called to calculate it,
 v0 is the left operand being added.  
 v1 is the right operand performing the addition.  
   
-The relativistic velocity composition law is relatively simple in  
-that the composition law for X boost is v0 and v1 are rotated by $-\theta$  
-as the angle $\theta$ between v1 and the global X axis,  
-and the composition law is applied as the X boost of v1,  
-and then rotated by $\theta$ to return it to its original state.  
+The relativistic velocity blending law is relatively simple, and the X-boost blending law is  
+to rotate v0 and v1 by $-\theta$, which is the angle $\theta$ between v1 and the global X-axis,  
+apply the blending law as the X-boost of v1, and then rotate $\theta$ back to the original state.  
   
 * **the satellite overview**  
   
