@@ -60,6 +60,8 @@ NAS6LIBは精密な数値計算に特化しており、その多くは3DCGや物
   
 ### Wiki内部リンク  
   
+* [English version 英語版](Home)  
+  
 * [リリースノート](Release-Notes-Japanese#release-notes)  
 * [NAS6LIB_2_1_1](Release-Notes-Japanese#nas6lib_2_1_1)  
 * [NAS6LIB_2_1_2](Release-Notes-Japanese#nas6lib_2_1_2)  
