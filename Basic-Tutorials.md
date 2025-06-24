@@ -28,8 +28,9 @@ Please scroll up a little to see the project template.
   
   * **1. Load the Library**  
   
-Include the necessary JavaScript files in your HTML. You'll typically need `vector.js` as core components.  
-Add other modules like `matrix.js`, `quaternion.js`, `planet.js`, etc., as needed for your specific use case.  
+Include the necessary JavaScript files in your HTML.  
+Add other modules like `vector.js`, `matrix.js`, `quaternion.js`, `planet.js`, etc.,  
+as needed for your specific use case.  
   
 HTML  
 ```HTML  
