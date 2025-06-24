@@ -1,5 +1,5 @@
 # カスタム ThreeJS シェーダー  
-[目次に戻る](Home-Japanese#目次)  
+[目次に戻る](Home‐Japanese#目次)  
   
 このセクションでは、人気の JavaScript 3D ライブラリである Three.js 用に開発されたカスタムシェーダーを紹介します。  
 これらのシェーダーは、高度なレンダリング効果を実現することで、Three.js の視覚効果を強化します。  
@@ -8,7 +8,7 @@
 ---
   
 # TransparentShader.js  
-[目次に戻る](Home-Japanese#目次)  
+[目次に戻る](Home‐Japanese#目次)  
 [TransCube.htm　デモ（外部リンク）](https://nas6.net/javascripts/threejs/examples/TransCube.htm)  
 [earth3js.htm　デモ（外部リンク）](https://nas6.net/javascripts/threejs/examples/earth3js.htm)  
 [TransparentShader.js 解説（外部リンク）](https://nas6.net/prg3js002.htm)  
@@ -21,7 +21,7 @@ TransparentShader.js は、Three.js 内でさまざまな透明効果を実現�
 ---
   
 # WaterPlane.js  
-[目次に戻る](Home-Japanese#目次)  
+[目次に戻る](Home‐Japanese#目次)  
 [WaterPlaneTest.htm デモ (外部リンク)](https://nas6.net/javascripts/threejs/examples/WaterPlaneTest.htm)  
 [MijuBubble.htm デモ (外部リンク)](https://nas6.net/javascripts/threejs/examples/MijuBubble.htm)  
 [WaterPlane.js 解説 (外部リンク)](https://nas6.net/prg3js001.htm)  
@@ -34,5 +34,5 @@ WaterPlane.js は、Three.js でリアルな水面をレンダリングするた
   
 ---
   
-[目次に戻る](Home-Japanese#目次)  
+[目次に戻る](Home‐Japanese#目次)  
 [NAS6LIB リポジトリに戻る [Wiki 外のリンク]](https://github.com/NAS6mixfoolv/NAS6LIB/)  
