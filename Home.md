@@ -60,7 +60,7 @@ Expressing the water surface using Fresnel reflection
   
 ### Wiki Internal Links  
   
-* [Japanese version 日本語版](Home‐Japanese)  
+* [Japanese version 日本語版](Home-Japanese)  
   
 * [Release Notes](Release-Notes#release-notes)  
   * [NAS6LIB_2_1_1](Release-Notes#nas6lib_2_1_1)  
