@@ -24,7 +24,7 @@
     * [DeepRelativityDiscussion.md [Wiki外へのリンク]](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/DeepRelativityDiscussion.md) : Deep Relativityに関するディスカッション  
   
 * **高度なドキュメント** : カスタムシェーダーの使用など、専門知識  
-* [カスタムThreeJS シェーダー](Custom-ThreeJS-Shaders-Japanese)  
+  * [カスタムThreeJS シェーダー](Custom‐ThreeJS‐Shaders‐Japanese)  
   * **関連記事** : 基礎を学んだ後にさらに深く掘り下げるべき重要な点  
     * [高度なトピック](Advanced‐Topics‐Japanese)  
   
