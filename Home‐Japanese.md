@@ -80,7 +80,7 @@ NAS6LIBは精密な数値計算に特化しており、その多くは3DCGや物
     * [転置、逆行列 (行列)](Basic‐Tutorials‐Japanese#-転置逆行列-matrix)  
     * [座標変換の基本](Basic‐Tutorials‐Japanese#-座標変換の基本)  
     * [回転、平行移動、スケール行列の作成と適用](Basic‐Tutorials‐Japanese#-回転平行移動スケール行列の作成と適用)  
-    * [ローカル座標とワールド座標間の変換]座標](Basic‐Tutorials‐Japanese#-ローカル座標とワールド座標の変換)  
+    * [ローカル座標とワールド座標間の変換](Basic‐Tutorials‐Japanese#-ローカル座標とワールド座標の変換)  
     * [回転行列の行優先と列優先の配置について](Basic‐Tutorials‐Japanese#回転行列の行優先と列優先の配置について)  
     * [同次座標とbHomoフラグ](Basic‐Tutorials‐Japanese#-同次座標と-bhomo-フラグ)  
     * [NAS6LIBにおける同次座標の特別な配置が計算上問題ないことの証明](Basic‐Tutorials‐Japanese#nas6libにおける同次座標の特別な配置が計算上問題ないことの証明)  
