@@ -53,7 +53,7 @@ console.log(v3.x); // 結果: [4, 6]
 ---  
   
 # 行列とベクトル（基本演算）  
-[目次に戻る](Home-Japanese#目次)  
+[目次に戻る](Home‐Japanese#目次)  
   
 # * N6LMatrix と N6LVector の基本  
   
@@ -72,7 +72,7 @@ HTML
 ---  
   
 # * 作成、初期化  
-[目次に戻る](Home-Japanese#目次)  
+[目次に戻る](Home‐Japanese#目次)  
   
 **要素の順序はw-x-y-z-...**  
   
@@ -124,7 +124,7 @@ var matf = new N6LMatrix(mate);
 ---
   
 # * 加算、減算、乗算（ベクトルと行列、行列と行列）、除算（便宜上）  
-[目次に戻る](Home-Japanese#目次)  
+[目次に戻る](Home‐Japanese#目次)  
   
 JavaScript  
   
@@ -214,7 +214,7 @@ console.log(m10.x); // 結果: [[1, 2], [3, 4]]
 ---
 
 # * 正規化、絶対値
-[目次に戻る](Home#table-of-contents)
+[目次に戻る](Home‐Japanese#目次)  
 
 JavaScript
 
@@ -246,7 +246,7 @@ console.log(m2.x); // 結果: [[1, 0], [0, 1]]
 ---  
   
 # * 内積、外積 (ベクトル)  
-[目次に戻る](Home-Japanese#目次)  
+[目次に戻る](Home‐Japanese#目次)  
   
 JavaScript  
   
@@ -268,7 +268,7 @@ console.log(n2); // 結果: 3*6-4*5=-2
 ---
   
 # * 転置、逆行列 (Matrix)  
-[目次に戻る](Home-Japanese#目次)  
+[目次に戻る](Home‐Japanese#目次)  
   
 JavaScript  
   
@@ -298,7 +298,7 @@ console.log(m6.x); // 結果: [[0, 0, -1], [0, 1, 0], [1, 0, 0]]
 ---
   
 # * 座標変換の基本  
-[目次に戻る](Home-Japanese#目次)  
+[目次に戻る](Home‐Japanese#目次)  
   
 JavaScript  
   
@@ -317,7 +317,7 @@ console.log(m2.x); // 結果: [[1, 0, 0, 0], [2, 1, 0, 0], [3, 0, 1, 0], [4, 0, 
 ---
   
 # * 回転、平行移動、スケール行列の作成と適用  
-[目次に戻る](Home-Japanese#目次)  
+[目次に戻る](Home‐Japanese#目次)  
   
 JavaScript  
   
@@ -340,7 +340,7 @@ console.log(m4.x); // 結果: [[1, 0, 0, 0], [3, 2, 0, 0], [4, 0, 2, 0], [5, 0, 
 ---
   
 # * ローカル座標とワールド座標の変換  
-[目次に戻る](Home-Japanese#目次)  
+[目次に戻る](Home‐Japanese#目次)  
   
 JavaScript  
   
@@ -364,7 +364,7 @@ console.log(lm4.x); // 結果: World[[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [
 ---
   
 # 回転行列の行優先と列優先の配置について  
-[目次に戻る](Home-Japanese#目次)  
+[目次に戻る](Home‐Japanese#目次)  
   
 NAS6LIB は行優先の行列配置を使用しますが、多くのレンダラーは列優先の行列配置を使用します。  
 また、左オペランドとなるベクトルまたは行列(lh)、右オペランドとなるベクトルまたは  
@@ -530,7 +530,7 @@ Z軸を平面から飛び出させるには、右手系にする必要があり�
 ---
   
 # * 同次座標と bHomo フラグ  
-[目次に戻る](Home-Japanese#目次)  
+[目次に戻る](Home‐Japanese#目次)  
   
 注:  
 これは、w、x、y、z、… の順序で定義される同次座標の説明です。順序は異なりますが、機能は同じです。  
@@ -689,7 +689,7 @@ var v2 = m.GetRow(1); // ローカルx軸のbHomo=trueを取得
 ---
   
 # NAS6LIBにおける同次座標の特別な配置が計算上問題ないことの証明  
-[目次に戻る](Home-Japanese#目次)  
+[目次に戻る](Home‐Japanese#目次)  
   
 3x3の回転行列を格納するだけでは、並進成分を考慮することは困難であり、ほぼ不可能です。  
 そこで、この解決策として、追加の次元を含む同次座標を導入します。これにより、回転成分と並進成分を分離できるため、  
@@ -759,7 +759,7 @@ $Q'z = U_3Qw + N_{31}Qx + N_{32}Qy + N_{33}Qz$
 ---
   
 # N6L における型識別による抽象化  
-[目次に戻る](Home-Japanese#目次)  
+[目次に戻る](Home‐Japanese#目次)  
 
 C# のマネージドコードの経験に基づき、N6L は二項演算子において呼び出し元クラスを   
 lh（左辺）、2 つの項目を rh（右辺）とみなし、lh、rh などの型識別から同じ  
@@ -844,7 +844,7 @@ NormalVec(a) {
 ---
   
 # * クォータニオン (N6LQuaternion)  
-[目次に戻る](Home-Japanese#目次)  
+[目次に戻る](Home‐Japanese#目次)  
   
 # * クォータニオンの基礎  
 # * 回転表現としてのクォータニオンの利点 (ジンバルロックの回避)  
@@ -871,7 +871,7 @@ NormalVec(a) {
 ---
   
 # * 作成、初期化
-[目次に戻る](Home-Japanese#目次)  
+[目次に戻る](Home‐Japanese#目次)  
   
 JavaScript  
   
@@ -890,7 +890,7 @@ var qutg = new N6LQuaternion(quta); // ディープコピー
 ---
   
 # * 乗算、正規化  
-[目次に戻る](Home-Japanese#目次)  
+[目次に戻る](Home‐Japanese#目次)  
   
 JavaScript  
   
@@ -910,7 +910,7 @@ console.log(q4.q.x); // 結果: [0.5, -0.5, 0.5, 0.5]
 ---  
   
 # * 行列の相互変換 (N6LQuaternion、N6LVector、N6LMatrix の連携)  
-[目次に戻る](Home-Japanese#目次)  
+[目次に戻る](Home‐Japanese#目次)  
   
 JavaScript  
   
@@ -930,7 +930,7 @@ console.log(v2.x); // 結果: [Math.PI / 2.0 = 1.571, 0, 1, 0]
 ---
   
 # * アニメーションSlerp（球面線形補間）などへの応用  
-[目次に戻る](Home-Japanese#目次)  
+[目次に戻る](Home‐Japanese#目次)  
   
 JavaScript  
   
@@ -956,7 +956,7 @@ console.log(q8.q.x); // 結果: [0.707, 0, 0.707, 0]
 ---  
   
 # * カメラと投影  
-[目次に戻る](Home-Japanese#目次)  
+[目次に戻る](Home‐Japanese#目次)  
   
 このセクションでは、3Dグラフィックスにおけるカメラと投影の基本概念について説明します。  
 これらは、3Dシーンを2Dスクリーンにレンダリングするために不可欠です。  
@@ -1090,7 +1090,7 @@ X = (x / y) * Y または Y = (y / x) * X
 ---
   
 # * ビューマトリックス  
-[目次に戻る](Home-Japanese#目次)  
+[目次に戻る](Home‐Japanese#目次)  
   
 ビューマトリックスは、3Dシーンにおけるビューアーの配置に不可欠です。  
 ビューマトリックスは、オブジェクトをワールド座標系からビュー空間（基本的にはカメラの視点）に変換します。  
@@ -1147,7 +1147,7 @@ vmin、vmax: 速度の制限値（987654321.0は制限なしを意味します�
 投影には、主に透視投影と正投影の 2 つの種類があります。  
   
 # * 透視投影の設定  
-[目次に戻る](Home-Japanese#目次)  
+[目次に戻る](Home‐Japanese#目次)  
   
 透視投影は、人間の目が奥行きを認識する方法をシミュレートします。遠くのオブジェクトは小さく見え、近くのオブジェクトは大きく見えます。  
 これは、奥行きとスケール感のあるリアルな3Dシーンを作成するために不可欠です。  
@@ -1183,7 +1183,7 @@ near, far: 近クリッピング面と遠クリッピング面までの距離。
 # * N6LTimerMan による時間管理  
   
 # メインスレッドの構築  
-[目次に戻る](Home-Japanese#目次)  
+[目次に戻る](Home‐Japanese#目次)  
   
 HTML  
 ```HTML
@@ -1282,7 +1282,7 @@ document.addEventListener('DOMContentLoaded', initializeN6L);
 ---
   
 # N6LTimerMan を使えば、JavaScript でマルチスレッドを簡単に実装できます  
-[目次に戻る](Home-Japanese#目次)  
+[目次に戻る](Home‐Japanese#目次)  
 [N6LTimerMan.htm を使用した JavaScript マルチスレッドテスト DEMO](https://nas6.net/mttest.htm)  
 [N6LTimerMan.zip を使用した JavaScript マルチスレッドテスト ZIP](https://nas6.net/mttest.zip)  
   
@@ -1552,5 +1552,5 @@ N6LTimerMan.changeinterval(INT); // タイマーチェック間隔の変更
   
 ---
   
-[目次に戻る](Home-Japanese#目次)  
+[目次に戻る](Home‐Japanese#目次)  
 [NAS6LIB リポジトリに戻る [Wiki 外のリンク]](https://github.com/NAS6mixfoolv/NAS6LIB/)  
