@@ -30,6 +30,6 @@
   
 ---
   
-[目次に戻る](Home-Japanese#目次)  
+[目次に戻る](Home‐Japanese#目次)  
 [NAS6LIB リポジトリに戻る [Wiki 外のリンク]](https://github.com/NAS6mixfoolv/NAS6LIB/)  
 
