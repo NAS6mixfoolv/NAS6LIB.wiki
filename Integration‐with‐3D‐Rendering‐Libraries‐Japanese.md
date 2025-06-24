@@ -1,5 +1,5 @@
 # 3Dレンダリングライブラリとの統合  
-[目次に戻る](Home-Japanese#目次)    
+[目次に戻る](Home‐Japanese#目次)  
   
 このセクションでは、**NAS6LIB** を、**X3DOM** や **Three.js** などの一般的なWebベースの  
 3Dレンダリングライブラリと効果的に統合する方法について説明します。  
@@ -72,7 +72,7 @@ console.log(aryl); // 結果: [1, 0, 0]
 ---
   
 # X3DOM との共存  
-[目次に戻る](Home-Japanese#目次)  
+[目次に戻る](Home‐Japanese#目次)  
   
 このパートでは、NAS6LIB と HTML5 の宣言型 3D フレームワークである X3DOM の統合について詳しく説明します。  
 NAS6LIB が X3DOM 要素を制御して、複雑な変換やアニメーションを実行する方法を紹介します。  
@@ -481,7 +481,7 @@ TMan.timer[id].setalerm(function() { GLoop(id); }, 50); //メインループを�
 ---
   
 # rottest.htm  
-[目次に戻る](Home-Japanese#目次)  
+[目次に戻る](Home‐Japanese#目次)  
 [rottest.htm　デモ (外部リンク)](https://nas6.net/rottest.htm)  
 [rottestWithX3DOMAndThreeJS.zip　Zipファイル (外部リンク)](https://nas6.net/rottestWithX3DOMAndThreeJS.zip)  
   
@@ -611,7 +611,7 @@ function GLoop(id){
 ---
   
 # Three.js (3JS) との共存  
-[目次に戻る](Home-Japanese#目次)  
+[目次に戻る](Home‐Japanese#目次)  
   
 このセクションでは、NAS6LIB を、人気があり強力な 3D JavaScript ライブラリである   
 Three.js と組み合わせて、変換とアニメーションを管理する方法について説明します。  
@@ -710,7 +710,7 @@ Three.js の機能を活用することで、3D グラフィックス表現の�
 ---
   
 # test3JS000.htm  
-[目次に戻る](Home-Japanese#目次)  
+[目次に戻る](Home‐Japanese#目次)  
   
 コンソールで NAS6LIB の基本操作をテストできるシンプルなページとファイルセットです。  
 **Three.js や X3DOM などの 3D レンダリングライブラリとの最小限の統合サンプルも含まれています。**  
@@ -862,7 +862,7 @@ renderer.render(scene, camera);
 ---
   
 # rottest3js.htm  
-[目次に戻る](Home-Japanese#目次)  
+[目次に戻る](Home‐Japanese#目次)  
 [rottest3js.htm　デモ (外部リンク)](https://nas6.net/rottest3js.htm)  
 [rottestWithX3DOMAndThreeJS.zip Zipファイル（外部リンク）(https://nas6.net/rottestWithX3DOMAndThreeJS.zip)  
   
@@ -1164,6 +1164,6 @@ function init() {
   
 ---  
   
-[目次に戻る](Home-Japanese#目次)  
+[目次に戻る](Home‐Japanese#目次)  
 [NAS6LIB リポジトリに戻る [Wiki 外のリンク]](https://github.com/NAS6mixfoolv/NAS6LIB/)  
 
