@@ -1,5 +1,5 @@
 # 物理シミュレーション (ケプラー & ルンゲ・クッタ)  
-[目次に戻る](Home-Japanese#目次)  
+[目次に戻る](Home‐Japanese#目次)  
 [satellite.htm デモ (外部リンク)](https://nas6.net/satellite.htm)  
 [satellite.zip Zipファイル (外部リンク)](https://nas6.net/satellite.zip)  
 [solarsystem.htm デモ (外部リンク)](https://nas6.net/solarsystem.htm)  
@@ -1134,7 +1134,7 @@ function setline() {
 ---
   
 # ケプラー方程式  
-[目次に戻る](Home-Japanese#目次)  
+[目次に戻る](Home‐Japanese#目次)  
   
 このセクションでは、ケプラー軌道計算法の実装について詳しく説明します。  
 この方法は、中心天体の周りの惑星運動を計算量を抑えてシミュレートする方法を提供します。  
@@ -1188,7 +1188,7 @@ function UpdateFrameKepler() {
 ---
   
 # ルンゲ・クッタ法  
-[目次に戻る](Home-Japanese#目次)  
+[目次に戻る](Home‐Japanese#目次)  
   
 このセクションでは、N 体シミュレーションにおけるルンゲ・クッタ法の実装について説明します。  
 この法は、複数の天体間の重力相互作用をより忠実にモデル化するアプローチを提供します。  
@@ -1269,5 +1269,5 @@ function UpdateFrameRelative() {
 
 ---
 
-[目次に戻る](Home-Japanese#目次)  
+[目次に戻る](Home‐Japanese#目次)  
 [NAS6LIB リポジトリに戻る [Wiki 外のリンク]](https://github.com/NAS6mixfoolv/NAS6LIB/)  
