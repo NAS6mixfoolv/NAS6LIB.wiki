@@ -49,11 +49,11 @@ NAS6LIBは精密な数値計算に特化しており、その多くは3DCGや物
   
 * [NAS6LIB リポジトリ](https://github.com/NAS6mixfoolv/NAS6LIB)  
   
-* [LICENCE.md](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/LICENCE.md) : GPLv3.0  
-* [README.md](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/README.md) : はじめに  
-* [ClassMethod.md](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/ClassMethod.md) : クラスメソッドリファレンス  
-* [AdvancedReadMe.md](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/AdvancedReadMe.md) : 詳細情報  
-* [DeepRelativityDiscussion.md](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/DeepRelativityDiscussion.md) : Deep Relativityに関するディスカッション  
+* [LICENCE.md](LICENCE-Japanese) : GPLv3.0  
+* [README.md](README-Japanese) : はじめに  
+* [ClassMethod.md](ClassMethod-Japanese) : クラスメソッドリファレンス  
+* [AdvancedReadMe.md](AdvancedReadMe-Japanese) : 詳細情報  
+* [DeepRelativityDiscussion.md](DeepRelativityDiscussion-Japanese) : Deep Relativityに関するディスカッション  
 * [Zipファイルリンク](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/README.md#zip-files-links) : 頻繁に更新されるZipファイルの一覧  
   
 ---
