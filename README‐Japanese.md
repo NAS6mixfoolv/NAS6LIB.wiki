@@ -129,7 +129,7 @@ NAS6LIB のコアとなる数学的計算（ベクトル、行列など）は、
 より詳細な情報については、高度なドキュメントを参照してください。  
   
 NAS6LIB 高度なドキュメント  
-[AdvancedReadMe](AdvancedReadMe.md)  
+[AdvancedReadMe](AdvancedReadMe‐Japanese)  
   
 ### 将来の展望  
 NAS6LIB のプロトタイプは、VC++ DirectX の航空戦闘ゲームから始まり、VB+VC#+XNA を経て、2016 年に現在の JavaScript  
