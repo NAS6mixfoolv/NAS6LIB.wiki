@@ -16,7 +16,7 @@
 * [N6LHsv](#n6lhsv)  
   
 [NAS6LIBリポジトリに戻る](https://github.com/NAS6mixfoolv/NAS6LIB/)  
-[NAS6LIB Wikiに戻る](https://github.com/NAS6mixfoolv/NAS6LIB/wiki/)  
+[NAS6LIB Wikiに戻る](https://github.com/NAS6mixfoolv/NAS6LIB/wiki/Home%E2%80%90Japanese)  
   
 ---  
   
