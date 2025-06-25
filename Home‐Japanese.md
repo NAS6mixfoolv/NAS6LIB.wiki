@@ -66,7 +66,7 @@ NAS6LIBは精密な数値計算に特化しており、その多くは3DCGや物
 * [NAS6LIB_2_1_1](Release‐Notes‐Japanese#nas6lib_2_1_1)  
 * [NAS6LIB_2_1_2](Release‐Notes‐Japanese#nas6lib_2_1_2)  
   
-* [学習順序](Study-order-Japanese#study-order) : ご希望の場合各学習順序の目次をご覧になるには、ここをクリックしてください。  
+* [学習順序](Study‐order‐Japanese) : ご希望の場合各学習順序の目次をご覧になるには、ここをクリックしてください。  
   
 * [プロジェクトテンプレートと基本チュートリアル](Basic‐Tutorials‐Japanese#プロジェクトテンプレートと基本チュートリアル) : シンプルテンプレートの紹介  
   * [インストールとセットアップガイド](Basic‐Tutorials‐Japanese#インストールとセットアップガイド)  
