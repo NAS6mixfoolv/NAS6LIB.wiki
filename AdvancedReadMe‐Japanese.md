@@ -20,7 +20,7 @@
 * [N6LMatrix.RotAxis()の実装例](#n6lmatrixrotaxis-の実装例)  
   
 [NAS6LIBリポジトリに戻る](https://github.com/NAS6mixfoolv/NAS6LIB/)  
-[NAS6LIB Wiki に戻る](https://github.com/NAS6mixfoolv/NAS6LIB/wiki/)  
+[NAS6LIB Wikiに戻る](https://github.com/NAS6mixfoolv/NAS6LIB/wiki/Home%E2%80%90Japanese)  
   
 ---
   
