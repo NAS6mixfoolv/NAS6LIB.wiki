@@ -19,7 +19,7 @@
 * [有効な行列数値の維持](#行列の有効な数値の維持)  
 * [N6LMatrix.RotAxis()の実装例](#n6lmatrixrotaxis-の実装例)  
   
-[NAS6LIBに戻る]リポジトリ](https://github.com/NAS6mixfoolv/NAS6LIB/)  
+[NAS6LIBリポジトリに戻る](https://github.com/NAS6mixfoolv/NAS6LIB/)  
 [NAS6LIB Wiki に戻る](https://github.com/NAS6mixfoolv/NAS6LIB/wiki/)  
   
 ---
