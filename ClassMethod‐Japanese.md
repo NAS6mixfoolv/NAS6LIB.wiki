@@ -861,7 +861,7 @@ N6LMatrix.RotAxisQuat()のみで、すべての計算を行います。
 単に、便宜上のみ使用することを目的としています。  
 単位x軸の同次座標回転  
 軸を new N6LVector(4, true) .UnitVec(1); などに置き換えてください。  
-[Wiki内の参考リンク：クォータニオンを使用した高速回転](https://github.com/NAS6mixfoolv/NAS6LIB/wiki/Advanced-Topics#use-quaternions-for-faster-rotation)  
+[Wiki内の参考リンク：回転を高速化するためにクォータニオンを使用する](Advanced‐Topics‐Japanese#回転を高速化するにはクォータニオンを使用する)  
   
 * **N6LMatrix.RotAxisVec(rotvec)**  
 * **説明**：rotate axis(calc quaternion)  
@@ -879,7 +879,7 @@ N6LMatrix.RotAxisVec() のみで、全て計算します
 また、N6LQuaternion.RotAxisVec() はベクトルからクォータニオンへの変換を行うため  
 (N6LQuaternion.RotAxisQuat()) よりも処理が重くなります  
 単純に、便利にお使いいただくために  
-[Wiki 内の参考リンク: クォータニオンを使用した高速回転](https://github.com/NAS6mixfoolv/NAS6LIB/wiki/Advanced-Topics#use-quaternions-for-faster-rotation)  
+[Wiki内の参考リンク：回転を高速化するためにクォータニオンを使用する](Advanced‐Topics‐Japanese#回転を高速化するにはクォータニオンを使用する)  
   
 * **N6LMatrix.Homogeneous()**  
 * **説明**：Homogeneous  
@@ -1110,13 +1110,13 @@ console.log(aryq); // 結果: [4, 0, 0, 0]
 * **戻り値**：rotate axis:N6LQuaternion  
 注：単位x軸を軸とした同次座標回転。  
 new N6LVector(4, true) .UnitVec(1); など。  
-[Wiki内の参考リンク：クォータニオンを使用した高速回転](https://github.com/NAS6mixfoolv/NAS6LIB/wiki/Advanced-Topics#use-quaternions-for-faster-rotation)  
+[Wiki内の参考リンク：回転を高速化するためにクォータニオンを使用する](Advanced‐Topics‐Japanese#回転を高速化するにはクォータニオンを使用する)  
   
 * **N6LQuaternion.RotAxisVec(rotvec)**  
 * **説明**：軸を回転(calc quaternion)  
 * **パラメータ**：rotvec:N6LVector,回転ベクトル  
 * **戻り値**：rotate axis:N6LQuaternion  
-[Wiki内の参照リンク：クォータニオンを使用した高速回転](https://github.com/NAS6mixfoolv/NAS6LIB/wiki/Advanced-Topics#use-quaternions-for-faster-rotation)  
+[Wiki内の参考リンク：回転を高速化するためにクォータニオンを使用する](Advanced‐Topics‐Japanese#回転を高速化するにはクォータニオンを使用する)  
   
 * **N6LQuaternion.Axis(axis, theta)**  
 * **説明**：軸の回転  
