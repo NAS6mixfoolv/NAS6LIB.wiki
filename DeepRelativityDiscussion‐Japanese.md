@@ -12,7 +12,7 @@
 * [計量シグネチャの規則：空間的優先 vs. 時間的優先](#計量シグネチャ規約空間的優先-vs-時間的優先)  
   
 [NAS6LIBリポジトリに戻る](https://github.com/NAS6mixfoolv/NAS6LIB/)  
-[NAS6LIB Wikiに戻る](https://github.com/NAS6mixfoolv/NAS6LIB/wiki/)  
+[NAS6LIB Wikiに戻る](https://github.com/NAS6mixfoolv/NAS6LIB/wiki/Home%E2%80%90Japanese)  
   
 ---  
   
