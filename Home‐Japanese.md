@@ -54,7 +54,7 @@ NAS6LIBは精密な数値計算に特化しており、その多くは3DCGや物
 * [ClassMethod.md](ClassMethod‐Japanese) : クラスメソッドリファレンス  
 * [AdvancedReadMe.md](AdvancedReadMe‐Japanese) : 詳細情報  
 * [DeepRelativityDiscussion.md](DeepRelativityDiscussion‐Japanese) : Deep Relativityに関するディスカッション  
-* [Zipファイルリンク](https://github.com/NAS6mixfoolv/NAS6LIB/blob/main/README.md#zip-files-links) : 頻繁に更新されるZipファイルの一覧  
+* [Zipファイルリンク](README‐Japanese#zipファイル-リンク) : 頻繁に更新されるZipファイルの一覧  
   
 ---
   
