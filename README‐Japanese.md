@@ -37,9 +37,8 @@ NAS6LIB で数値計算を行い、描画は既存の 3D ライブラリに任�
   
 ## wiki
   
-* **Wiki ページ**: [[NAS6LIB Wikiに戻る](https://github.com/NAS6mixfoolv/NAS6LIB/wiki/Home%E2%80%90Japanese)  
-]([NAS6LIB Wikiに戻る](https://github.com/NAS6mixfoolv/NAS6LIB/wiki/Home%E2%80%90Japanese)  
-)  
+* **Wiki ページ**: [https://github.com/NAS6mixfoolv/NAS6LIB/wiki/Home%E2%80%90Japanese](https://github.com/NAS6mixfoolv/NAS6LIB/wiki/Home%E2%80%90Japanese)  
+  
   
 ## デモ  
   
