@@ -61,7 +61,7 @@ NAS6LIB は以下の JavaScript モジュールで構成されており、それ
 ## クラスメソッドの概要  
 [目次に戻る](#目次)  
   
-**◆◆◆[ClassMethod](ClassMethod.md)◆◆◆**  
+**◆◆◆[ClassMethod](ClassMethod‐Japanese)◆◆◆**  
   
 ---
   
@@ -191,7 +191,7 @@ $dφ$ のこの特定の形式は、軌道角の **ラジアンあたり** で�
 ---
   
 ### 相対性理論に関するさらなる議論と考察のためのリンク  
-**◆◆◆[Deep Relativity Discussion](DeepRelativityDiscussion.md)◆◆◆**  
+**◆◆◆[Deep Relativity Discussion](DeepRelativityDiscussion‐Japanese)◆◆◆**  
   
 ---
   
