@@ -442,10 +442,10 @@ Arg=-(GM/r^2)(1+S)=-(GM/r^2)(1+3(V/c)^2)
 t=2rs/c  
 その曲がる速度vは  
 v=Argt  
-Rg=-(GM/r^2)(1+3(V/c)^2)=-4GMs/rs^2   
+Arg=-(GM/r^2)(1+3(V/c)^2)=-4GMs/rs^2   
 ゆえに  
-tanθ=v/c=(4GMs/rs^2)(2rs/c)/c=8GMs/rsc^2  
-θは１に比べて小さいから近似でき  
+tanθ=v/c=Argt/c=(4GMs/rs^2)(2rs/c)/c=8GMs/rsc^2  
+Arは１に比べて小さいから近似でき  
 θ=8GMs/rsc^2  
 と正しく求められました  
   
