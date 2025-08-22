@@ -552,6 +552,11 @@ t=xの時にどの視点から見ても
 不変の三角形は客観的な物理配置を示し  
 これは三角測量の原理的な説明になります  
   
+![gif of donq](https://raw.githubusercontent.com/NAS6mixfoolv/NAS6LIB/main/img/Donq000.gif)  
+  
+すべての物体をランダムに動かしても不変の三角形という  
+客観的な物理配置が観察されます  
+  
 ---  
   
 [目次に戻る](#目次)  
