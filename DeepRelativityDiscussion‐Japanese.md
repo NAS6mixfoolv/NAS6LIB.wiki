@@ -539,6 +539,8 @@ t=10のとき
 | 風車　　　　　 | 0,0　　　　　　　　　　 | 0,-1　 　　　　　　　　　 | 0,0　　　　　　　 | 0,0                  |
 | サンチョ　　　 | 0,0　　　　　　　　　　 | 0,-1　　　　　　　　　　  | 0,0　　　　　　   | 0,0                  |
   
+![gif of donq](https://raw.githubusercontent.com/NAS6mixfoolv/NAS6LIB/main/img/Donq001.gif)  
+  
 ---  
   
 [目次に戻る](#目次)  
