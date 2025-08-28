@@ -559,6 +559,8 @@ t=xの時にどの視点から見ても
   
 [双子のパラドックスのシミュレーション(外部リンク)](https://nas6.net/rel.htm#twin)  
   
+![gif of donq](https://raw.githubusercontent.com/NAS6mixfoolv/NAS6LIB/main/img/Donq002.gif)  
+  
 ---  
   
 [目次に戻る](#目次)  
