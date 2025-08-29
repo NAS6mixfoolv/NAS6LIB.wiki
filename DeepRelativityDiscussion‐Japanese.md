@@ -471,6 +471,24 @@ E=s^2=Aexp(ciθ)=Acos^2θ+Acsin^2θ=hν=mc^2
 E=s^2=Aexp(ciθ)=Acos^2θ+Acsin^2θ=((ict)^2)+(x^2+y^2+z^2)=hν=mc^2  
 に間違いない  
   
+だからこれをどうにかしてつなぎ合わせるんだろうね  
+時空の波動関数E=As^2  
+次元解析は  
+E[kgm^2/s^2]=A[kg/s^2]s^2[m^2]  
+次元解析を続けて  
+1/G[kg^2/Nm^2]=1/G[kg^2/[kgm/s^2]m^2]=1/G[kgs^2/m^3]  
+c^2[m^2/s^2]/G[kgs^2/m^3]=c^2/G[kg/m]  
+c^2/G[kg/m]=A[kg/s^2]B[s^2/m]  
+A[kg/s^2]=c^2[m^2/s^2]a[m/s^2]/(G[kg/m])  
+E[kgm^2/s^2]=A[kg/s^2]s^2[m^2]=(c^2a/G)[kg/s^2]s^2[m^2]  
+加速度aはシュワルツシルト半径rsを用いて  
+a=c^2/rsよって  
+E[kgm^2/s^2]=A[kg/s^2]s^2[m^2]=(c^4/rsG)[kg/s^2]s^2[m^2]  
+したがって  
+つまり時空の波動関数  
+E=(c^4/rsG)s^2=(c^4/rsG)Aexp(ciθ)=(c^4/rsG)(Acos^2θ+Acsin^2θ)=(c^4/rsG)(((ict)^2)+(x^2+y^2+z^2))=hν=mc^2  
+に間違いない  
+  
 ---  
   
 # 光の湾曲について  
