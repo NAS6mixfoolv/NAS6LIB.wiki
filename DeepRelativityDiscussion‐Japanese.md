@@ -486,7 +486,8 @@ a=c^2/rsよって
 E[kgm^2/s^2]=A[kg/s^2]s^2[m^2]=(c^4/rsG)[kg/s^2]s^2[m^2]  
 したがって  
 つまり時空の波動関数  
-E=(c^4/rsG)s^2=(c^4/rsG)Aexp(ciθ)=(c^4/rsG)(Acos^2θ+Acsin^2θ)=(c^4/rsG)(((ict)^2)+(x^2+y^2+z^2))=hν=mc^2  
+E=(c^4/rsG)s^2=(c^4/rsG)Aexp(ciθ)=(c^4/rsG)(Acos^2θ+Acsin^2θ)  
+=(c^4/rsG)(((ict)^2)+(x^2+y^2+z^2))=hν=mc^2  
 に間違いない  
   
 ---  
