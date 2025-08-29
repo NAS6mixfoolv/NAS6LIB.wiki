@@ -561,6 +561,180 @@ t=xの時にどの視点から見ても
   
 ![gif of donq](https://raw.githubusercontent.com/NAS6mixfoolv/NAS6LIB/main/img/Donq004.gif)  
   
+すべての物体をランダムに動かしても不変の三角形<br>
+(三座標決定の三角形の成立条件)という<br>
+客観的な物理配置が観察されます<br>
+赤い線分は選択された視点とグローバル原点との距離を結ぶ線分です<br>
+<!--
+青いゲージは選択された視点とグローバル原点との距離の比例になります<br>
+したがって選択された視点のs^2の空間成分ということになります<br>
+この微分が緑ゲージでds^2の空間成分ということになります<br>
+//!-->
+選択された視点の速度が緑ゲージでds^2の空間成分ということになります<br>
+ds^2からdtを求め時間軸を可変にしています<br>
+ローカル視点にしたときに加速しますがこれはローカル視点の<br>
+時間軸の目盛りが小刻みになっているため早く進みます<br>
+グローバル視点では時間軸の目盛りが大きく時間をかけてゆっくり進みます<br>
+これが双子のパラドックスです<br>
+比較の為等速度で往復する大臣を追加しました<br>
+時間間隔が視覚的に分かりやすいように右下に黄色いフラッシュを実装しました<br>
+<br>
+理論的根拠<br>
+<br>
+地上の観測者A地上から見た速度V=0.6cの列車Bについて考えます<br>
+A→BはAから見たBです<br>
+    <table>
+        <thead>
+            <tr>
+                <th>t</th>
+                <th>0</th>
+                <th>1</th>
+                <th>2</th>
+                <th>3</th>
+                <th>4</th>
+                <th>5</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>tA</td>
+                <td>0</td>
+                <td>1</td>
+                <td>2</td>
+                <td>3</td>
+                <td>4</td>
+                <td>5</td>
+            </tr>
+            <tr>
+                <td>xA</td>
+                <td>0</td>
+                <td>0</td>
+                <td>0</td>
+                <td>0</td>
+                <td>0</td>
+                <td>0</td>
+            </tr>
+            <tr>
+                <td>xA→B</td>
+                <td>0</td>
+                <td>0.6</td>
+                <td>1.2</td>
+                <td>1.8</td>
+                <td>2.4</td>
+                <td>3.0</td>
+            </tr>
+            </tbody>
+        </table>
+    <table>
+        <thead>
+            <tr>
+                <th>tA→B</th>
+                <th>0</th>
+                <th>0.8</th>
+                <th>1.6</th>
+                <th>2.4</th>
+                <th>3.2</th>
+                <th>4.0</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>xB→B</td>
+                <td>0</td>
+                <td>0.48</td>
+                <td>0.96</td>
+                <td>1.44</td>
+                <td>1.92</td>
+                <td>2.4</td>
+            </tr>
+            </tbody>
+        </table>
+このままでは使いずらいのでtA→B=0,1,2,3,4,5の時を再計算することにして<br>
+値を整理して<br>
+    <table>
+        <thead>
+            <tr>
+                <th>tA→B</th>
+                <th>0</th>
+                <th>1</th>
+                <th>2</th>
+                <th>3</th>
+                <th>4</th>
+                <th>5</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>xA→B</td>
+                <td>0</td>
+                <td>0.6</td>
+                <td>1.2</td>
+                <td>1.8</td>
+                <td>2.4</td>
+                <td>3.0</td>
+            </tr>
+            </tbody>
+        </table>
+とみえるはずこれは<br>
+dtA=1.0<br>
+dtB=0.8<br>
+であって
+    <table>
+        <thead>
+            <tr>
+                <th>tA→B</th>
+                <th>0</th>
+                <th>0.8</th>
+                <th>1.6</th>
+                <th>2.4</th>
+                <th>3.2</th>
+                <th>4.0</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>xB→B</td>
+                <td>0</td>
+                <td>0.48</td>
+                <td>0.96</td>
+                <td>1.44</td>
+                <td>1.92</td>
+                <td>2.4</td>
+            </tr>
+            </tbody>
+        </table>
+はdtBで割って時刻合わせして<br>
+    <table>
+        <thead>
+            <tr>
+                <th>tA→B</th>
+                <th>0</th>
+                <th>1</th>
+                <th>2</th>
+                <th>3</th>
+                <th>4</th>
+                <th>5</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>xA→B</td>
+                <td>0</td>
+                <td>0.6</td>
+                <td>1.2</td>
+                <td>1.8</td>
+                <td>2.4</td>
+                <td>3.0</td>
+            </tr>
+            </tbody>
+        </table>
+ですねという理屈で<br>
+選択された視点から見た速度mp[i].vをdtで割ることが<br>
+時刻合わせになるのですが1ステップ前のdt0で掛けてmp[i].v<br>
+をグローバル基準の速度に復元しないと累積的なバグとなるので<br>
+結局ある視点から見た速度はmp[i].v*dt0/dt<br>
+となります<br>
+  
 ![gif of donq](https://raw.githubusercontent.com/NAS6mixfoolv/NAS6LIB/main/img/Donq003.gif)  
   
 ---  
