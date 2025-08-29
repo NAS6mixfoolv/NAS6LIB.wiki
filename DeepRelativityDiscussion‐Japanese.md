@@ -467,6 +467,10 @@ E=s^2=Aexp(ciθ)=Acos^2θ+Acsin^2θ=hν=mc^2
 E=s^2=Aexp(ciθ)=Acos^2θ+Acsin^2θ=hν=mc^2  
 じゃね？  
   
+つまり時空の波動関数  
+E=s^2=Aexp(ciθ)=Acos^2θ+Acsin^2θ=((ict)^2)+(x^2+y^2+z^2)=hν=mc^2  
+に間違いない  
+  
 ---  
   
 # 光の湾曲について  
