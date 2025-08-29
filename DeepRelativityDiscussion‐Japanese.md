@@ -492,7 +492,7 @@ E=(c^4/rsG)s^2=(c^4/rsG)Aexp(ciθ)=(c^4/rsG)(Acos^2θ+Acsin^2θ)
   
 E=As^2=(c^4/rsG)s^2  
 rs=2GM/c^2つまり  
-E=As^2=(c^6/2MG^2)s^2  
+E=As^2=(c^6/2MG^2)s^2=hν=mc^2  
 ということ  
   
 ---  
