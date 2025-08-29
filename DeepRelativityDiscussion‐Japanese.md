@@ -448,6 +448,25 @@ s=Aexp(iθ)と書くこともできて
 s=Aexp(iθ)  
 の形で質量が集まりやすい木星の諸定数といった惑星の量子化なのでは？  
   
+ずばり  
+s=Aexp(ciθ)と書けばdsそのものでは？  
+それはつまり具体的に  
+s=Acosθ＋Aicsinθ  
+Re|u(x,t)|=cosθ  
+In|u(x,t)|=sinθ  
+(Re|u(x,t)|)^2=cos^2θ  
+(In|u(x,t)|)^2=sin^2θ  
+u(x,t)^2=cos^2θ+sin^2θ=1  
+e^cix=cosx＋icsinx  
+e^2ix=cos^2x+sin^2x=1  
+でこれが時空の波動関数になる気がしますね  
+E=s^2=Aexp(ciθ)=Acos^2θ+Acsin^2θ=hν=mc^2  
+かなぁ？あてずっぽうですが  
+あっビビっと直感来た！  
+時空の波動関数  
+E=s^2=Aexp(ciθ)=Acos^2θ+Acsin^2θ=hν=mc^2  
+じゃね？  
+  
 ---  
   
 # 光の湾曲について  
