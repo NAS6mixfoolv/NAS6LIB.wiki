@@ -735,7 +735,7 @@ dtB=0.8<br>
 結局ある視点から見た速度はmp[i].v*dt0/dt<br>
 となります<br>
   
-![gif of donq](https://raw.githubusercontent.com/NAS6mixfoolv/NAS6LIB/main/img/Donq006.gif)  
+![gif of donq](https://raw.githubusercontent.com/NAS6mixfoolv/NAS6LIB/main/img/Donq007.gif)  
   
 var v5 = new N6LVector([mp5[2].v.x[0], mp5[2].v.x[1], 0]);  
 var ds2 = v5.SquareAbs();//ds^2の空間成分のみ//v5.Abs()=0.999999999c  
@@ -746,8 +746,8 @@ time5[0] += timespeed5 / dt5;//地球固有時
 time5[1] += timespeed5 / dt5;//アンドロメダ固有時  
 //ロケットのx座標の変位：単位時間*画面範囲*速度/固有時間/片道距離  
 var xx = (timespeed5 * Range5 * mp5[2].v.x[0] / dt5 / AndDis5);  
-速度/固有時間で距離が縮んで見かけの速度22360.68cに加速しています<br>
-従ってアンドロメダまでの距離253.7万光年の往復507.4万光年を230年で旅行します  
+速度/固有時間で距離が縮んで見かけの速度22262.6cに加速しています<br>
+従ってアンドロメダまでの距離253.7万光年の往復507.5万光年を230年で旅行します  
 
 ---  
   
