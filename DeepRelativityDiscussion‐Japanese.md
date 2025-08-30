@@ -516,6 +516,10 @@ E=As^2=(c^6/2MG^2)s^2=(c^6/2MG^2)(((ict)^2)+(x^2+y^2+z^2))=mc^2
 F=-GMm/r^2=-GMm/s^2=-(1/2)Np  
 を満たしているということだね  
   
+-(1/2)Npを検証してみたよ  
+  
+![img of fig](https://raw.githubusercontent.com/NAS6mixfoolv/NAS6LIB/main/img/touitu004.png)  
+  
 ---  
   
 # 光の湾曲について  
