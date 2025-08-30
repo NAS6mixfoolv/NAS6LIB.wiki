@@ -520,6 +520,13 @@ F=-GMm/r^2=-GMm/s^2=-(1/2)Np
   
 ![img of fig](https://raw.githubusercontent.com/NAS6mixfoolv/NAS6LIB/main/img/touitu004.png)  
   
+つまり静止質量による距離S^2  
+S^2=mc^2 * (2G^2M/c^6)  
+S^2による引力は-0.5Npと定められている  
+F=-GM m/S^2=-GM m/(mc^2*(2G^2M/c^6))  
+=-0.5c^4/G=-0.5Np  
+ということです  
+  
 ---  
   
 # 光の湾曲について  
