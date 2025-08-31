@@ -90,7 +90,7 @@ $i=0, ct$:
 $\frac{d}{ds}\left[\left(1 - \frac{2m}{r}\right)\left(\frac{dt}{ds}\right)\right] = 0 \quad \text{(*1D)}$  
   
 特定の成分の選択:  
-赤道面内の運動、つまり$\theta = \pi/2$、$\frac{d\theta}{ds} = 0$を考えます。  
+赤道面内の運動、つまり$$\theta = \pi/2$、$\frac{d\theta}{ds} = 0$$を考えます。  
 $\theta$は定数なので、(*1B)は無視されます。  
   
 $\text{(*1C)}$ から、角運動量保存則が成り立ちます。  
