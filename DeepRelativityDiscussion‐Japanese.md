@@ -531,6 +531,96 @@ F=-GM m/S^2=-GM m/(mc^2*(2G^2M/c^6))
   
 ![gif of quan](https://raw.githubusercontent.com/NAS6mixfoolv/NAS6LIB/main/img/Quan001.gif)  
   
+これはオイラーの公式をシミュレートするときにどう表現されるかです<br>
+なぜ私がオイラーの公式をシミュレートしたかと主張しているかは<br>
+こういう前提において<br>
+t=sinθ<br>
+x=cosθ<br>
+以下を考えたわけです<br>
+<br>
+値は適当ですが概念です<br>
+物体の見た目の速度vabsはこうなります<br>
+0πの範囲で<br>
+    <table>
+        <thead>
+            <tr>
+                <th>θ</th>
+                <th>0</th>
+                <th>0+d</th>
+                <th>π/2</th>
+                <th>π-d</th>
+                <th>π</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>sin</td>
+                <td>0</td>
+                <td>0.1</td>
+                <td>1</td>
+                <td>0.1</td>
+                <td>0</td>
+            </tr>
+            <tr>
+                <td>cos</td>
+                <td>1</td>
+                <td>0.9</td>
+                <td>0</td>
+                <td>-0.9</td>
+                <td>-1</td>
+            </tr>
+            </tbody>
+        </table>
+これをsinを等間隔にしたらどうでしょうか？<br>
+    <table>
+        <thead>
+            <tr>
+                <th>θ</th>
+                <th>0</th>
+                <th>0+d</th>
+                <th>π/2</th>
+                <th>π-d</th>
+                <th>π</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>θ'</td>
+                <td>0</td>
+                <td>π/2-d</td>
+                <td>π/2</td>
+                <td>π/2-d</td>
+                <td>0</td>
+            </tr>
+            <tr>
+                <td>sin'</td>
+                <td>1</td>
+                <td>2</td>
+                <td>3</td>
+                <td>4</td>
+                <td>5</td>
+            </tr>
+            <tr>
+                <td>cos</td>
+                <td>1</td>
+                <td>0.7</td>
+                <td>0</td>
+                <td>-0.7</td>
+                <td>-1</td>
+            </tr>
+            <tr>
+                <td>vabs</td>
+                <td>0</td>
+                <td>0.3</td>
+                <td>1</td>
+                <td>0.3</td>
+                <td>0</td>
+            </tr>
+            </tbody>
+        </table>
+したがって時間軸をsinθと取った時に静止した観測者からの<br>
+見た目の速度はどうなるかという問題を取り扱いました<br>
+  
 ---  
   
 # 光の湾曲について  
