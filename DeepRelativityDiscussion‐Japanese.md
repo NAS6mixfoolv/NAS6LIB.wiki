@@ -636,6 +636,13 @@ dt/dt=1
 dx/dt=-tanθ  
 となります  
   
+〇ABはBから見たAの〇です  
+tAB=sinθ,dtAB=cosθ,xAB=cosθ,dxAB=-sinθ  
+tB=t,dtB=1,xB=0,dxB=0と以上のように定義します  
+vAB=dxAB/dtAB=-sinθ/(cosθdθ)=-tanθ  
+xAB=∫(vAB)dtAB=∫(-sinθ/cosθ)(cosθdθ)=cosθ=xAB  
+と結局最初の前提に戻る  
+  
 ---  
   
 # 光の湾曲について  
