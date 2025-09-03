@@ -662,5 +662,13 @@ function BTNFUNC() {
   
 ---  
   
+# FAQ about modifying X3DomXXX.js  
+  
+The unload event has been deprecated, so edit X3DomXXX.js  
+and search for 'unload' and replace it with 'pagehide'.  
+This should avoid the warning and work as originally designed. 
+  
+---  
+  
 [Back to Table of contents](Home#table-of-contents)  
 [Back to NAS6LIB Repository [Links outside the wiki]](https://github.com/NAS6mixfoolv/NAS6LIB/)  
