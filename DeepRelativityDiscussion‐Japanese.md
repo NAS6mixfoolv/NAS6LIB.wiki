@@ -666,6 +666,8 @@ x=cosθの単振動の運動で考える時
 距離によらない一定の向心力による加速と考えることでその近似とされます  
 ですのでF=-mA,A=-F/mです  
   
+![gif of quan](https://raw.githubusercontent.com/NAS6mixfoolv/NAS6LIB/main/img/Quan004.gif)  
+  
 ---  
   
 # 光の湾曲について  
