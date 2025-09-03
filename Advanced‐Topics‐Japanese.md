@@ -604,7 +604,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js'; // "./ja
 大規模または複雑なプロジェクトでは、依存関係の管理と最適化を向上させるために、一般的にモジュールバンドラーの使用が推奨されます。  
   
 **2. インラインスクリプトの非推奨**  
-<script type="module"> 環境では、onclick や onload などの HTML 属性内に JavaScript 関数を直接埋め込むことは推奨されなくなりました。  
+＜script type="module"＞ 環境では、onclick や onload などの HTML 属性内に JavaScript 関数を直接埋め込むことは推奨されなくなりました。  
 モジュール内で定義された関数は **グローバルスコープに公開されない** ため、HTML 属性から直接呼び出すと  
 **「関数が定義されていません」** エラーが発生します。  
   
