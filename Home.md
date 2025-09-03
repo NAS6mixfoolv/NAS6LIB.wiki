@@ -144,6 +144,7 @@ Expressing the water surface using Fresnel reflection
     * [Customization](Advanced-Topics#-customization)  
   * ■■■ **[FAQ](Advanced-Topics#-faq)** ■■■  
     * [Q: After upgrading Three.js beyond R148](Advanced-Topics#q-after-upgrading-threejs-beyond-r148)  
+    * [FAQ about modifying X3DomXXX.js](Advanced-Topics#faq-about-modifying-x3domxxxjs)  
   
 ---  
   
