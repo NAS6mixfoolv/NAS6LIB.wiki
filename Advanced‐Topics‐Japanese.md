@@ -614,23 +614,23 @@ HTML要素からインラインスクリプト属性を削除し、addEventListe
   
 変更前（HTML）:  
   
-```HTML
+````HTML
 
 <input type='button' value='BTN' id='IDBTN' onclick='BTNFUNC();'>
 
-```
+````
   
 変更後（HTML）:  
   
-```HTML
+````HTML
 
 <input type='button' value='BTN' id='IDBTN'>
 
-```
+````
   
 JavaScript（<script type="module">内、または別の.jsファイル内）:    
     
-```JavaScript
+````JavaScript
 
 // DOMが完全に読み込まれた後に初期化コードを実行します
 window.addEventListener("DOMContentLoaded", init);
@@ -654,7 +654,7 @@ function BTNFUNC() {
   console.log("Button clicked!");
 }
 
-```
+````
   
 ---
   
