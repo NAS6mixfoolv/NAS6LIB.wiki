@@ -628,8 +628,8 @@ HTML要素からインラインスクリプト属性を削除し、addEventListe
 
 ```
   
-JavaScript（<script type="module">内、または別の.jsファイル内）:  
-  
+JavaScript（<script type="module">内、または別の.jsファイル内）:    
+    
 ```JavaScript
 
 // DOMが完全に読み込まれた後に初期化コードを実行します
@@ -655,7 +655,15 @@ function BTNFUNC() {
 }
 
 ```
-
+  
+---
+  
+# X3DomXXX.js の修正に関する FAQ  
+  
+unloadイベントが非推奨になったためX3DomXXX.jsを編集して  
+'unload'を検索して'pagehide'に書き換えてください  
+多分警告を回避して最初の設計通りに動作するはずです  
+  
 ---
 
 [目次に戻る](Home‐Japanese#目次)  
