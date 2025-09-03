@@ -668,6 +668,11 @@ x=cosθの単振動の運動で考える時
   
 ![gif of quan](https://raw.githubusercontent.com/NAS6mixfoolv/NAS6LIB/main/img/Quan004.gif)  
   
+時間分解能が粗いと量子化され多重観覧車の  
+指定席に乗るようになります  
+  
+![gif of quan](https://raw.githubusercontent.com/NAS6mixfoolv/NAS6LIB/main/img/Quan005.gif)  
+  
 ---  
   
 # 光の湾曲について  
