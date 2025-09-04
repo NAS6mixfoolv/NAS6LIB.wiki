@@ -663,6 +663,9 @@ function BTNFUNC() {
 unloadイベントが非推奨になったためX3DomXXX.jsを編集して  
 'unload'を検索して'pagehide'に書き換えてください  
 多分警告を回避して最初の設計通りに動作するはずです  
+この修正箇所はx3dom.reload()内にあり  
+イベントハンドラの追加に際して非推奨の  
+'unload'から代替の'pagehide'へと変更するものです  
   
 ---
 
