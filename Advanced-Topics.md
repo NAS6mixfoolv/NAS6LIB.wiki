@@ -667,7 +667,9 @@ function BTNFUNC() {
 The unload event has been deprecated, so edit X3DomXXX.js  
 and search for 'unload' and replace it with 'pagehide'.  
 This should avoid the warning and work as originally designed. 
-  
+This fix is ​​in x3dom.reload()  
+and changes the deprecated 'unload' event handler to the alternative 'pagehide'.  
+    
 ---  
   
 [Back to Table of contents](Home#table-of-contents)  
