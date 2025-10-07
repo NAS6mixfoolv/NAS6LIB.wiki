@@ -71,6 +71,421 @@ function GLoop(id){
 ```
 ---
   
+# マネージクラスの模倣としてのクラステンプレート  
+[目次に戻る](Home‐Japanese#目次)  
+  
+[Javascriptによるマネージドクラスの模倣 [Wiki 外のリンク]](https://nas6.net/prg3d023.htm#maneged)  
+  
+<h1><a name = "maneged">Javascriptによるマネージドクラスの模倣</a></h1>
+  
+```JabvaScript  
+  
+/**
+//################################################################################################################################
+ * MyManagedClass　：　マネージドクラスの模倣クラスのクラステンプレート
+ * MyManagedClass.property　にクラスのデータを一括管理させる
+ * ディープ/シャローマージ対応
+ * マージするときに配列をオブジェクトに自動変換します(キーの衝突/結合の複雑さの回避)
+ * 配列にしたい場合はfunction toArrayIfIndexed(obj, force = false, sparseHandling = 'keep')を
+ * 逐次利用してください
+ * 注意：MyManagedClass.property　の要素にMyManagedClass自身を含めると循環参照の危険があり避けてください
+ */
+
+/**
+ * MyManagedClassの結果はオブジェクトとして返されるが、配列型が必要な場合はtoArrayIfIndexedを使用。
+ * 例: const items = toArrayIfIndexed(instance.property.profile.items, true);
+ */
+/**
+ * MyManagedClassは配列をオブジェクトとして処理します。
+ * 配列型が必要な場合、toArrayIfIndexedを使用して変換してください。
+ * 例:
+ * const instance = new MyManagedClass({ items: [{ id: 1 }, { id: 2 }] });
+ * const itemsArray = toArrayIfIndexed(instance.property.items, true); // [{ id: 1 }, { id: 2 }]
+// 配列プロパティの取得
+const instance = new MyManagedClass({ profile: { items: [{ id: 1 }, { id: 2 }] } });
+const items = toArrayIfIndexed(instance.property.profile.items, true);
+items.forEach(item => console.log(item.id)); // 1, 2
+
+// トップレベルが配列
+const arrayInstance = new MyManagedClass([{ id: 1 }, { id: 2 }]);
+const array = toArrayIfIndexed(arrayInstance.property, true);
+console.log(array); // [{ id: 1 }, { id: 2 }] */
+/**
+ * 数字文字列のキーを持つオブジェクトを配列に整形する
+ * @param {Object} obj - 変換対象のオブジェクト
+ * @param {boolean} [force=false] - キーが数字文字列でない場合も強制的に配列に変換
+ * @param {String} [sparseHandling = 'keep'] - 空白配列のコンパクト化の選択
+ * @returns {Array|Object} 配列（変換可能な場合）または元のオブジェクト
+ */
+function toArrayIfIndexed(obj, force = false, sparseHandling = 'keep') {
+  if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return obj;
+  const keys = Object.keys(obj);
+  const isIndexed = keys.every((key, i) => String(i) === key);
+  if (!isIndexed && !force && process.env.NODE_ENV !== 'production') {
+    console.warn('Non-sequential keys detected; consider using force=true or sparseHandling="compact"');
+  }
+  const maxIndex = keys.length > 0 ? Math.max(...keys.map(Number)) + 1 : 0;
+  const result = new Array(maxIndex);
+  for (const key of keys) {
+    result[Number(key)] = obj[key];
+  }
+  if (sparseHandling === 'compact') {
+    return result.filter(x => x !== undefined);
+  }
+  return result;
+}
+
+// フォールバック用の簡易クローン関数
+function fallbackClone(item, seen = new WeakSet()) {
+  if (item === null || typeof item !== 'object') return item;
+  if (seen.has(item)) {
+    throw new Error('Circular reference detected in fallbackClone');
+  }
+  seen.add(item);
+  if (typeof item.clone === 'function') {
+    return item.clone();
+  }
+  if (Array.isArray(item)) return item.map(item => fallbackClone(item, seen));
+  if (item instanceof Date) return new Date(item);
+  if (item instanceof Map) return new Map(fallbackClone([...item], seen));
+  if (item instanceof Set) return new Set(fallbackClone([...item], seen));
+  if (item instanceof RegExp) return new RegExp(item);
+  const cloned = {};
+  for (const key in item) {
+    cloned[key] = fallbackClone(item[key], seen);
+  }
+  return cloned;
+}
+
+// 安全なstructuredCloneラッパー
+function safeStructuredClone(item) {
+  try {
+    return structuredClone(item);
+  } catch (e) {
+    return fallbackClone(item);
+  }
+}
+
+function recursiveClone(item, seen = new WeakSet()) {
+  // 循環参照のチェック
+  if (item && typeof item === 'object' && seen.has(item)) {
+    throw new Error('Circular reference detected');
+  }
+  if (item && typeof item === 'object') {
+    seen.add(item);
+  }
+
+  // 1. clone() メソッドを持つ場合
+  if (item && typeof item.clone === 'function') {
+    return item.clone();
+  }
+
+  // 2. 配列の場合
+  if (Array.isArray(item)) {
+    return item.map(element => recursiveClone(element, seen));
+  }
+
+  // 3. プレーンなオブジェクトの場合
+  if (item && typeof item === 'object' && item.constructor === Object) {
+    const clonedObject = {};
+    for (const key in item) {
+      clonedObject[key] = recursiveClone(item[key], seen);
+    }
+    return clonedObject;
+  }
+
+  // 4. その他（プリミティブ値など）
+  return safeStructuredClone(item);
+}
+
+function simpleDeepMerge(target, source, seen = new WeakSet(), deep = true) {
+    if (!deep) {
+        return Object.assign({}, target, source);
+    }    
+    // ターゲットが有効なオブジェクトであることを確認
+    // ターゲットがオブジェクトでなければ、ソースをディープコピーして返す（上書き）
+    if (target === null || typeof target !== 'object') {
+        // ターゲットが無効な場合、処理を継続する意味がないので、ソースをそのまま返すか、safeStructuredCloneを使う
+        return safeStructuredClone(source); 
+    }
+    
+    // ソースが有効なオブジェクトであることを確認
+    if (source === null || typeof source !== 'object') {
+        return target; // マージするものがないため、ターゲットをそのまま返す
+    }
+    
+    // 1. 循環参照チェックと登録
+    // この層での処理が確定したら登録
+    if (seen.has(target) || seen.has(source)) {
+        throw new Error('Circular reference detected');
+    }
+    seen.add(target);
+    seen.add(source);
+
+    // 配列をオブジェクトに変換するヘルパー関数
+    const arrayToObject = arr => ({ ...arr });
+
+
+    if (Array.isArray(target) && process.env.NODE_ENV !== 'production') {
+      console.warn('Target array converted to object in simpleDeepMerge. Use toArrayIfIndexed to convert back.');
+    }
+
+
+    // 配列処理の統一: 配列はすべてインデックス付きのプレーンなオブジェクトとして扱う
+    if (Array.isArray(target)) {
+        // targetはマージのターゲットであり、型を維持するため、新しいオブジェクトに変換
+        // 既存の target の内容を維持しつつ、オブジェクトとしてマージするために、新しいオブジェクトを作る
+        target = Object.assign({}, target); 
+    }
+    if (Array.isArray(source)) {
+        source = arrayToObject(source);
+    }
+    
+    // 2. マージロジック
+    for (const key in source) {
+        const sourceValue = source[key];
+        const targetValue = target[key];
+
+        // ターゲットの値がオブジェクトで、ソースの値もオブジェクトの場合にのみ再帰する
+        if (sourceValue && typeof sourceValue === 'object' && sourceValue.constructor === Object) {
+            
+            // ターゲットの値がオブジェクトでなければ、新しい空のオブジェクトで初期化
+            if (!targetValue || typeof targetValue !== 'object' || Array.isArray(targetValue)) {
+                 target[key] = {}; 
+            }
+            // 配列をオブジェクトとして扱うため、ここでは Array.isArray(targetValue) のチェックは削除しても良いが、
+            // ターゲットが配列として存在していた場合は既に Object.assign({}, target) でオブジェクトになっているはず
+            
+            simpleDeepMerge(target[key], sourceValue, seen); // 再帰
+
+        } else if (typeof sourceValue?.clone === 'function') {
+            // カスタムクラスは clone() で上書き
+            target[key] = sourceValue.clone();
+            
+        } else {
+            // プリミティブ、その他のオブジェクトは safeStructuredClone でディープコピーして上書き
+            target[key] = safeStructuredClone(sourceValue);
+        }
+    }
+    
+    return target;
+}
+
+const MyManagedClassDefaultProperty = Object.freeze({
+  variablename: "MyManagedClassDefaultProperty",
+  profile: Object.freeze({ name: "Default Name", age: 25 }),
+  settings: Object.freeze({ theme: "light", notifications: true })
+});
+
+class MyManagedClass {
+  constructor(p) {
+    const target = recursiveClone(MyManagedClassDefaultProperty);
+    this.property = simpleDeepMerge(target, p);
+  }
+  clone() {
+    return new MyManagedClass(this.property);
+  }
+  merge(p, deep = true) {
+    // 1. コピー先のベースとなるプロパティを決定する
+    let baseProperty;
+    if (deep) {
+      // ディープコピーしてからマージするために、まず自身のpropertyをディープコピーする
+      baseProperty = recursiveClone(this.property);
+    
+      // 2. 新しいプロパティオブジェクト (baseProperty) に新しいデータ (p) をディープマージする
+      //    （simpleDeepMergeがターゲットをインプレイスで更新すると仮定）
+      simpleDeepMerge(baseProperty, p); 
+    } else {
+      // シャローマージ: Object.assignでthis.propertyのシャローコピーにpのプロパティを上書き
+      baseProperty = Object.assign({}, this.property, p);
+    }
+    // 3. 不変性を維持するため、新しいプロパティを持つ新しいインスタンスを返す
+    return new MyManagedClass(baseProperty);
+  }
+  isThisType(rh){
+    return rh instanceof MyManagedClass; 
+  }
+  toString(){
+    try {
+      // JSON.stringify(データ, リプレイサー, スペース数)
+      // スペース数に「2」を指定することで、JSONは2スペースでインデントされます。
+      const jsonString = JSON.stringify(this.property, null, 2); 
+        
+      // JSON文字列の各行の先頭に、カスタムヘッダーに合わせたインデント（ここでは2スペース）を追加
+      // 最初の中括弧{は除く
+      const indentedJson = jsonString.split('\n')
+                                     .map((line, index) => (index > 0 ? '  ' : '') + line)
+                                     .join('\n');
+        
+      // ヘッダーと整形されたJSONを結合
+      if(this.property.variablename) return `MyManagedClass Instance (${this.property.variablename}) {\n  "property": ${indentedJson}\n}`;
+      else return `MyManagedClass Instance {\n  "property": ${indentedJson}\n}`;
+    } catch (e) {
+      // 循環参照などが含まれる場合の処理
+      return `MyManagedClass Instance [Serialization Error: ${e.message}]`;
+    }
+  }
+
+  //ここにそのほかのメソッドを記述
+
+}
+
+const taroData = {
+  variablename: "taroData",
+  profile: { name: "Taro", nation: "Japan", items: {0: "ball", 1: "glove"} },
+  settings: { theme: "red" }
+};
+
+const jiroData = {
+  variablename: "jiroData",
+  profile: { name: "Jiro", nation: "Japan" },
+  settings: { theme: "dark" }
+};
+
+const zakoData = {
+  variablename: "zakoData",
+  profile: { name: "Zako", nation: "Japan" },
+  settings: { theme: "blue" }
+};
+
+function enter5(){
+
+  const data = new MyManagedClass(taroData);
+
+  const elm = document.getElementById('TDATA');
+  elm.value = data.toString();
+  console.log(data.toString());
+/*
+MyManagedClass Instance (taroData) {
+  "property": {
+    "variablename": "taroData",
+    "profile": {
+      "name": "Taro",
+      "age": 25,
+      "nation": "Japan",
+      "items": {
+        "0": "ball",
+        "1": "glove"
+      }
+    },
+    "settings": {
+      "theme": "red",
+      "notifications": true
+    }
+  }
+}
+*/
+
+  const MyManagedClassMap = {
+    leader: new MyManagedClass(taroData),
+    member: {
+      subleader: new MyManagedClass(jiroData),
+      bench: new MyManagedClass(zakoData)
+    }
+  };
+
+  const clonedMM = recursiveClone(MyManagedClassMap);
+  const tmpM = MyManagedClassMap.leader.clone();
+  MyManagedClassMap.leader = MyManagedClassMap.member.bench.clone();
+  MyManagedClassMap.member.bench = tmpM.clone();
+
+  console.log(MyManagedClassMap);
+/*
+  const MyManagedClassMap = {
+    leader: new MyManagedClass(zakoData),
+    member: {
+      subleader: new MyManagedClass(jiroData),
+      bench: new MyManagedClass(taroData)
+    }
+  };
+*/
+  console.log(clonedMM);
+/*
+  const clonedPM = {
+    leader: new MyManagedClass(taroData),
+    member: {
+      subleader: new MyManagedClass(jiroData),
+      bench: new MyManagedClass(zakoData)
+    }
+  };
+*/
+
+}
+
+```
+<br>
+<h1>【自己管理型オブジェクト設計】</h1>
+本モデルは、JavaScriptで型安全なディープコピーと<br>
+不変性の制御を実現するデザインパターンです。<br>
+<br>
+## 1. マネージドクラスとしての役割 (MyManagedClass)<br>
+<br>
+MyManagedClass は、自身のデータ（状態）をデフォルト値に<br>
+基づいて一元管理する「マネージドクラス」として機能します。<br>
+<br>
+・カプセル化と初期化: コンストラクタ内で カスタム関数 の simpleDeepMerge() を利用し<br>
+　デフォルト値と入力データを確実にディープ/シャローマージして this.property を初期化します。<br>
+　これにより、外部からの不正な変更や参照共有（シャローコピー）を防ぎ<br>
+　オブジェクトの健全性を保ちます。<br>
+<br>
+・状態の更新: merge() メソッドもディープ/シャローマージを実行するため、既存のインスタンスの状態を安全かつ確実に更新できます。<br>
+<br>
+## 2. 型を維持するディープコピー戦略 (.clone() メソッド)<br>
+<br>
+外部からコピーが要求された際、クラス自身が clone() メソッドを通じてコピー方法を制御します。<br>
+<br>
+・型安全性の保証: clone() は必ず new MyManagedClass(...) を実行することで<br>
+　コピー後のオブジェクトが元のクラスの型情報（プロトタイプ）と<br>
+　すべてのメソッドを保持することを保証します。<br>
+<br>
+・ディープコピーの委譲: 外部の汎用ユーティリティに頼るのではなく、自身が内部データ (this.property)<br>
+　を使って新しいインスタンスを作成するため、データ構造が複雑化しても高い保守性を維持できます。<br>
+<br>
+## 3. 汎用的な構造走査ユーティリティ (recursiveClone)<br>
+<br>
+recursiveClone 関数は、クラスに依存しないユニバーサルな処理層を提供します。<br>
+<br>
+・処理の優先順位: 処理の最上位で clone() メソッドの有無を確認することで<br>
+　カスタムオブジェクトのディープコピーロジック（クラス自身によるディープコピー）を最優先します。<br>
+<br>
+・汎用性と再帰性: 配列やプレーンオブジェクト（連想配列）のネスト構造を再帰的に走査し<br>
+　すべての要素を処理します。最下層のプリミティブ値は structuredClone で確実にコピーされます。<br>
+<br>
+結論: この関数は、MyManagedClass のインスタンスや、ネストされた配列<br>
+他のプレーンオブジェクトが混在する複雑なデータ構造全体を<br>
+型情報を保持しつつ安全にディープコピーするための抽象的なエントリーポイントとして機能します。<br>
+<br>
+## 4. データ構造の制御された正規化 (toArrayIfIndexed 関数)<br>
+<br>
+・利用戦略の原則：予測可能性の最大化<br>
+recursiveCloneは、内部で利用されるsimpleDeepMergeの仕様により<br>
+ArrayがObjectへ自動変換されたデータ構造を受け取ります。しかし、toArrayIfIndexedを自動実行しないことで<br>
+ディープコピー処理における意図しない再変換（ObjectからArrayへの再成形）を排除します。<br>
+これにより、設計全体の予測可能性と副作用の抑制を最大化します。<br>
+<br>
+・責務と機能の分離<br>
+recursiveCloneの責務: simpleDeepMergeによる変換後の現在のデータ構造（Object）<br>
+を忠実に複製・保持するという核となる責務に専念します。<br>
+<br>
+toArrayIfIndexedの責務: ユーザーがデータを配列として利用したいと明示的に決定した際にのみ<br>
+forceやsparseHandlingオプションに基づいて、複製されたObjectを配列へ再成形（正規化）するという二次的な処理を担います。<br>
+<br>
+結論: このモデルは、simpleDeepMergeによる初期変換後の構造（Object）を厳密にコピーしつつ<br>
+ユーザー制御下のtoArrayIfIndexedによってのみ配列への再成形を許可することで、データの不変性と<br>
+構造変更のタイミングと結果の透明性を両立させます。<br>
+<br>
+<br>
+最終的な結論<br>
+このモデルは、「オブジェクト自身にコピーの責任を負わせる (.clone())」というデザインパターンを実装しており<br>
+Undo/Redo機能や履歴管理など、データの不変性が不可欠なアプリケーション開発において、非常に堅牢で拡張性の高い基盤となります。<br>
+<br>
+<br>
+<h1>注意：MyManagedClass.property内にMyManagedClass自身を含ませると</h1>
+<h1>　　：循環参照になるので避けてください</h1>
+  
+  
+---
+  
 # クラス設計は、マネージクラスにおける二項演算子の考え方に基づいています。  
 [目次に戻る](Home‐Japanese#目次)  
   
