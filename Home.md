@@ -135,6 +135,7 @@ Expressing the water surface using Fresnel reflection
     * [Debugging Techniques for Advanced Topics](Advanced-Topics#debugging-techniques-for-advanced-topics)  
     * [Programing tips](Advanced-Topics#programing-tips)  
       * [Synchronization solutions for asynchronous processing](Advanced-Topics#-synchronization-solutions-for-asynchronous-processing)  
+      * [Class templates as managed class imitations](Advanced-Topics#class-templates-as-managed-class-imitations)  
       * [Class design is based on the idea of ​​binary operators in managed classes](Advanced-Topics#class-design-is-based-on-the-idea-of-binary-operators-in-managed-classes)  
     * [Optimization Tips](Advanced-Topics#-optimization-tips)  
       * [Use Quaternions for Faster Rotation](Advanced-Topics#use-quaternions-for-faster-rotation)  
