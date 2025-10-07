@@ -418,7 +418,7 @@ bench: new MyManagedClass(zakoData)
 <h1>【Self-Managed Object Design】</h1>
 This model is a design pattern that enables type-safe deep copying and immutability control in JavaScript. <br>
 <br>
-## 1. Role as a Managed Class (MyManagedClass)<br>
+##1. Role as a Managed Class (MyManagedClass)<br>
 <br>
 MyManagedClass functions as a "managed class" that centrally manages its own data (state) based on default values. <br>
 <br>
@@ -429,7 +429,7 @@ Maintains the integrity of the object. <br>
 <br>
 - State Update: The merge() method also performs deep/shallow merging, allowing you to safely and reliably update the state of an existing instance. <br>
 <br>
-## 2. Type-Preserving Deep Copy Strategy (.clone() Method)<br>
+##2. Type-Preserving Deep Copy Strategy (.clone() Method)<br>
 <br>
 When a copy is requested from the outside, the class itself controls the copy method via the clone() method. <br>
 <br>
@@ -441,7 +441,7 @@ Ensures that the copied object retains the type information (prototype) and all 
 
 This maintains high maintainability even when data structures become complex.<br>
 <br>
-## 3. General-purpose structure traversal utility (recursiveClone)<br>
+##3. General-purpose structure traversal utility (recursiveClone)<br>
 <br>
 The recursiveClone function provides a universal processing layer that is independent of classes.<br>
 <br>
@@ -454,7 +454,7 @@ Processes all elements. The lowest-level primitive values ??are reliably copied 
 <br>
 Conclusion: This function serves as an abstract entry point for safely deep copying entire complex data structures containing instances of MyManagedClass, nested arrays, and other plain objects, while preserving type information.<br>
 <br>
-## 4. Controlled normalization of data structures (toArrayIfIndexed function)<br>
+##4. Controlled normalization of data structures (toArrayIfIndexed function)<br>
 <br>
 - Usage strategy principle: Maximize predictability<br>
 recursiveClone receives a data structure in which Arrays are automatically converted to Objects due to the internal simpleDeepMerge specification. However, by not automatically executing toArrayIfIndexed,<br>
