@@ -71,6 +71,413 @@ function GLoop(id){
 
 ```
 ---
+
+# Class Templates as Managed Class Imitations
+[Back to Table of Contents](Home-English#Table of Contents)
+
+[Imitating Managed Classes with Javascript [Link Outside Wiki]](https://nas6.net/prg3d023.htm#maneged)
+
+<h1><a name = "maneged">Imitating Managed Classes with Javascript</a></h1>
+
+```JavaScript
+/**
+//##################################################################################################################################
+* MyManagedClass: Class template for imitating managed classes
+* MyManagedClass.property manages class data in one place
+* Supports deep/shallow merging
+* Automatically converts arrays to objects when merging (avoiding key collisions/complex joins)
+* To convert to an array, use function Use toArrayIfIndexed(obj, force = false, sparseHandling = 'keep')
+* Serially.
+* Note: Including MyManagedClass itself in the MyManagedClass.property element risks circular references and should be avoided.
+*/
+
+/**
+* The MyManagedClass result is returned as an object, but if you need an array, use toArrayIfIndexed.
+* Example: const items = toArrayIfIndexed(instance.property.profile.items, true);
+*/
+/**
+* MyManagedClass handles arrays as objects.
+* If you need an array, use toArrayIfIndexed to convert.
+* Example:
+* const instance = new MyManagedClass({ items: [{ id: 1 }, { id: 2 }] });
+* const itemsArray = toArrayIfIndexed(instance.property.items, true); // [{ id: 1 }, { id: 2 }]
+// Retrieving array properties
+const instance = new MyManagedClass({ profile: { items: [{ id: 1 }, { id: 2 }] } });
+const items = toArrayIfIndexed(instance.property.profile.items, true);
+items.forEach(item => console.log(item.id)); // 1, 2
+
+// Top-level array
+const arrayInstance = new MyManagedClass([{ id: 1 }, { id: 2 }]);
+const array = toArrayIfIndexed(arrayInstance.property, true);
+console.log(array); // [{ id: 1 }, { id: 2 }] */
+/**
+* Converts an object with numeric string keys into an array.
+* @param {Object} obj - Object to convert.
+* @param {boolean} [force=false] - Forces conversion to an array even if the key is not a numeric string.
+* @param {String} [sparseHandling = 'keep'] - Selects whether to compact empty arrays.
+* @returns {Array|Object} Array (if convertible) or the original object.
+*/
+function toArrayIfIndexed(obj, force = false, sparseHandling = 'keep') {
+if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return obj;
+const keys = Object.keys(obj);
+const isIndexed = keys.every((key, i) => String(i) === key);
+if (!isIndexed && !force && process.env.NODE_ENV !== 'production') {
+console.warn('Non-sequential keys detected; consider using force=true or sparseHandling="compact"');
+}
+const maxIndex = keys.length > 0 ? Math.max(...keys.map(Number)) + 1 : 0;
+const result = new Array(maxIndex);
+for (const key of keys) {
+result[Number(key)] = obj[key];
+}
+if (sparseHandling === 'compact') {
+return result.filter(x => x !== undefined);
+}
+return result;
+}
+
+// Fallback clone function
+function fallbackClone(item, seen = new WeakSet()) {
+if (item === null || typeof item !== 'object') return item; 
+if (seen.has(item)) { 
+throw new Error('Circular reference detected in fallbackClone'); 
+} 
+seen.add(item); 
+if (typeof item.clone === 'function') { 
+return item.clone(); 
+} 
+if (Array.isArray(item)) return item.map(item => fallbackClone(item, seen)); 
+if (item instanceof Date) return new Date(item); 
+if (item instanceof Map) return new Map(fallbackClone([...item], seen)); 
+if (item instanceof Set) return new Set(fallbackClone([...item], seen)); 
+if (item instanceof RegExp) return new RegExp(item); 
+const cloned = {}; 
+for (const key in item) { 
+cloned[key] = fallbackClone(item[key], seen);
+}
+return cloned;
+}
+
+// Safe structuredClone wrapper
+function safeStructuredClone(item) {
+try {
+return structuredClone(item);
+} catch (e) {
+return fallbackClone(item);
+}
+}
+
+function recursiveClone(item, seen = new WeakSet()) {
+// Check for circular references
+if (item && typeof item === 'object' && seen.has(item)) {
+throw new Error('Circular reference detected');
+}
+if (item && typeof item === 'object') {
+seen.add(item);
+}
+
+/ 1. If it has a clone() method
+if (item && typeof item.clone === 'function') {
+return item.clone();
+}
+
+/ 2. If it's an array
+if (Array.isArray(item)) {
+return item.map(element => recursiveClone(element, seen));
+}
+
+/ 3. Plain Object
+if (item && typeof item === 'object' && item.constructor === Object) {
+const clonedObject = {};
+for (const key in item) {
+clonedObject[key] = recursiveClone(item[key], seen);
+}
+return clonedObject;
+}
+
+/ 4. Other (Primitive Values, etc.)
+return safeStructuredClone(item);
+}
+
+function simpleDeepMerge(target, source, seen = new WeakSet(), deep = true) {
+if (!deep) {
+return Object.assign({}, target, source);
+}
+/ // Check that the target is a valid object
+/ // If the target is not an object, return a deep copy (overwrite) of the source
+if (target === null || typeof target !== 'object') {
+// If the target is invalid, there's no point in continuing processing, so return the source as is or use safeStructuredClone.
+return safeStructuredClone(source);
+}
+
+// Verify that the source is a valid object.
+if (source === null || typeof source !== 'object') {
+return target; // Since there's nothing to merge, return the target as is.
+}
+
+// 1. Check for circular references and register.
+// Register once processing at this layer is confirmed.
+if (seen.has(target) || seen.has(source)) {
+throw new Error('Circular reference detected');
+}
+seen.add(target);
+seen.add(source);
+
+// Convert the array to an object.A helper function to convert arrays to objects.
+const arrayToObject = arr => ({ ...arr });
+
+if (Array.isArray(target) && process.env.NODE_ENV !== 'production') {
+console.warn('Target array converted to object in simpleDeepMerge. Use toArrayIfIndexed to convert back.');
+}
+
+// Standardize array processing: Treat all arrays as plain indexed objects.
+if (Array.isArray(target)) {
+// target is the merge target. Convert it to a new object to maintain its type.
+// Create a new object to merge it as an object while preserving the contents of the existing target.
+target = Object.assign({}, target);
+}
+if (Array.isArray(source)) {
+source = arrayToObject(source);
+}
+
+// 2. Merge logic.
+for (const key in source) {
+const sourceValue = source[key];
+const targetValue = target[key];
+
+// Recurse only if the target value is an object and the source value is also an object.
+if (sourceValue && typeof sourceValue === 'object' && sourceValue.constructor === Object) {
+
+// If the target value is not an object, initialize it with a new, empty object.
+if (!targetValue || typeof targetValue !== 'object' || Array.isArray(targetValue)) {
+target[key] = {};
+}
+// Since we're treating the array as an object, you can omit the Array.isArray(targetValue) check here.
+// If the target exists as an array, it should already have been converted to an object with Object.assign({}, target).
+
+simpleDeepMerge(target[key], sourceValue, seen); // Recursive
+
+} else if (typeof sourceValue?.clone === 'function') {
+// Override custom classes with clone().
+target[key] = sourceValue.clone();
+
+} else {
+// Deep copy and overwrite primitives and other objects using safeStructuredClone.
+target[key] = safeStructuredClone(sourceValue);
+}
+}
+
+return target;
+}
+
+const MyManagedClassDefaultProperty = Object.freeze({
+variablename: "MyManagedClassDefaultProperty",
+profile: Object.freeze({ name: "Default Name", age: 25 }),
+settings: Object.freeze({ theme: "light", notifications: true })
+});
+
+class MyManagedClass {
+constructor(p) {
+const target = recursiveClone(MyManagedClassDefaultProperty);
+this.property = simpleDeepMerge(target, p);
+}
+clone() {
+return new MyManagedClass(this.property);
+}
+merge(p, deep = true) {
+// 1. Determine the base property to copy to.
+let baseProperty;
+if (deep) {
+// To deep copy and then merge, first deep copy the property itself.
+baseProperty = recursiveClone(this.property);
+
+// 2. Deep merge the new data (p) into a new property object (baseProperty).
+// (Assuming simpleDeepMerge updates the target in-place.)
+simpleDeepMerge(baseProperty, p);
+} else {
+// Shallow merge: Use Object.assign to overwrite the properties of p with a shallow copy of this.property.
+baseProperty = Object.assign({}, this.property, p);
+}
+// 3. Return a new instance with the new properties to maintain immutability.
+return new MyManagedClass(baseProperty);
+}
+isThisType(rh){
+return rh instanceof MyManagedClass;
+}
+toString(){
+try {
+// JSON.stringify(data, replacer, number of spaces)
+// By specifying "2" as the number of spaces, the JSON will be indented with two spaces.
+const jsonString = JSON.stringify(this.property, null, 2);
+
+// Add an indent (2 spaces in this case) to the beginning of each line of the JSON string to match the custom header.
+// Exclude the first curly brace {.
+const indentedJson = jsonString.split('\n')
+.map((line, index) => (index > 0 ? ' ' : '') + line)
+.join('\n');
+
+// Join the header and formatted JSON.
+if(this.property.variablename) return `MyManagedClass Instance (${this.property.variablename}) {\n "property": ${indentedJson}\n}`;
+else return `MyManagedClass Instance {\n "property": ${indentedJson}\n}`;
+} catch (e) {
+// Handle cases where there is a circular reference, etc.
+return `MyManagedClass Instance [Serialization Error: ${e.message}]`;
+
+}
+
+}
+
+/Write other methods here
+
+}
+
+const taroData = {
+variablename: "taroData",
+profile: { name: "Taro", nation: "Japan", items: {0: "ball", 1: "glove"} },
+settings: { theme: "red" }
+};
+
+const jiroData = {
+variablename: "jiroData",
+profile: { name: "Jiro", nation: "Japan" },
+settings: { theme: "dark" }
+};
+
+const zakoData = {
+variablename: "zakoData",
+profile: { name: "Zako", nation: "Japan" },
+settings: { theme: "blue" }
+};
+
+function enter5(){
+
+const data = new MyManagedClass(taroData);
+
+const elm = document.getElementById('TDATA'); 
+elm.value = data.toString(); 
+console.log(data.toString());
+/*
+MyManagedClass Instance (taroData) { 
+"property": { 
+"variablename": "taroData", 
+"profile": { 
+"name": "Taro", 
+"age": 25, 
+"nation": "Japan", 
+"items": { 
+"0": "ball", 
+"1": "glove" 
+} 
+}, 
+"settings": { 
+"theme": "red", 
+"notifications": true 
+} 
+}
+}
+*/ 
+
+const MyManagedClassMap = { 
+leader: new MyManagedClass(taroData), 
+member: { 
+subleader: new MyManagedClass(jiroData), 
+bench: new MyManagedClass(zakoData) 
+} 
+}; 
+
+const clonedMM = recursiveClone(MyManagedClassMap); 
+const tmpM = MyManagedClassMap.leader.clone(); 
+MyManagedClassMap.leader = MyManagedClassMap.member.bench.clone(); 
+MyManagedClassMap.member.bench = tmpM.clone(); 
+
+console.log(MyManagedClassMap);
+/*
+const MyManagedClassMap = {
+leader: new MyManagedClass(zakoData),
+member: {
+subleader: new MyManagedClass(jiroData),
+bench: new MyManagedClass(taroData)
+}
+};
+*/
+console.log(clonedMM);
+/*
+const clonedPM = {
+leader: new MyManagedClass(taroData),
+member: {
+subleader: new MyManagedClass(jiroData),
+bench: new MyManagedClass(zakoData)
+}
+};
+*/
+
+}
+
+```
+
+<br>
+<h1>【Self-Managed Object Design】</h1>
+This model is a design pattern that enables type-safe deep copying and immutability control in JavaScript. <br>
+<br>
+## 1. Role as a Managed Class (MyManagedClass)<br>
+<br>
+MyManagedClass functions as a "managed class" that centrally manages its own data (state) based on default values. <br>
+<br>
+- Encapsulation and Initialization: The custom function simpleDeepMerge() is used in the constructor to initialize this.property by reliably deep/shallow merging default values ??and input data. <br>
+- This prevents unauthorized external changes and reference sharing (shallow copying)<br>
+
+Maintains the integrity of the object. <br>
+<br>
+- State Update: The merge() method also performs deep/shallow merging, allowing you to safely and reliably update the state of an existing instance. <br>
+<br>
+## 2. Type-Preserving Deep Copy Strategy (.clone() Method)<br>
+<br>
+When a copy is requested from the outside, the class itself controls the copy method via the clone() method. <br>
+<br>
+- Guaranteed type safety: clone() always executes new MyManagedClass(...)<br>
+
+Ensures that the copied object retains the type information (prototype) and all methods of the original class.<br>
+<br>
+- Delegated deep copy: Instead of relying on external general-purpose utilities, it creates new instances using its own internal data (this.property).<br>
+
+This maintains high maintainability even when data structures become complex.<br>
+<br>
+## 3. General-purpose structure traversal utility (recursiveClone)<br>
+<br>
+The recursiveClone function provides a universal processing layer that is independent of classes.<br>
+<br>
+- Processing priority: By checking for the presence of the clone() method at the top of the processing hierarchy,<br>
+
+Custom object deep copy logic (deep copy by the class itself) takes top priority. <br>
+<br>
+- Generality and recursion: Recursively traverses nested structures of arrays and plain objects (associative arrays).<br>
+Processes all elements. The lowest-level primitive values ??are reliably copied with structuredClone.<br>
+<br>
+Conclusion: This function serves as an abstract entry point for safely deep copying entire complex data structures containing instances of MyManagedClass, nested arrays, and other plain objects, while preserving type information.<br>
+<br>
+## 4. Controlled normalization of data structures (toArrayIfIndexed function)<br>
+<br>
+- Usage strategy principle: Maximize predictability<br>
+recursiveClone receives a data structure in which Arrays are automatically converted to Objects due to the internal simpleDeepMerge specification. However, by not automatically executing toArrayIfIndexed,<br>
+unintentional reconversion (reshaping Objects back to Arrays) during the deep copy process is avoided. <br>
+This maximizes the predictability and minimization of side effects of the overall design. <br>
+<br>
+- Separation of responsibilities and functionality<br>
+Responsibility of recursiveClone: ??It focuses on its core responsibility of faithfully duplicating and maintaining the current data structure (Object) after conversion by simpleDeepMerge. <br>
+<br>
+Responsibility of toArrayIfIndexed: It performs the secondary process of reshaping (normalizing) the cloned Object into an array based on the force and sparseHandling options only when the user explicitly decides to use the data as an array. <br>
+<br>
+Conclusion: This model strictly copies the structure (Object) after the initial conversion by simpleDeepMerge, while allowing reshaping into an array only under user control with toArrayIfIndexed, thereby achieving both data immutability and transparency of the timing and results of structural changes. <br>
+<br>
+<br>
+Final Conclusion<br>
+This model implements the "object itself is responsible for copying (.clone())" design pattern.<br>
+It provides a highly robust and scalable foundation for developing applications where data immutability is essential, such as those with undo/redo functionality and history management.<br>
+<br>
+<br>
+<h1>Caution: Including MyManagedClass itself within MyManagedClass.property</h1>
+<h1>: Avoid this as it creates a circular reference.</h1>
+
+---
   
 # Class design is based on the idea of ​​binary operators in managed classes  
 [Back to Table of contents](Home#table-of-contents)  
