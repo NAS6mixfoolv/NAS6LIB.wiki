@@ -133,6 +133,7 @@ NAS6LIBは精密な数値計算に特化しており、その多くは3DCGや物
   * [高度なトピックのためのデバッグ手法](Advanced‐Topics‐Japanese#高度なトピックのためのデバッグ手法)  
   * [プログラミングのヒント](Advanced‐Topics‐Japanese#プログラミングのヒント)  
     * [非同期処理のための同期ソリューション](Advanced‐Topics‐Japanese#-非同期処理のための同期ソリューション)  
+    * [マネージクラスの模倣としてのクラステンプレート](Advanced‐Topics‐Japanese#マネージクラスの模倣としてのクラステンプレート)  
     * [クラス設計は、マネージクラスにおける二項演算子の考え方に基づいています](Advanced‐Topics‐Japanese#クラス設計はマネージクラスにおける二項演算子の考え方に基づいています)  
   * [最適化のヒント](Advanced‐Topics‐Japanese#-最適化のヒント)  
     * [回転を高速化するためにクォータニオンを使用する](Advanced‐Topics‐Japanese#回転を高速化するにはクォータニオンを使用する)  
