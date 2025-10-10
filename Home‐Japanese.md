@@ -92,6 +92,7 @@ NAS6LIBは精密な数値計算に特化しており、その多くは3DCGや物
     * [乗算、正規化](Basic‐Tutorials‐Japanese#-乗算正規化)  
     * [行列との相互変換 (N6LQuaternion、N6LVector、およびN6LMatrix)](Basic‐Tutorials‐Japanese#-行列の相互変換-n6lquaternionn6lvectorn6lmatrix-の連携)  
     * [アニメーションSlerp（球面線形補間）などへの応用](Basic‐Tutorials‐Japanese#-アニメーションslerp球面線形補間などへの応用)  
+    * [クォータニオン球面補間表示](Basic‐Tutorials‐Japanese#-クォータニオン球面補間表示)  
   * [カメラと投影](Basic‐Tutorials‐Japanese#-カメラと投影)  
     * [簡単な透視投影テスト](Basic‐Tutorials‐Japanese#シンプルな透視投影テスト)  
     * [スクリーン(x,y)から3D(X,Y,Z)座標への変換(ピッキング)](Basic‐Tutorials‐Japanese#スクリーン座標-xy-から-3d-座標-xyz-への変換-ピッキング)  
