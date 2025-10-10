@@ -999,7 +999,53 @@ console.log(q8.q.x); // Result: [0.707, 0, 0.707, 0]
 ```
   
 ---  
-    
+# * Quaternion Spherical Interpolation Display  
+[Back to Table of contents](Home#table-of-contents)  
+  
+[Quaternion Spherical Interpolation Display [Link Outside Wiki]] (https://nas6.net/qtlerp.htm)  
+  
+This web application is a tool for visually comparing and learning about quaternion (quaternion)  
+interpolation mechanisms used in 3D graphics and physics simulations.  
+  
+The application draws the differences between quaternion interpolation paths,  
+which are abstract and difficult to understand, in real time based on the axis and angle set by the user.  
+  
+* Application Features  
+Users can freely set the rotation axis and angle of the start point (Src) and end point (Dest).  
+The application simultaneously calculates three interpolation paths to achieve the set rotation  
+and displays them on a sphere, color-coded.  
+  
+* 1. Comparison of Interpolation Algorithms  
+The following three interpolation paths can be drawn and their differences can be visually compared.  
+  
+| Interpolation Method                                 | Path Color        | Characteristics                                                                                                                                              | Mathematical Path   |  
+| :--------------------------------------------------- | :---------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------ |  
+| SLERP (Spherical Linear Interpolation)               | Cyan (blue-green) | Travels the shortest distance (great arc) on a 4D unit sphere at a constant angular velocity.                                                                | Shortest arc        |  
+| LERP (Linear Interpolation)                          | White (white)     | Traces a straight line in 4D space and projects the result onto the sphere. The path is slightly concave toward the center of the sphere.                    | Straight line in 4D |  
+| LnQuat LERP (Logarithmic Space Linear Interpolation) | Pink              | Converts quaternions to logarithmic space and performs linear interpolation (LSLERP) there. Ideally, it follows the same shortest path (great arc) as SLERP. | Logarithmic arc     |  
+  
+* 2. Special Case Verification  
+This simulator can verify the following special behaviors, which are important  
+for deepening your understanding of quaternions.  
+  
+When rotation axes coincide: Even if the start and end axes are the same,  
+you can verify that interpolation according to the angle difference  
+is performed correctly. (LnQuat LERP has been debugged.)  
+  
+Shortest path selection: If the SLERP/LERP is designed to intentionally  
+take a detour (a path that is not the shortest), you can verify  
+that only the LnQuat LERP shows the shortest path.  
+  
+Visual difference: By changing the input parameters, you can verify  
+that the LERP line is slightly more concave toward the center of the sphere than the other two.  
+  
+* Target audience  
+Students studying 3D game engines and graphics  
+Developers implementing quaternion-based motion and physics  
+Anyone who wants to visually understand the principles of quaternion interpolation  
+  
+---  
+      
 #   * Camera and Projection  
 [Back to Table of contents](Home#table-of-contents)  
   
