@@ -623,11 +623,11 @@ else console.log("Error!");
   
 ---  
   
-#    * Debugging Numerical Issues  
+#    * Numerical Stability, Quaternion, and Rounding Error Debugging  
   
 ---  
   
-# Quaternion Normalization and Debugging Pitfalls  
+# Quaternion Normalization and Debugging Pitfalls (SLERP Prerequisites)  
 [Back to Table of contents](Home#table-of-contents)  
 
 Debugging quaternions can be tricky, as seemingly minor deviations can lead to significant issues.  
@@ -651,7 +651,7 @@ when their magnitude is critical for operations like rotation or interpolation.
   
 ---
   
-# Logarithmic Quaternion Normalization and Debugging Pitfalls  
+# Logarithmic Quaternion Normalization and Debugging Pitfalls (Lie Algebraic Spaces)  
   
 ・ The Case of Logarithmic Quaternions (ln(q))  
 The logarithmic quaternion is a mapping from the Lie group to which rotation q  
@@ -674,7 +674,7 @@ rotation angle information (θ/2) will be lost, and the interpolation will fail.
   
 ---  
   
-# Effective solutions to floating-point rounding errors  
+# Efficient Solutions to Floating-Point Rounding Errors (Epsilon Snapping)  
 [Back to Table of contents](Home#table-of-contents)  
   
 Floating-point arithmetic introduces inevitable **rounding errors** that can silently accumulate and lead to significant bugs,  
