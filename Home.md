@@ -142,6 +142,7 @@ Expressing the water surface using Fresnel reflection
       * [Use Quaternions for Faster Rotation](Advanced-Topics#use-quaternions-for-faster-rotation)  
     * [Debugging Numerical Issues](Advanced-Topics#-debugging-numerical-issues)  
       * [Quaternion Normalization and Debugging Pitfalls](Advanced-Topics#quaternion-normalization-and-debugging-pitfalls)  
+      * [Logarithmic Quaternion Normalization and Debugging Pitfalls](Advanced-Topics#logarithmic-quaternion-normalization-and-debugging-pitfalls)  
       * [Effective solutions to floating-point rounding errors](Advanced-Topics#effective-solutions-to-floating-point-rounding-errors)  
     * [Customization](Advanced-Topics#-customization)  
   * ■■■ **[FAQ](Advanced-Topics#-faq)** ■■■  
