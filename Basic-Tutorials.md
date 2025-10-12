@@ -1002,6 +1002,8 @@ console.log(q8.q.x); // Result: [0.707, 0, 0.707, 0]
 # * Quaternion Spherical Interpolation Display  
 [Back to Table of contents](Home#table-of-contents)  
   
+Introducing a web application that visualizes Normal/Logarithmic Quaternion Lerp/Slerp  
+  
 [Quaternion Spherical Interpolation Display [Link Outside Wiki]](https://nas6.net/qtlerp.htm)  
 ![gif of qtlerp](https://raw.githubusercontent.com/NAS6mixfoolv/NAS6LIB/main/img/qtlerp000.gif)  
   
