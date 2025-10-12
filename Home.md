@@ -140,7 +140,7 @@ Expressing the water surface using Fresnel reflection
       * [Class design is based on the idea of ​​binary operators in managed classes](Advanced-Topics#class-design-is-based-on-the-idea-of-binary-operators-in-managed-classes)  
     * [Optimization Tips](Advanced-Topics#-optimization-tips)  
       * [Use Quaternions for Faster Rotation](Advanced-Topics#use-quaternions-for-faster-rotation)  
-    * [Numerical Stability, Quaternion, and Rounding Error Debugging](Advanced-Topics#-numerical-stability- quaternion-and-roundin-error-debugging)  
+    * [Numerical Stability Quaternion and Rounding Error Debugging](Advanced-Topics#-numerical-stability- quaternion-and-roundin-error-debugging)  
       * [Quaternion Normalization and Debugging Pitfalls (SLERP Prerequisites)](Advanced-Topics#quaternion- normalization-and-debugging-pitfalls-slerp-prerequisites)  
       * [Logarithmic Quaternion Normalization and Debugging Pitfalls (Lie Algebraic Spaces)](Advanced-Topics#logarithmic-quaternion-normalization-and-debugging-pitfalls-lie-algebraic-spaces)  
       * [Efficient Solutions to Floating-Point Rounding Errors (Epsilon Snapping)](Advanced-Topics#efficient- solutions-to-floating-point-rounding-errors-epsilon-snapping)  
