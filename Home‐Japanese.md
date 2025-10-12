@@ -138,7 +138,7 @@ NAS6LIBは精密な数値計算に特化しており、その多くは3DCGや物
     * [クラス設計は、マネージクラスにおける二項演算子の考え方に基づいています](Advanced‐Topics‐Japanese#クラス設計はマネージクラスにおける二項演算子の考え方に基づいています)  
   * [最適化のヒント](Advanced‐Topics‐Japanese#-最適化のヒント)  
     * [回転を高速化するためにクォータニオンを使用する](Advanced‐Topics‐Japanese#回転を高速化するにはクォータニオンを使用する)  
-  * [数値安定性、Quaternion、および丸め誤差のデバッグ](Advanced‐Topics‐Japanese#-数値安定性、Quaternion、および丸め誤差のデバッグ)  
+  * [数値安定性、Quaternion、および丸め誤差のデバッグ](Advanced‐Topics‐Japanese#-数値安定性Quaternionおよび丸め誤差のデバッグ)  
     * [クォータニオンの正規化とデバッグの落とし穴（SLERPの前提条件）](Advanced‐Topics‐Japanese#クォータニオンの正規化とデバッグの落とし穴SLERPの前提条件)  
     * [対数クォータニオンの正規化とデバッグの落とし穴（リー代数空間）](Advanced‐Topics‐Japanese#対数クォータニオンの正規化とデバッグの落とし穴リー代数空間)  
     * [浮動小数点丸め誤差への効果的な解決策（イプシロン・スナップ）](Advanced‐Topics‐Japanese#浮動小数点丸め誤差への効果的な解決策イプシロン・スナップ)  
