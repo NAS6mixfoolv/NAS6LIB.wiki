@@ -1003,6 +1003,7 @@ console.log(q8.q.x); // Result: [0.707, 0, 0.707, 0]
 [Back to Table of contents](Home#table-of-contents)  
   
 [Quaternion Spherical Interpolation Display [Link Outside Wiki]](https://nas6.net/qtlerp.htm)  
+![gif of qtlerp](https://raw.githubusercontent.com/NAS6mixfoolv/NAS6LIB/main/img/qtlerp000.gif)  
   
 This web application is a tool for visually comparing and learning about quaternion (quaternion)  
 interpolation mechanisms used in 3D graphics and physics simulations.  
