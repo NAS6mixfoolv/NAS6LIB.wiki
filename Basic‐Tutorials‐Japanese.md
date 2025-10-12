@@ -959,6 +959,7 @@ console.log(q8.q.x); // 結果: [0.707, 0, 0.707, 0]
 [目次に戻る](Home‐Japanese#目次)  
   
 [クォータニオン球面補間表示 [Wiki 外のリンク]](https://nas6.net/qtlerp.htm)  
+![gif of qtlerp](https://raw.githubusercontent.com/NAS6mixfoolv/NAS6LIB/main/img/qtlerp000.gif)  
   
 このWebアプリケーションは、3Dグラフィックスや物理シミュレーションで用いられる  
 クォータニオン（四元数）の補間の仕組みを、3次元空間で視覚的に比較・学習するためのツールです。  
