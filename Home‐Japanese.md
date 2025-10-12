@@ -140,6 +140,7 @@ NAS6LIBは精密な数値計算に特化しており、その多くは3DCGや物
     * [回転を高速化するためにクォータニオンを使用する](Advanced‐Topics‐Japanese#回転を高速化するにはクォータニオンを使用する)  
   * [数値問題のデバッグ](Advanced‐Topics‐Japanese#-数値問題のデバッグ)  
     * [クォータニオンの正規化とデバッグの落とし穴](Advanced‐Topics‐Japanese#クォータニオンの正規化とデバッグの落とし穴)  
+    * [対数クォータニオンの正規化とデバッグの落とし穴](Advanced‐Topics‐Japanese#対数クォータニオンの正規化とデバッグの落とし穴)  
     * [浮動小数点の丸め誤差に対する効果的な解決策](Advanced‐Topics‐Japanese#浮動小数点丸め誤差への効果的な解決策)  
   * [カスタマイズ](Advanced‐Topics‐Japanese#-カスタマイズ)  
   * ■■■ **[FAQ](Advanced‐Topics‐Japanese#-faq)** ■■■  
