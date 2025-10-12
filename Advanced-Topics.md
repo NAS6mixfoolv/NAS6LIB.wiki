@@ -649,6 +649,29 @@ Therefore, **even if additions with non-normalized quaternions appear conceptual
 **they are dangerous for rotation-based calculations.** Always ensure quaternions are normalized  
 when their magnitude is critical for operations like rotation or interpolation.  
   
+---
+  
+# Logarithmic Quaternion Normalization and Debugging Pitfalls  
+  
+・ The Case of Logarithmic Quaternions (ln(q))  
+The logarithmic quaternion is a mapping from the Lie group to which rotation q  
+belongs (the rotation group SO(3)) to its Lie algebra  
+(the velocity space at the instant of rotation).  
+  
+The space of Lie algebras consists only of information about  
+the axis and angle of rotation (vector components), and the magnitude of  
+the rotation axis corresponds to the angle.    
+  
+ln(q)=[0, (θ/2)v] (v is the axis of rotation, θ is the angle  )
+  
+In this space, it doesn't matter whether the quaternion has magnitude 1 (it's a unit quaternion).  
+  
+Rather, the magnitude (norm) of this vector (logarithmic quaternion)  
+contains information about the rotation angle.  
+  
+Therefore, if you normalize a logarithmic quaternion, the important   
+rotation angle information (θ/2) will be lost, and the interpolation will fail.  
+  
 ---  
   
 # Effective solutions to floating-point rounding errors  
