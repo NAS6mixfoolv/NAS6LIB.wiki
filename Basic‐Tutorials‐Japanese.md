@@ -958,6 +958,8 @@ console.log(q8.q.x); // 結果: [0.707, 0, 0.707, 0]
 # * クォータニオン球面補間表示
 [目次に戻る](Home‐Japanese#目次)  
   
+Normal/Logarithmic Quaternion Lerp/Slerpについて視覚化したWEBアプリの紹介です  
+  
 [クォータニオン球面補間表示 [Wiki 外のリンク]](https://nas6.net/qtlerp.htm)  
 ![gif of qtlerp](https://raw.githubusercontent.com/NAS6mixfoolv/NAS6LIB/main/img/qtlerp000.gif)  
   
