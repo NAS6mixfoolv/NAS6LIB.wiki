@@ -75,7 +75,7 @@ function GLoop(id){
 # Class Templates as Managed Class Imitations
 [Back to Table of Contents](Home-English#Table of Contents)
 
-[Imitating Managed Classes with Javascript [Link Outside Wiki]](https://nas6.net/prg3d023.htm#maneged)
+[Imitating Managed Classes with Javascript [Link Outside Wiki]](https://nas6.net/prg3d023.htm#maneged)  
 [Managed Class Template Explanation [Link outside Wiki]](https://nas6.net/mymanagedclass.htm)  
 
 <h1><a name = "maneged">Imitating Managed Classes with Javascript</a></h1>
