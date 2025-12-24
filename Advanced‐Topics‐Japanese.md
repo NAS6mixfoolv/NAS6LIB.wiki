@@ -75,6 +75,7 @@ function GLoop(id){
 [目次に戻る](Home‐Japanese#目次)  
   
 [Javascriptによるマネージドクラスの模倣 [Wiki 外のリンク]](https://nas6.net/prg3d023.htm#maneged)  
+[マネージドクラステンプレート解説 [Wiki 外のリンク]](https://nas6.net/mymanagedclass.htm)  
   
 <h1><a name = "maneged">Javascriptによるマネージドクラスの模倣</a></h1>
   
