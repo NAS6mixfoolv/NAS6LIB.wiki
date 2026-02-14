@@ -29,6 +29,10 @@ NAS6LIB で数値計算を行い、描画は既存の 3D ライブラリに任�
 *太陽系シミュレーション (太陽系シミュレーション)*  
 【太陽系シミュレーションDEMO】(https://nas6.net/solarsystem.htm)  
   
+![衛星軌道の gif](https://raw.githubusercontent.com/NAS6mixfoolv/NAS6LIB/main/Satellite102.gif)  
+*衛星軌道シミュレーション (衛星軌道シミュレーション)*  
+[衛星軌道シミュレーション DEMO](https://nas6.net/satellite.htm)  
+  
 ![フレネルのgif](https://raw.githubusercontent.com/NAS6mixfoolv/NAS6LIB/main/fresnel000.gif)  
 *フレネル効果 (Fresnel Effect)*  
 [フレネル効果デモ](https://nas6.net/javascripts/threejs/examples/WaterPlaneTest.htm)  
