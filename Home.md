@@ -148,7 +148,7 @@ Expressing the water surface using Fresnel reflection
   * ■■■ **[FAQ](Advanced-Topics#-faq)** ■■■  
     * [Q: After upgrading Three.js beyond R148](Advanced-Topics#q-after-upgrading-threejs-beyond-r148)  
     * [FAQ about modifying X3DomXXX.js](Advanced-Topics#faq-about-modifying-x3domxxxjs)  
-  * [Polygonal approximation of pi Archimedes' and Pythagoras' Figures](Archimedes'-and-Pythagoras'-Figures)  
+  * [Polygonal approximation of pi Archimedes' and Pythagoras' Figures](Archimedes'%E2%80%90and%E2%80%90Pythagoras'%E2%80%90Figures)  
   
 ---  
   
