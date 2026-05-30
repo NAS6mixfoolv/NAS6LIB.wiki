@@ -1,10 +1,10 @@
 # アルキメデスとピタゴラスの図形
 
-![図1](./ark000.png)
+![図1](https://raw.githubusercontent.com/NAS6mixfoolv/NAS6LIB/main/img/ark000.png)
 
 この円弧π/2は √2 < π/2 < 2 を幾何学的に示す図形であり、あらゆる数学や物理の礎です。
 
-![図2](./ark001.png)
+![図2](https://raw.githubusercontent.com/NAS6mixfoolv/NAS6LIB/main/img/ark001.png)
 
 この円弧π/2は、斜辺√2 < 赤線1.5307 < 青線π/2=1.5708 < 二辺2 を幾何学的に示す図形です。
 
@@ -33,7 +33,7 @@ an = √(2+an-1)
 残りの部分は対称性で複製できます。
 
 #### 1. 基本となる不等式（アルキメデスとピタゴラスの図形）
-![図1](./ark000.png)
+![図1](https://raw.githubusercontent.com/NAS6mixfoolv/NAS6LIB/main/img/ark000.png)
 単位正方形の斜辺（長さ √2）と、半径1の円弧（長さ π/2）を比べると：
 
 √2 ＜ π/2 ＜ 2
@@ -120,7 +120,7 @@ function calcpi() {
 }
 ```
 
-![図3](./ark007.png)
+![図3](https://raw.githubusercontent.com/NAS6mixfoolv/NAS6LIB/main/img/ark007.png)
 
 ### アルキメデスとピタゴラスの図形
 第一象限に単位正方形四辺1を描く
@@ -156,8 +156,8 @@ pi = sn * edges;
 （真の値 $\pi/2 \approx 1.57079632679$）
 まとめるとこうですが円周率の多角形近似のエンドコンテンツみたいですね
 
-![図1](./ark000.png)
-![図2](./ark001.png)
+![図1](https://raw.githubusercontent.com/NAS6mixfoolv/NAS6LIB/main/img/ark000.png)
+![図2](https://raw.githubusercontent.com/NAS6mixfoolv/NAS6LIB/main/img/ark001.png)
 
 ジェミニさんに聞いたらこういう系譜の学問だそうです
 師匠1：アルキメデス
