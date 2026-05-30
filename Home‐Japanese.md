@@ -146,6 +146,7 @@ NAS6LIBは精密な数値計算に特化しており、その多くは3DCGや物
   * ■■■ **[FAQ](Advanced‐Topics‐Japanese#-faq)** ■■■  
     * [Q: Three.js を R148 以降にアップグレードした時](Advanced‐Topics‐Japanese#q-threejs-を-r148-以降にアップグレードした後)  
     * [X3domxxx.jsの修正に関する-faq](Advanced‐Topics‐Japanese#x3domxxxjs-の修正に関する-faq)  
+* [円周率多角形近似アルキメデスとピタゴラスの図形](Archimedes-and-Pythagoras's-Figures‐Japanese)  
   
 ---
   
