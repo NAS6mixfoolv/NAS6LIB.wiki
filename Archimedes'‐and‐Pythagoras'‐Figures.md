@@ -118,6 +118,9 @@ function calcpi() {
 }
 ```
 
+![図3](https://raw.githubusercontent.com/NAS6mixfoolv/NAS6LIB/main/img/ark007.png)
+  
+
 ### Archimedes' and Pythagoras' Figures
 
 1. Draw a unit square with side length 1 in the first quadrant.
