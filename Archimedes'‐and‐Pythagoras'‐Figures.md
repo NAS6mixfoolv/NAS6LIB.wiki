@@ -25,7 +25,7 @@ $a_n = \sqrt{2 + a_{n-1}}$
 ---
 
 ### [Column] Archimedes' Polygonal Approximation
-~The beauty of expressing $\pi$ using only the first quadrant~
+The beauty of expressing $\pi$ using only the first quadrant  
 
 To calculate $\pi$, Archimedes devised a method of approximating the circumference by inscribing regular polygons within a circle. This method remains famous today as "Archimedes' polygonal approximation."
 
