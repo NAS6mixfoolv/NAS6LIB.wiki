@@ -167,3 +167,7 @@ pi = sn * edges;
   
 私は単にアルキメデスさんとピタゴラスさんをパクっただけで何もできなかったな  
   
+---
+
+[Back to Table of Contents](Home‐japanese#Table-of-Contents)  
+[Back to NAS6LIB Repository [External Link]](https://github.com/NAS6mixfoolv/NAS6LIB/)
