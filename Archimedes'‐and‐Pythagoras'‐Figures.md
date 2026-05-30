@@ -117,7 +117,10 @@ function calcpi() {
     return pi.toString();
 }
 ```
-
+  
+Calculation Results:  
+Limit reached! Step:19 (Regular 2,097,152-gon) / π/2 ≒ 1.5707982768524098 (Error = 1.95 × 10^-6)  
+  
 ![図3](https://raw.githubusercontent.com/NAS6mixfoolv/NAS6LIB/main/img/ark007.png)
   
 
