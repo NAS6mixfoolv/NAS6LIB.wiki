@@ -99,7 +99,7 @@ function calcpi() {
     let pi = Math.sqrt(2 - an) * edges;
     let bpi;
 
-    for (let step = 1; step &lt; 100; step++) {
+    for (let step = 1; step < 100; step++) {
         bpi = pi;
         
         n *= 2;
