@@ -119,7 +119,10 @@ function calcpi() {
     return pi.toString();
 }
 ```
-
+  
+計算結果：  
+限界到達! Step:19 (正2,097,152角形)                 / π/2 ≒ 1.5707982768524098                 (誤差 = 1.95 × 10^-6)  
+  
 ![図3](https://raw.githubusercontent.com/NAS6mixfoolv/NAS6LIB/main/img/ark007.png)
   
 ### アルキメデスとピタゴラスの図形  
