@@ -702,6 +702,21 @@ within a -1.0 to 1.0 range. By ensuring that values like dot products, which sho
 1.0, are clamped to 1.0 when they are infinitesimally close, it dramatically enhances the robustness of  
 your numerical computations, preventing subtle yet critical bugs from manifesting.  
   
+Use this method only when the value is theoretically guaranteed to be a specific result.  
+If the calculated value deviates significantly from the expected range,  
+it is likely due to a logic error rather than a rounding error;  
+therefore, you should investigate the cause instead of applying the snap.  
+The purpose of this process is to eliminate rounding errors,   
+thereby preventing errors in boundary value checks and avoiding  
+unnecessary NaN results from inverse trigonometric functions.  
+  
+Note  
+  
+Epsilon snapping is a technique for correcting floating-point rounding errors.  
+Correcting values ​​that deviate significantly from the theoretical value risks masking logic errors.  
+Consequently, it is recommended that values ​​deviating beyond the tolerance range be treated as  
+exceptions or errors rather than being corrected.  
+  
 ---  
   
   
