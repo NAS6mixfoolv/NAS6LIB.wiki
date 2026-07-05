@@ -724,7 +724,10 @@ Three.js の機能を活用することで、3D グラフィックス表現の�
 これらのライブラリ（特に Three.js を R148 以降にアップグレードすると）の  
 アップグレードにより互換性の問題が発生する可能性がありますのでご注意ください。  
 コメントを有効にし、テストコードを追加してご利用ください。  
-[TestPage Zipファイル (外部リンク)](https://nas6.net/TestPage.zip)  
+[TestPage　ZipFile (External Link)](https://nas6.net/TestPage.zip)  
+[testpage000 DEMO (External Link)](https://nas6.net/testpage000.htm)  
+[test3JS000 DEMO (External Link)](https://nas6.net/test3JS000.htm)  
+[testX3DOM000 DEMO (External Link)](https://nas6.net/testX3DOM000.htm)  
   
 アップグレードに関する注意事項と回避策を以下に示します。  
 [Three.js バージョン148以降のアップグレードに関するFAQ](Advanced-Topics#faq-regarding-threejs-version-upgrades-beyond-r148)  
@@ -734,10 +737,6 @@ Three.js の機能を活用することで、3D グラフィックス表現の�
 # test3js.htm  
 [test3js.htm デモ (外部リンク)](https://nas6.net/test3js.htm)  
 [test3js.zip Zipファイル (外部リンク)](https://nas6.net/test3js.zip)  
-[TestPage　ZipFile (External Link)](https://nas6.net/TestPage.zip)  
-[testpage000 DEMO (External Link)](https://nas6.net/testpage000.htm)  
-[test3JS000 DEMO (External Link)](https://nas6.net/test3JS000.htm)  
-[testX3DOM000 DEMO (External Link)](https://nas6.net/testX3DOM000.htm)  
   
 この例では、Three.js キャンバスの設定を中心に、NAS6LIB と Three.js の基本的な統合方法を示します。  
   
@@ -874,8 +873,8 @@ renderer.render(scene, camera);
   
 # rottest3js.htm  
 [目次に戻る](Home‐Japanese#目次)  
-[rottest3js.htm　デモ (外部リンク)](https://nas6.net/rottest3js.htm)  
-[rottestWithX3DOMAndThreeJS.zip Zipファイル（外部リンク）(https://nas6.net/rottestWithX3DOMAndThreeJS.zip)  
+[rottest3js.htm　デモ ＜外部リンク＞](https://nas6.net/rottest3js.htm)  
+[rottestWithX3DOMAndThreeJS.zip Zipファイル＜外部リンク＞](https://nas6.net/rottestWithX3DOMAndThreeJS.zip)  
   
 この例では、test3js.htmの例を基に、Three.js環境におけるオブジェクトの回転についてさらに詳しく説明します。  
   
