@@ -82,6 +82,10 @@ It showcases how NAS6LIB can control X3DOM elements to perform complex transform
 # testpoly.htm  
 [testpoly.htm　Demo (External Link)](https://nas6.net/testpoly.htm)  
 [testpoly.zip　ZipFile (External Link)](https://nas6.net/testpoly.zip)  
+[TestPage　ZipFile (External Link)](https://nas6.net/TestPage.zip)  
+[testpage000 DEMO (External Link)](https://nas6.net/testpage000.htm)  
+[test3JS000 DEMO (External Link)](https://nas6.net/test3JS000.htm)  
+[testX3DOM000 DEMO (External Link)](https://nas6.net/testX3DOM000.htm)  
   
 This example demonstrates a basic setup for integrating NAS6LIB with X3DOM to animate objects.  
 It illustrates how to define a 3D scene in HTML and use NAS6LIB's JavaScript to apply transformations.  
@@ -728,6 +732,9 @@ A simple page and file set that allows you to test the basic operations of NAS6L
 Please note that upgrading these libraries (especially Three.js beyond R148) may introduce compatibility issues.  
 Please enable comments and add test code to make use of it.  
 [TestPage　ZipFile (External Link)](https://nas6.net/TestPage.zip)  
+[testpage000 DEMO (External Link)](https://nas6.net/testpage000.htm)  
+[test3JS000 DEMO (External Link)](https://nas6.net/test3JS000.htm)  
+[testX3DOM000 DEMO (External Link)](https://nas6.net/testX3DOM000.htm)  
   
 Here are some notes and workarounds for upgrading:  
 [FAQ Regarding Three.js Version Upgrades Beyond R148](Advanced-Topics#faq-regarding-threejs-version-upgrades-beyond-r148)  
