@@ -9,7 +9,10 @@ NAS6LIB の堅牢な数学的および物理学的機能が、これらのレン
 コンソールでNAS6LIBの基本操作をテストできるシンプルなページとファイルセットです。  
 **Three.jsやX3DOMなどの3Dレンダリングライブラリとの最小限の統合サンプルも含まれています。**  
 コメントを有効にしてテストコードを追加し、ご利用ください。  
-[テストページ Zipファイル (外部リンク)](https://nas6.net/TestPage.zip)  
+[TestPage　ZipFile (External Link)](https://nas6.net/TestPage.zip)  
+[testpage000 DEMO (External Link)](https://nas6.net/testpage000.htm)  
+[test3JS000 DEMO (External Link)](https://nas6.net/test3JS000.htm)  
+[testX3DOM000 DEMO (External Link)](https://nas6.net/testX3DOM000.htm)  
   
 # 一般的な配置ルールでNAS6LIBにアクセスする  
   
@@ -82,6 +85,10 @@ NAS6LIB が X3DOM 要素を制御して、複雑な変換やアニメーショ�
 # testpoly.htm  
 [testpoly.htm　デモ (外部リンク)](https://nas6.net/testpoly.htm)  
 [testpoly.zip　Zip ファイル (外部リンク)](https://nas6.net/testpoly.zip)  
+[TestPage　ZipFile (External Link)](https://nas6.net/TestPage.zip)  
+[testpage000 DEMO (External Link)](https://nas6.net/testpage000.htm)  
+[test3JS000 DEMO (External Link)](https://nas6.net/test3JS000.htm)  
+[testX3DOM000 DEMO (External Link)](https://nas6.net/testX3DOM000.htm)  
   
 この例では、NAS6LIB と X3DOM を統合してオブジェクトをアニメーション化するための基本的な設定を示します。  
 HTML で 3D シーンを定義し、NAS6LIB の JavaScript を使用して変換を適用する方法を示します。  
@@ -727,6 +734,10 @@ Three.js の機能を活用することで、3D グラフィックス表現の�
 # test3js.htm  
 [test3js.htm デモ (外部リンク)](https://nas6.net/test3js.htm)  
 [test3js.zip Zipファイル (外部リンク)](https://nas6.net/test3js.zip)  
+[TestPage　ZipFile (External Link)](https://nas6.net/TestPage.zip)  
+[testpage000 DEMO (External Link)](https://nas6.net/testpage000.htm)  
+[test3JS000 DEMO (External Link)](https://nas6.net/test3JS000.htm)  
+[testX3DOM000 DEMO (External Link)](https://nas6.net/testX3DOM000.htm)  
   
 この例では、Three.js キャンバスの設定を中心に、NAS6LIB と Three.js の基本的な統合方法を示します。  
   
