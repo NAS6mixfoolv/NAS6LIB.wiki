@@ -4,7 +4,10 @@
 コンソールでNAS6LIBの基本操作をテストできるシンプルなページとファイルセットです。  
 **Three.jsやX3DOMなどの3Dレンダリングライブラリとの最小限の統合サンプルも含まれています。**  
 コメントを有効にし、テストコードを追加してご利用ください。  
-[テストページ Zipファイル (外部リンク)](https://nas6.net/TestPage.zip)  
+[TestPage　ZipFile (External Link)](https://nas6.net/TestPage.zip)  
+[testpage000 DEMO (External Link)](https://nas6.net/testpage000.htm)  
+[test3JS000 DEMO (External Link)](https://nas6.net/test3JS000.htm)  
+[testX3DOM000 DEMO (External Link)](https://nas6.net/testX3DOM000.htm)  
   
 ---
   
