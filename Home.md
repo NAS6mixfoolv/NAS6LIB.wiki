@@ -5,6 +5,18 @@ architecture, advanced features, and detailed technical specifications.
 **Its primary goal is to empower users to leverage NAS6LIB effectively  
 and resolve common queries independently, minimizing the need for direct support.**  
   
+---  
+  
+[Support this project](https://github.com/sponsors/NAS6mixfoolv)  
+  
+---  
+  
+## Features  
+- Reproduces the perihelion precession of Mercury with over 99.9% accuracy  
+- Enables verification of relativistic effects, including 2.5PN terms  
+  
+---  
+
 **Operating environment (Optional)**  
   
 NAS6LIB works in major browser environments.  
