@@ -2,6 +2,18 @@
 
 # NAS6LIB: JavaScript 物理エンジンと堅牢な数学ライブラリ  
   
+---  
+  
+[支援する](https://github.com/sponsors/NAS6mixfoolv)  
+  
+---  
+  
+## 特徴  
+- 水星の近日点進動を99.9%以上の精度で再現  
+- 2.5PN項を含む相対論効果の検証可能  
+  
+---  
+  
 **NAS6 によるプログラミング** - [nas6.net](https://nas6.net/)  
   
 NAS6LIB は、**物理シミュレーション** と **幾何学的変換** のための包括的な JavaScript ライブラリです。  
