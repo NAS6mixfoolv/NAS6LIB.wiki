@@ -214,135 +214,135 @@ console.log(dt.diffDays(target));                  // Difference in days
 ### List of Member Functions
 [Back to Table of contents](Home#table-of-contents)  
 
-```js
-//Programmed by NAS6
-//date.js
-
-class N6LDate {
-
-//Always append .normalize(), e.g., var dt = new N6LDate().normalize();
-constructor(ya, ma, da, ho, mo, so, ms, region = "DEFAULT", regionW = "DEFAULT")
-//Clone
-clone()
-
-//Get total days in Julian calendar (includes potential errors)
-//For accurate elapsed days, retrieve N6LDate.pastday or N6LDate.ms after calling normalize() or adjustCalendar()
-julianDayRaw(val, flg = false)
-//Get total days in Gregorian calendar (includes potential errors)
-//For accurate elapsed days, retrieve N6LDate.pastday or N6LDate.ms after calling normalize() or adjustCalendar()
-gregorianDayRaw(val, flg = false)
-//Get total days (automatic handling of Julian/Gregorian calendars; includes potential errors)
-//For accurate elapsed days, retrieve N6LDate.pastday or N6LDate.ms after calling normalize() or adjustCalendar()
-calendarToDay(val, flg = false)
-
-//Convert to previous day
-suboneday(val)
-//Parse date
-parseDate(str)
-
-//Get week
-getWeek()
-//Get total milliseconds / tick time (Epoch: 1/1/1 0:0:0.000)
-getMS()
-//Get total days (Epoch: 1/1/1 0:0:0.000)
-getPDays()
-//Get time
-getTime()
-//Week number
-getWeekNumber()
-
-//ISO Week Date (ISO 8601)
-getISOWeekDate()
-//ISO 8601 Time Duration (duration notation)
-getISOTimeDuration(target)
-// Calendar reform information
-getReformInfo(region = "GB", lng = "DEFAULT")
-
-// Julian/Gregorian calendar reform
-afterGregorian(val)
-// Check if the current year is a leap year
-isLeap(val, flg = true)
-// Check if it is the end of the month
-isMonthEnd(val)
-// Get the end of the month
-getMonthEnd(val, flg = true)
-// Get cumulative leap years
-getLeap(val)
-
-// Includes modification of 'this'
-SetVal(val)
-
-// Generate a Gregorian date object from a cumulative day count
-gregorianDayToDate(targetDay, flg = true)
-// Julian calendar addition (generate a Julian date object from a cumulative day count)
-julianDayToDate(targetDay, flg = false)
-// Date adjustment (automatic handling for Julian/Gregorian calendars)
-adjustCalendar(rh = null)
-// [!!!Cumulative milliseconds!!!][Date/Time/Week] Normalization
-// Includes modification of 'this'
-// Normalize the object's date and time (safe implementation avoiding recursion)
-normalize()
-
-// Get difference in milliseconds (this - target)
-diffMS(target)
-// Get difference in days (this - target)
-diffDays(target)
-// Get difference structure (this - target)
-diffDuration(target)
-
-// Comparison operations
-isBefore(target)
-isAfter(target)
-isEqual(target, eps = 1e-6)
-
-// N6LDate standard format constants
-// Used as preset specifiers for toString(fmtsw)
-static get N6LDATE_FMT_DEFAULT()  { return 0; }  // "2026/07/29(Wed) 04:55:04.123"
-static get N6LDATE_FMT_FULL()     { return 1; }  // "2026/07/29 04:55:04.123 (Wed)"
-static static get N6LDATE_FMT_NW()       { return 2; }  // "2026/07/29 04:55:04.123"
-static get N6LDATE_FMT_DATE()     { return 3; }  // "2026/07/29(Wed)"
-static get N6LDATE_FMT_DATE_NW()  { return 4; }  // "2026/07/29"
-static get N6LDATE_FMT_ISO()      { return 5; }  // "2026-07-29(Wed) T 04:55:04.123 Z"
-static get N6LDATE_FMT_ISO_W()    { return 6; }  // "2026-07-29 T 04:55:04.123 Z (Wed)"
-static get N6LDATE_FMT_ISO_NW()   { return 7; }  // "2026-07-29 T 04:55:04.123 Z"
-static get N6LDATE_FMT_ISO_D()    { return 8; }  // "2026-07-29(Wed)"
-static get N6LDATE_FMT_ISO_D_NW() { return 9; }  // "2026-07-29"
-
-// Formatted output (e.g., "2026/07/29 04:55:04 Wed")
-toString(fmtsw = 0)
-// Custom format output
-// e.g., date.format("YYYY-MM-DD hh:mm:ss.SSS (W)")
-format(pattern)
-
-// Date object output
-toDate()
-// Create with current date and time
-Now()
-
-// Julian Day
-toJD()
-fromJD(rh)
-// Modified Julian Day
-toMJD()
-fromMJD(rh)
-// Unix time (seconds)
-toUNIX()
-fromUNIX(rh)
-// Unix time (milliseconds)
-toUNIXms()
-fromUNIXms(rh)
-
-// Various addition methods // Simply calls adjustCalendar with the argument treated as elapsed days (including fractions)
-addYears(rh)
-addMonths(rh)
-addDays(rh)
-addHours(rh)
-addMinutes(rh)
-addSeconds(rh)
-addMSs(rh)
-}
-
-```
+<details>
+//Programmed by NAS6<br>
+//date.js<br>
+<br>
+class N6LDate {<br>
+<br>
+//Always append .normalize(), e.g., var dt = new N6LDate().normalize();<br>
+constructor(ya, ma, da, ho, mo, so, ms, region = "DEFAULT", regionW = "DEFAULT")<br>
+//Clone<br>
+clone()<br>
+<br>
+//Get total days in Julian calendar (includes potential errors)<br>
+//For accurate elapsed days, retrieve N6LDate.pastday or N6LDate.ms after calling normalize() or adjustCalendar()<br>
+julianDayRaw(val, flg = false)<br>
+//Get total days in Gregorian calendar (includes potential errors)<br>
+//For accurate elapsed days, retrieve N6LDate.pastday or N6LDate.ms after calling normalize() or adjustCalendar()<br>
+gregorianDayRaw(val, flg = false)<br>
+//Get total days (automatic handling of Julian/Gregorian calendars; includes potential errors)<br>
+//For accurate elapsed days, retrieve N6LDate.pastday or N6LDate.ms after calling normalize() or adjustCalendar()<br>
+calendarToDay(val, flg = false)<br>
+<br>
+//Convert to previous day<br>
+suboneday(val)<br>
+//Parse date<br>
+parseDate(str)<br>
+<br>
+//Get week<br>
+getWeek()<br>
+//Get total milliseconds / tick time (Epoch: 1/1/1 0:0:0.000)<br>
+getMS()<br>
+//Get total days (Epoch: 1/1/1 0:0:0.000)<br>
+getPDays()<br>
+//Get time<br>
+getTime()<br>
+//Week number<br>
+getWeekNumber()<br>
+<br>
+//ISO Week Date (ISO 8601)<br>
+getISOWeekDate()<br>
+//ISO 8601 Time Duration (duration notation)<br>
+getISOTimeDuration(target)<br>
+// Calendar reform information<br>
+getReformInfo(region = "GB", lng = "DEFAULT")<br>
+<br>
+// Julian/Gregorian calendar reform<br>
+afterGregorian(val)<br>
+// Check if the current year is a leap year<br>
+isLeap(val, flg = true)<br>
+// Check if it is the end of the month<br>
+isMonthEnd(val)<br>
+// Get the end of the month<br>
+getMonthEnd(val, flg = true)<br>
+// Get cumulative leap years<br>
+getLeap(val)<br>
+<br>
+// Includes modification of 'this'<br>
+SetVal(val)<br>
+<br>
+// Generate a Gregorian date object from a cumulative day count<br>
+gregorianDayToDate(targetDay, flg = true)<br>
+// Julian calendar addition (generate a Julian date object from a cumulative day count)<br>
+julianDayToDate(targetDay, flg = false)<br>
+// Date adjustment (automatic handling for Julian/Gregorian calendars)<br>
+adjustCalendar(rh = null)<br>
+// [!!!Cumulative milliseconds!!!][Date/Time/Week] Normalization<br>
+// Includes modification of 'this'<br>
+// Normalize the object's date and time (safe implementation avoiding recursion)<br>
+normalize()<br>
+<br>
+// Get difference in milliseconds (this - target)<br>
+diffMS(target)<br>
+// Get difference in days (this - target)<br>
+diffDays(target)<br>
+// Get difference structure (this - target)<br>
+diffDuration(target)<br>
+<br>
+// Comparison operations<br>
+isBefore(target)<br>
+isAfter(target)<br>
+isEqual(target, eps = 1e-6)<br>
+<br>
+// N6LDate standard format constants<br>
+// Used as preset specifiers for toString(fmtsw)<br>
+static get N6LDATE_FMT_DEFAULT()  { return 0; }  // "2026/07/29(Wed) 04:55:04.123"<br>
+static get N6LDATE_FMT_FULL()     { return 1; }  // "2026/07/29 04:55:04.123 (Wed)"<br>
+static static get N6LDATE_FMT_NW()       { return 2; }  // "2026/07/29 04:55:04.123"<br>
+static get N6LDATE_FMT_DATE()     { return 3; }  // "2026/07/29(Wed)"<br>
+static get N6LDATE_FMT_DATE_NW()  { return 4; }  // "2026/07/29"<br>
+static get N6LDATE_FMT_ISO()      { return 5; }  // "2026-07-29(Wed) T 04:55:04.123 Z"<br>
+static get N6LDATE_FMT_ISO_W()    { return 6; }  // "2026-07-29 T 04:55:04.123 Z (Wed)"<br>
+static get N6LDATE_FMT_ISO_NW()   { return 7; }  // "2026-07-29 T 04:55:04.123 Z"<br>
+static get N6LDATE_FMT_ISO_D()    { return 8; }  // "2026-07-29(Wed)"<br>
+static get N6LDATE_FMT_ISO_D_NW() { return 9; }  // "2026-07-29"<br>
+<br>
+// Formatted output (e.g., "2026/07/29 04:55:04 Wed")<br>
+toString(fmtsw = 0)<br>
+// Custom format output<br>
+// e.g., date.format("YYYY-MM-DD hh:mm:ss.SSS (W)")<br>
+format(pattern)<br>
+<br>
+// Date object output<br>
+toDate()<br>
+// Create with current date and time<br>
+Now()<br>
+<br>
+// Julian Day<br>
+toJD()<br>
+fromJD(rh)<br>
+// Modified Julian Day<br>
+toMJD()<br>
+fromMJD(rh)<br>
+// Unix time (seconds)<br>
+toUNIX()<br>
+fromUNIX(rh)<br>
+// Unix time (milliseconds)<br>
+toUNIXms()<br>
+fromUNIXms(rh)<br>
+<br>
+// Various addition methods // Simply calls adjustCalendar with the argument treated as elapsed days (including fractions)<br>
+addYears(rh)<br>
+addMonths(rh)<br>
+addDays(rh)<br>
+addHours(rh)<br>
+addMinutes(rh)<br>
+addSeconds(rh)<br>
+addMSs(rh)<br>
+}<br>
+<br>
+<details>
 
 ---
 
