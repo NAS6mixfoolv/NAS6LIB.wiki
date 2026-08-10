@@ -126,6 +126,7 @@ Expressing the water surface using Fresnel reflection
     * [Mathematical Appendix](Mathematical-and-physical-foundations#mathematical-appendix)  
       * [Geometric Interpretation of Imaginary Units and Rotations](Mathematical-and-physical-foundations#geometric-interpretation-of-imaginary-units-and-rotations)  
       * [Relationship between vector dot product, cross product and orthogonal axes](Mathematical-and-physical-foundations#relationship-between-vector-dot-product-cross-product-and-orthogonal-axes)
+  * [N6LDate/CalendarLibrary](N6LDate#n6ldate-high-precision-calendar-calculation-class)  
   * [Physics Simulations (Kepler & Runge-Kutta)](Physics-Simulations-(Kepler-&-Runge‐Kutta))  
     * [Kepler Equations](Physics-Simulations-(Kepler-&-Runge‐Kutta)#kepler-equations)  
     * [Runge-Kutta Method](Physics-Simulations-(Kepler-&-Runge‐Kutta)#runge-kutta-method)  
