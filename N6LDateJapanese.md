@@ -216,7 +216,6 @@ console.log(dt.diffDays(target));                  // 差分日数
 ### メンバ関数一覧
 [目次に戻る](Home‐Japanese#目次)  
 <details>
-```js
 //Programed by NAS6
 //date.js
 
@@ -344,7 +343,6 @@ class N6LDate {
   addMSs(rh) 
 }
 
-```
 </details>
 ---  
 
