@@ -124,6 +124,7 @@ NAS6LIBは精密な数値計算に特化しており、その多くは3DCGや物
   * [数学的付録](Mathematical‐and‐physical‐foundations‐Japanese#数学的付録)  
     * [虚数単位の幾何学的解釈と回転](Mathematical‐and‐physical‐foundations‐Japanese#虚数単位と回転の幾何学的解釈)  
     * [ベクトルの内積、外積、直交軸の関係](Mathematical‐and‐physical‐foundations‐Japanese#ベクトルの内積外積直交軸の関係)  
+* [N6LDate/暦ライブラリ](N6LDateJapanese#n6ldate-%E9%AB%98%E7%B2%BE%E5%BA%A6%E6%9A%A6%E8%A8%88%E7%AE%97%E3%82%AF%E3%83%A9%E3%82%B9)  
 * [物理シミュレーション(ケプラー法とルンゲ・クッタ法)](Physics‐Simulations‐(Kepler‐&‐Runge‐Kutta)‐Japanese#物理シミュレーション-ケプラー--ルンゲクッタ)  
   * [ケプラー方程式](Physics‐Simulations‐(Kepler‐&‐Runge‐Kutta)‐Japanese#ケプラー方程式)  
   * [ルンゲ・クッタ法](Physics‐Simulations‐(Kepler‐&‐Runge‐Kutta)‐Japanese#ルンゲクッタ法)  
