@@ -1,6 +1,8 @@
 ---
 
-# N6LDate 高精度暦計算クラス  
+# N6LDate 高精度暦計算クラス
+[目次に戻る](Home‐Japanese#目次)  
+  
 N6LDate は、JavaScript の `Date` を拡張した **高精度・多機能の暦計算クラス**です。  
 以下の特徴を持ちます：
 
@@ -78,6 +80,7 @@ dt.region  = "JP"; // 日本の改暦
 ---
 
 ## 改暦（ReformTable）
+[目次に戻る](Home‐Japanese#目次)  
 
 国ごとに異なる「ユリウス暦 → グレゴリオ暦」移行日を保持。
 
@@ -126,6 +129,7 @@ fromUNIXms(ms)  // UNIXミリ秒 → 暦
 ---
 
 ## フォーマット出力（toString）
+[目次に戻る](Home‐Japanese#目次)  
 
 ### フォーマット定数
 
@@ -191,6 +195,7 @@ dt.format("YYYY-MM-DD hh:mm:ss.SSS (W)")
 ---
 
 ## 使用例（まとめ）
+[目次に戻る](Home‐Japanese#目次)  
 
 ```js
 const dt = new N6LDate(2030,9,15,12).normalize();
@@ -209,6 +214,7 @@ console.log(dt.diffDays(target));                  // 差分日数
 ---
 
 ### メンバ関数一覧
+[目次に戻る](Home‐Japanese#目次)  
 
 ```js
 //Programed by NAS6
@@ -345,3 +351,6 @@ class N6LDate {
 ## ライセンス  
 licence:GPL-3.0
 ---
+  
+[目次に戻る](Home‐Japanese#目次)  
+[NAS6LIB リポジトリに戻る [Wiki 外のリンク]](https://github.com/NAS6mixfoolv/NAS6LIB/)  
