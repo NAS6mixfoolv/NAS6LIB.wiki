@@ -342,7 +342,7 @@ addSeconds(rh)<br>
 addMSs(rh)<br>
 }<br>
 <br>
-<details>
+</details>
 
 ---
 
