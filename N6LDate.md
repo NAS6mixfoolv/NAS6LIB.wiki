@@ -224,6 +224,8 @@ class N6LDate {<br>
 constructor(ya, ma, da, ho, mo, so, ms, region = "DEFAULT", regionW = "DEFAULT")<br>
 //Clone<br>
 clone()<br>
+tempPDays(val)<br>
+adjustTime(val)<br>
 <br>
 //Get total days in Julian calendar (includes potential errors)<br>
 //For accurate elapsed days, retrieve N6LDate.pastday or N6LDate.ms after calling normalize() or adjustCalendar()<br>
@@ -332,6 +334,18 @@ fromUNIX(rh)<br>
 toUNIXms()<br>
 fromUNIXms(rh)<br>
 <br>
+// Serialization<br>
+//const dt = new N6LDate(2030, 9, 15, 12, 34, 56, 789).normalize();<br>
+//dt.region = "JP";<br>
+//const json = JSON.stringify(dt);          // toJSON is called automatically<br>
+// → {"year":2030,"month":9,"day":15,...}<br>
+//const restored = N6LDate.fromJSON(JSON.parse(json));<br>
+//console.log(restored.toString());         // 2030/09/15(Sun) 12:34:56.789<br>
+toJSON()<br>
+static fromJSON(json)<br> 
+startOf(unit) <br>
+endOf(unit)<br>
+<br> 
 // Various addition methods // Simply calls adjustCalendar with the argument treated as elapsed days (including fractions)<br>
 addYears(rh)<br>
 addMonths(rh)<br>
