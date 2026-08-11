@@ -225,6 +225,8 @@ class N6LDate {<br>
   constructor(ya, ma, da, ho, mo, so, ms, region = "DEFAULT", regionW = "DEFAULT")<br> 
   //クローン<br>
   clone() <br>
+  tempPDays(val)<br>
+  adjustTime(val)<br>
 <br>
   //ユリウス暦通算日数取得誤差含む<br>
   //また正確な経過日数はnormalize()かadjustCalendar()後N6LDate.pastdayかN6LDate.msから取得してください<br>
@@ -332,6 +334,18 @@ class N6LDate {<br>
   // ユニックス時間ミリ秒<br>
   toUNIXms()<br>
   fromUNIXms(rh)<br>
+<br>
+  //シリアライズ<br>
+  //const dt = new N6LDate(2030, 9, 15, 12, 34, 56, 789).normalize();<br>
+  //dt.region = "JP";<br>
+  //const json = JSON.stringify(dt);          // toJSONが自動呼び出し<br>
+  // → {"year":2030,"month":9,"day":15,...}<br>
+  //const restored = N6LDate.fromJSON(JSON.parse(json));<br>
+  //console.log(restored.toString());         // 2030/09/15(Sun) 12:34:56.789<br>
+  toJSON() <br>
+  static fromJSON(json)<br> 
+  startOf(unit)<br>
+  endOf(unit) <br>
 <br>
   // 各種加算//引数を少数を含む経過日にしてadjustCalendarを叩くだけ<br>
   addYears(rh) <br>
