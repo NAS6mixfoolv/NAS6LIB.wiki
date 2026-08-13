@@ -319,6 +319,8 @@ class N6LDate {<br>
 <br>
   // Dateオブジェクト出力<br>
   toDate() <br>
+  // Temporalオブジェクト出力<br>
+  toTemporal()<br>
   //現在日時でクリエイト<br>
   Now()<br>
 <br>
