@@ -318,6 +318,8 @@ format(pattern)<br>
 <br>
 // Date object output<br>
 toDate()<br>
+// Temporal object output<br>
+toTemporal()<br>
 // Create with current date and time<br>
 Now()<br>
 <br>
