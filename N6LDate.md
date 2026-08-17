@@ -227,12 +227,6 @@ clone()<br>
 tempPDays(val)<br>
 adjustTime(val)<br>
 <br>
-//Get total days in Julian calendar (includes potential errors)<br>
-//For accurate elapsed days, retrieve N6LDate.pastday or N6LDate.ms after calling normalize() or adjustCalendar()<br>
-julianDayRaw(val, flg = false)<br>
-//Get total days in Gregorian calendar (includes potential errors)<br>
-//For accurate elapsed days, retrieve N6LDate.pastday or N6LDate.ms after calling normalize() or adjustCalendar()<br>
-gregorianDayRaw(val, flg = false)<br>
 //Get total days (automatic handling of Julian/Gregorian calendars; includes potential errors)<br>
 //For accurate elapsed days, retrieve N6LDate.pastday or N6LDate.ms after calling normalize() or adjustCalendar()<br>
 calendarToDay(val, flg = false)<br>
