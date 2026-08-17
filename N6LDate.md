@@ -262,6 +262,8 @@ isLeap(val, flg = true)<br>
 isMonthEnd(val)<br>
 // Get the end of the month<br>
 getMonthEnd(val, flg = true)<br>
+// Period count up
+collection(y,ry,term)
 // Get cumulative leap years<br>
 getLeap(val)<br>
 <br>
