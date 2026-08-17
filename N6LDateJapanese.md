@@ -263,6 +263,8 @@ class N6LDate {<br>
   isMonthEnd(val)<br>
   //月末取得<br>
   getMonthEnd(val, flg = true)<br>
+  //周期カウントアップ
+  collection(y,ry,term){
   //通算閏年取得<br>
   getLeap(val)<br> 
 <br>
