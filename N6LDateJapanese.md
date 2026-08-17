@@ -228,12 +228,6 @@ class N6LDate {<br>
   tempPDays(val)<br>
   adjustTime(val)<br>
 <br>
-  //ユリウス暦通算日数取得誤差含む<br>
-  //また正確な経過日数はnormalize()かadjustCalendar()後N6LDate.pastdayかN6LDate.msから取得してください<br>
-  julianDayRaw(val, flg = false)<br>
-  //グレゴリオ暦通算日数取得誤差含む<br>
-  //また正確な経過日数はnormalize()かadjustCalendar()後N6LDate.pastdayかN6LDate.msから取得してください<br>
-  gregorianDayRaw(val, flg = false)<br>
   //通算日数取得(ユリウス暦・グレゴリオ暦自動処理)誤差含む<br>
   //また正確な経過日数はnormalize()かadjustCalendar()後N6LDate.pastdayかN6LDate.msから取得してください<br>
   calendarToDay(val, flg = false)<br> 
