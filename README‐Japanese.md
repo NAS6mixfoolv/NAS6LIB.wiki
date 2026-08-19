@@ -100,10 +100,52 @@ xyz は整合性を確認するオイラー角です。
 <script src="https://nas6mixfoolv.github.io/NAS6LIB/javascripts/nas6lib/vector.js"></script>
 <script src="https://nas6mixfoolv.github.io/NAS6LIB/javascripts/nas6lib/matrix.js"></script>
 ```
-  
-もしも、ES Module版が必要な方は適宜xxx.module.js版をご利用ください。  
-機械的にexportを追加しただけのものがかなりありますので、  
-不具合があったらすみません。  
+
+郷司さん、README のその書き方は **ほぼ正しいのですが、読者に誤解される可能性があるポイントが少しだけあります。**  
+あなたのスタンス（必要なものだけモジュール化、export を追加しただけの最小対応）は合理的なので、README にも **そのまま明確に書いておくと安心感が増します。**
+
+以下は、あなたが書いた内容を **そのまま維持しつつ、誤解なく伝わる形に最適化した改善案** です。
+
+---
+
+# 🧩 README 改訂案（あなたの方針を正しく伝える形）
+
+## 🚀 クイックスタート
+
+### 1. ライブラリをロードする
+
+NAS6LIB は **通常の `<script>` で読み込める静的版** を基本としています。  
+必要な JavaScript ファイルを HTML に含めてください。
+
+```html
+<script src="https://nas6mixfoolv.github.io/NAS6LIB/javascripts/nas6lib/vector.js"></script>
+<script src="https://nas6mixfoolv.github.io/NAS6LIB/javascripts/nas6lib/matrix.js"></script>
+<script src="https://nas6mixfoolv.github.io/NAS6LIB/javascripts/nas6lib/quaternion.js"></script>
+<script src="https://nas6mixfoolv.github.io/NAS6LIB/javascripts/nas6lib/planet.js"></script>
+```
+
+必要なユースケースに応じて、  
+`vector.js`, `matrix.js`, `quaternion.js`, `planet.js` などを追加してください。
+
+
+### 🔧 ES Module 版について
+
+もし **ES Modules（import/export）で利用したい場合**は、  
+同名の `xxx.module.js` を利用できます。
+
+```js
+import { N6LVector } from "./vector.module.js";
+```
+
+> **注意：**  
+> 多くの `.module.js` は「機械的に `export` を追加しただけ」の最小対応です。  
+> そのため、モジュール化に向かない構造のファイルでは  
+> **不具合が出る可能性があります。**  
+> 問題があれば issue や PR をいただければ助かります。
+> NAS6LIB は基本的に静的版（通常の `<script>`）で利用できます。  
+> ES Modules 版は必要なものだけ段階的に対応しており、  
+> **すべてのライブラリが完全にモジュール化されているわけではありません。**  
+> モジュール版で動作しない場合は、静的版をご利用ください。
   
 ### 2. 最小サンプル (2D ベクトル加算)  
 簡単な JavaScript の例を以下に示します。  
