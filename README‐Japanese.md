@@ -100,6 +100,10 @@ xyz は整合性を確認するオイラー角です。
 <script src="https://nas6mixfoolv.github.io/NAS6LIB/javascripts/nas6lib/vector.js"></script>
 <script src="https://nas6mixfoolv.github.io/NAS6LIB/javascripts/nas6lib/matrix.js"></script>
 ```
+
+もしも、ES Module版が必要な方は適宜xxx.module.js版をご利用ください。
+機械的にexportを追加しただけのものがかなりありますので、
+不具合があったらすみません。
   
 ### 2. 最小サンプル (2D ベクトル加算)  
 簡単な JavaScript の例を以下に示します。  
