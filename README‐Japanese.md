@@ -88,29 +88,8 @@ xyz は整合性を確認するオイラー角です。
 [3D 回転テスト Zip ファイル](https://nas6.net/rottestWithX3DOMAndThreeJS.zip)  
   
 ---
-  
-## クイックスタート  
-  
-### 1. ライブラリをロードする  
-  
-必要な JavaScript ファイルを HTML に含めます。  
-特定のユースケースに合わせて、`vector.js`、`matrix.js``quaternion.js`、`planet.js` などのモジュールを追加してください。  
-  
-```html
-<script src="https://nas6mixfoolv.github.io/NAS6LIB/javascripts/nas6lib/vector.js"></script>
-<script src="https://nas6mixfoolv.github.io/NAS6LIB/javascripts/nas6lib/matrix.js"></script>
-```
 
-郷司さん、README のその書き方は **ほぼ正しいのですが、読者に誤解される可能性があるポイントが少しだけあります。**  
-あなたのスタンス（必要なものだけモジュール化、export を追加しただけの最小対応）は合理的なので、README にも **そのまま明確に書いておくと安心感が増します。**
-
-以下は、あなたが書いた内容を **そのまま維持しつつ、誤解なく伝わる形に最適化した改善案** です。
-
----
-
-# 🧩 README 改訂案（あなたの方針を正しく伝える形）
-
-## 🚀 クイックスタート
+## クイックスタート
 
 ### 1. ライブラリをロードする
 
@@ -128,7 +107,7 @@ NAS6LIB は **通常の `<script>` で読み込める静的版** を基本とし
 `vector.js`, `matrix.js`, `quaternion.js`, `planet.js` などを追加してください。
 
 
-### 🔧 ES Module 版について
+### ES Module 版について
 
 もし **ES Modules（import/export）で利用したい場合**は、  
 同名の `xxx.module.js` を利用できます。
