@@ -109,14 +109,19 @@ N6LBigFloatCalculator.divInteger(numDigits,
 ```js
 const a = new N6LBigFloatCalculator("0.5");
 const b = new N6LBigFloatCalculator("1.25");
+const c = new N6LBigFloatCalculator("0.3");
 
 console.log(a.add(b, 50).toString());   // 1.75
 console.log(a.sub(b, 50).toString());   // -0.75
 console.log(a.mul(b, 50).toString());   // 0.625
 
 const ret = a.div(b, 50);
-console.log(ret.quot.toString());       // 0.4
-console.log(ret.mod.toString());        // 0.5: 0.4 -> 0 -> 0.5 - 0 * 1.25 = 0.5
+console.log(ret.quot.toString());       //0.4
+console.log(ret.mod.toString());        //0.5：0.4→0→0.5-0*1.25=0.5
+
+const ret = a.div(c, 50);
+console.log(ret.quot.toString());       //1.666...
+console.log(ret.mod.toString());        //0.2：1.666...→1→0.5-1*0.3=0.2
 
 console.log(a.compareTo(b));            // -1
 console.log(a.toStringScientific());    // 5.0e-1
