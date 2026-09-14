@@ -102,6 +102,20 @@ N6LBigFloatCalculator.divInteger(numDigits,
 ```
 
 ---
+   
+## Definition of the Remainder  
+  
+Regarding the `{quot, mod}` return value of `div` (or the `mod()` function):   
+Its behavior is similar to that of `fmod` in C:  
+  
+$$
+mod = A - ( \text{trunc}(\frac{A}{B}) \times B )  
+$$   
+  
+Here, `trunc(X)` extracts the integer part of `X`.  
+This formulation is specifically designed for periodic representations, such as those involving $\pi$.  
+  
+---
 
 ## Usage Examples
 [Return to Table of Contents](Home‐Japanese#目次)
