@@ -104,6 +104,20 @@ N6LBigFloatCalculator.divInteger(numDigits, denDigits)
 
 ---
 
+## 剰余の定義について
+  
+divの戻り値の{ quot, mod}あるいはmod()のことですが  
+c言語のfmodと振る舞いが近く  
+  
+$$
+mod = A - ( \text{trunc}(\frac{A}{B}) \times B )  
+$$
+  
+trunc(X)はXの整数部を取得  
+となっておりこれはπなどを用いた時の周期表現に特化したものです  
+  
+---
+
 ## 使用例
 [目次に戻る](Home‐Japanese#目次)  
 
