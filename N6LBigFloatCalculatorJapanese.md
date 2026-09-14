@@ -106,7 +106,7 @@ N6LBigFloatCalculator.divInteger(numDigits, denDigits)
 
 ## 剰余の定義について
   
-divの戻り値の{ quot, mod}あるいはmod()のことですが  
+divの戻り値の{ quot, mod }あるいはmod()のことですが  
 c言語のfmodと振る舞いが近く  
   
 $$
