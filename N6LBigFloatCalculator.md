@@ -105,7 +105,7 @@ N6LBigFloatCalculator.divInteger(numDigits,
    
 ## Definition of the Remainder  
   
-Regarding the `{quot, mod }` return value of `div` (or the `mod()` function):   
+Regarding the `{ quot, mod }` return value of `div` (or the `mod()` function):   
 Its behavior is similar to that of `fmod` in C:  
   
 $$
