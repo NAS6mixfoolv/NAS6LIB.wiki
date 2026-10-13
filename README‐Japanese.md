@@ -68,6 +68,7 @@ NAS6LIB の動作を体験してください:
 * **フレネル効果**: [フレネル効果デモ](https://nas6.net/javascripts/threejs/examples/WaterPlaneTest.htm)  
 * **砲術シミュレーターゲーム**: [砲術シミュレーターゲーム](https://nas6mixfoolv.github.io/NAS6LIB/pillbox000.htm)  
 NAS6LIBのコンポーネントを使用して構築された、小規模な砲撃射撃管制ゲーム。  
+![gif of Artillery simulation game](https://raw.githubusercontent.com/NAS6mixfoolv/NAS6LIB/main/img/pillbox002.gif)  
   
 ## 自動テスト  
   
