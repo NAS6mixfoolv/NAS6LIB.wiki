@@ -65,7 +65,8 @@ NAS6LIB の動作を体験してください:
 * **メインデモページ**: [https://nas6mixfoolv.github.io/NAS6LIB/](https://nas6mixfoolv.github.io/NAS6LIB/)  
 * **太陽系惑星軌道シミュレーター**: [https://nas6.net/solarsystem.htm](https://nas6.net/solarsystem.htm)  
 * **衛星軌道シミュレーター**: [https://nas6.net/satellite.htm](https://nas6.net/satellite.htm)  
-* **フレネル効果**: [フレネル効果]デモ](https://nas6.net/javascripts/threejs/examples/WaterPlaneTest.htm)  
+* **フレネル効果**: [フレネル効果デモ](https://nas6.net/javascripts/threejs/examples/WaterPlaneTest.htm)  
+* **砲術シミュレーターゲーム**: [砲術シミュレーターゲーム](https://nas6mixfoolv.github.io/NAS6LIB/pillbox000.htm)  
   
 ## 自動テスト  
   
