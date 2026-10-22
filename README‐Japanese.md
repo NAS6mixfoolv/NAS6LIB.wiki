@@ -67,7 +67,7 @@ NAS6LIB の動作を体験してください:
 * **衛星軌道シミュレーター**: [https://nas6.net/satellite.htm](https://nas6.net/satellite.htm)  
 * **フレネル効果**: [フレネル効果デモ](https://nas6.net/javascripts/threejs/examples/WaterPlaneTest.htm)  
 * **任意桁関数電卓**: [任意桁関数電卓](https://nas6mixfoolv.github.io/NAS6LIB/test002.htm)  
-* **NumberPlace**: [NumberPlace](https://nas6mixfoolv.github.io/NAS6LIB/sudoku_generator_solver000.htm)  
+* **NumberPlace**: [NumberPlace](https://nas6mixfoolv.github.io/NAS6LIB/NumberPlace000.htm)  
 * **砲術シミュレーターゲーム**: [砲術シミュレーターゲーム](https://nas6mixfoolv.github.io/NAS6LIB/pillbox000.htm)  
 NAS6LIBのコンポーネントを使用して構築された、小規模な砲撃射撃管制ゲーム。  
 ![gif of Artillery simulation game](https://raw.githubusercontent.com/NAS6mixfoolv/NAS6LIB/main/img/pillbox002.gif)  
